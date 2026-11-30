@@ -2,7 +2,9 @@
 
 // 제목이 화면에 들어오면 낱말이 하나씩 차례로 올라오며 나타납니다(토스의 낱말 단위 등장).
 // 줄바꿈(\n)은 그대로 지키고, "움직임 줄이기"를 켠 사람에게는 처음부터 다 보여 줍니다(motion-safe).
-import { Fragment, useEffect, useRef, useState } from "react";
+// 자바스크립트가 돌기 전에는 숨기지 않습니다(useRevealOnScroll).
+import { Fragment } from "react";
+import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 
 const WORD_DELAY_MS = 70; // 낱말 사이 시간차
 
@@ -16,28 +18,7 @@ export function WordReveal({
   className?: string;
 }) {
   // 제목 태그(h1·h2·p)마다 요소 타입이 달라서, 감시는 감싸는 div 에 겁니다.
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!("IntersectionObserver" in window)) {
-      const frame = requestAnimationFrame(() => setShown(true));
-      return () => cancelAnimationFrame(frame);
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShown(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, hidden } = useRevealOnScroll<HTMLDivElement>(0.3);
 
   // 줄마다 낱말로 나누고, 낱말 순서(order)로 시간차를 줍니다.
   let order = 0;
@@ -54,7 +35,7 @@ export function WordReveal({
                 <span
                   style={{ transitionDelay: `${n * WORD_DELAY_MS}ms` }}
                   className={`inline-block motion-safe:transition motion-safe:duration-500 motion-safe:ease-out ${
-                    shown ? "" : "motion-safe:translate-y-4 motion-safe:opacity-0"
+                    hidden ? "motion-safe:translate-y-4 motion-safe:opacity-0" : ""
                   }`}
                 >
                   {word}
