@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { SiteHeader } from "@/components/SiteHeader";
 import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -20,12 +21,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen antialiased">
-        <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex h-14 max-w-6xl items-center px-4">
-            <span className="text-lg font-extrabold text-primary">{BRAND.name}</span>
-          </div>
-        </header>
-        <main className="mx-auto w-full max-w-6xl px-4 pb-12 pt-6">{children}</main>
+        <SiteHeader />
+        {/* 폭 제한은 각 화면이 정합니다. 신화 여행 화면은 구역 바탕색을 화면 끝까지 채우기 때문입니다. */}
+        <main className="w-full">{children}</main>
       </body>
     </html>
   );

@@ -1,5 +1,33 @@
 import { describe, expect, it } from "vitest";
-import { MYTH_PACKAGES, countStops, formatWon, periodLabel } from "./myth-packages";
+import { MYTH_PACKAGES, countStops, formatWon, mythPlaces, periodLabel, type MythPackage } from "./myth-packages";
+
+describe("mythPlaces", () => {
+  it("모든 패키지의 장소를 처음 나온 순서대로 모은다", () => {
+    const places = mythPlaces(MYTH_PACKAGES);
+    expect(places[0]).toEqual({
+      place: "제주돌문화공원",
+      story: MYTH_PACKAGES[0].days[0].stops[0].story,
+      myth: "설문대할망",
+    });
+    expect(places).toHaveLength(10);
+  });
+  it("같은 장소가 두 번 나오면 한 번만 넣는다", () => {
+    const stop = { time: "오전", place: "삼성혈", story: "이야기" };
+    const pkg: MythPackage = {
+      id: "x",
+      title: "t",
+      myth: "m",
+      nights: 1,
+      price: 0,
+      summary: "",
+      days: [
+        { day: 1, title: "", stops: [stop] },
+        { day: 2, title: "", stops: [stop] },
+      ],
+    };
+    expect(mythPlaces([pkg])).toHaveLength(1);
+  });
+});
 
 describe("formatWon", () => {
   it("세 자리마다 쉼표를 넣고 원을 붙인다", () => {

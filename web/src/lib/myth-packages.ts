@@ -18,17 +18,40 @@ export type MythGod = { name: string; role: string; story: string; places: strin
 
 export const MYTH_COPY = {
   badge: "학습용 샘플 화면",
-  heroTitle: "일만팔천 신이 사는 섬,\n신화를 따라 걷는 제주",
+  // 첫 화면 제목. 스크롤하면 한 줄씩 나타나고, 마무리에서 같은 문장을 다시 말합니다.
+  heroLines: ["일만팔천 신이 사는 섬,", "신화를 따라", "걷는 제주"],
   heroBody: "섬을 빚은 거인 여신부터 바람을 몰고 오는 바다의 여신까지.\n이야기가 시작된 자리로 찾아가는 여행을 골라 보세요.",
+  heroCta: "신화 여행 둘러보기",
   packagesTitle: "어떤 신화 속으로\n들어가 볼까요?",
+  statement: "일만팔천 신의 이야기,\n이제는 걸어서 만나요",
   godsTitle: "제주를 지키는 신들",
   godsBody: "제주에는 마을마다 신당이 있고, 신의 내력을 노래하는 본풀이가 전해집니다.",
+  placesTitle: "신화가 깃든 자리",
+  placesBody: "패키지에서 들르는 장소들입니다. 이야기가 시작된 곳을 직접 걸어 봅니다.",
   stepsTitle: "여행은 이렇게 흘러가요",
   darkTitle: "음력 2월,\n영등할망을 맞으러",
   darkBody: "바람의 여신이 머무는 보름 동안, 바닷가 마을은 굿과 함께 한 해의 풍요를 빕니다.\n이 시기에만 떠나는 여행입니다.",
-  closingTitle: "이야기가 있는 길은\n오래 기억에 남아요",
+  closingCta: "처음부터 다시 고르기",
   notice: "이 화면은 수업용 예시입니다. 상품·가격·일정은 실제로 판매하지 않습니다.",
 };
+
+export type MythPlace = { place: string; story: string; myth: string };
+
+/** 모든 패키지의 들르는 장소를 처음 나온 순서대로, 겹치지 않게 모읍니다(장소 카드 줄에 씀). */
+export function mythPlaces(packages: MythPackage[]): MythPlace[] {
+  const seen = new Set<string>();
+  const places: MythPlace[] = [];
+  for (const pkg of packages) {
+    for (const day of pkg.days) {
+      for (const stop of day.stops) {
+        if (seen.has(stop.place)) continue;
+        seen.add(stop.place);
+        places.push({ place: stop.place, story: stop.story, myth: pkg.myth });
+      }
+    }
+  }
+  return places;
+}
 
 export const MYTH_GODS: MythGod[] = [
   {

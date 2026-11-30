@@ -1,0 +1,109 @@
+"use client";
+
+// 패턴 F · 마무리 + 바닥글.
+// 넓은 화면: 검은 바탕에 흐린 신·장소 이름이 화면을 채우고, 스크롤하면 이름이 차례로 밝아진 뒤
+// 첫 화면의 문장("일만팔천 신이 사는 섬, …")이 다시 나타납니다. 좁은 화면: 고정 없이 다 보여 줍니다.
+// 그 아래 바닥글에 첫 문장을 한 번 더 두고, 오른쪽에 바로 가기 링크를 둡니다.
+import { useRef } from "react";
+import { MYTH_CONTAINER } from "@/components/MythSection";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { MYTH_COPY, MYTH_GODS, MYTH_PACKAGES, mythPlaces } from "@/lib/myth-packages";
+import { revealedCount } from "@/lib/scroll";
+
+// 화면을 채우는 이름들: 신 이름과 장소 이름을 번갈아 섞습니다.
+const PLACES = mythPlaces(MYTH_PACKAGES).map((p) => p.place);
+const GOD_NAMES = MYTH_GODS.map((g) => g.name);
+const CLOUD = PLACES.flatMap((place, i) => (GOD_NAMES[i] ? [GOD_NAMES[i], place] : [place]));
+
+export function MythClosing() {
+  const ref = useRef<HTMLDivElement>(null);
+  const desktop = useIsDesktop();
+  const progress = useScrollProgress(ref, "pinned");
+  const lit = desktop ? revealedCount(progress * 1.6, CLOUD.length) : CLOUD.length;
+  const showTitle = !desktop || progress > 0.65;
+
+  return (
+    <section id="closing" className="scroll-mt-14 bg-ink text-white">
+      <div ref={ref} className="md:h-[250vh]">
+        <div className="py-24 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center md:py-0">
+          <div className={`${MYTH_CONTAINER} relative text-center`}>
+            <p
+              aria-hidden
+              className={`flex flex-wrap justify-center gap-x-6 gap-y-3 text-3xl font-bold transition-opacity duration-700 md:text-5xl ${
+                showTitle ? "opacity-10" : "opacity-100"
+              }`}
+            >
+              {CLOUD.map((name, i) => (
+                <span key={name} className={`transition-colors duration-500 ${i < lit ? "text-white/60" : "text-white/10"}`}>
+                  {name}
+                </span>
+              ))}
+            </p>
+            <div
+              className={`space-y-8 transition-opacity duration-700 md:absolute md:inset-0 md:flex md:flex-col md:items-center md:justify-center ${
+                showTitle ? "opacity-100" : "opacity-0"
+              } mt-16 md:mt-0`}
+            >
+              <h2 className="text-4xl font-bold leading-tight md:text-6xl">
+                {MYTH_COPY.heroLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h2>
+              <a
+                href="#packages"
+                className="inline-flex rounded-pill bg-white px-6 py-3 font-bold text-ink hover:bg-white/90"
+              >
+                {MYTH_COPY.closingCta}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 바닥글 */}
+      <footer className="border-t border-white/10 py-16">
+        <div className={`${MYTH_CONTAINER} grid gap-12 md:grid-cols-[1fr_auto_auto] md:gap-16`}>
+          <p className="text-2xl font-bold leading-snug text-white/90 md:text-[28px]">
+            {MYTH_COPY.heroLines.join(" ")}
+          </p>
+          <nav aria-label="신화 여행 바로 가기">
+            <p className="mb-4 text-sm text-white/40">신화 여행</p>
+            <ul className="space-y-3">
+              {MYTH_PACKAGES.map((pkg) => (
+                <li key={pkg.id}>
+                  <a href="#packages" className="font-semibold text-white/75 hover:text-white">
+                    {pkg.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="둘러보기">
+            <p className="mb-4 text-sm text-white/40">둘러보기</p>
+            <ul className="space-y-3">
+              <li>
+                <a href="#gods" className="font-semibold text-white/75 hover:text-white">
+                  {MYTH_COPY.godsTitle}
+                </a>
+              </li>
+              <li>
+                <a href="#places" className="font-semibold text-white/75 hover:text-white">
+                  {MYTH_COPY.placesTitle}
+                </a>
+              </li>
+              <li>
+                <a href="#season" className="font-semibold text-white/75 hover:text-white">
+                  음력 2월 한정
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <p className="text-xs text-white/40 md:col-span-3">{MYTH_COPY.notice}</p>
+        </div>
+      </footer>
+    </section>
+  );
+}

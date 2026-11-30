@@ -1,0 +1,85 @@
+"use client";
+
+// 패턴 E · 어두운 긴 고정 구역.
+// 넓은 화면: 검은 바탕이 고정된 채, 스크롤하면 왼쪽 신 소개와 오른쪽 사진 자리가 한 명씩 바뀝니다(신 한 명에 화면 하나 길이).
+// 좁은 화면: 고정하지 않고 신 네 명을 차례대로 쌓습니다.
+import { useRef } from "react";
+import { MYTH_CONTAINER } from "@/components/MythSection";
+import { PhotoSlot } from "@/components/PhotoSlot";
+import { useIsDesktop } from "@/hooks/useIsDesktop";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { MYTH_COPY, MYTH_GODS, type MythGod } from "@/lib/myth-packages";
+import { stepIndex } from "@/lib/scroll";
+
+export function MythGods() {
+  const ref = useRef<HTMLElement>(null);
+  const desktop = useIsDesktop();
+  const progress = useScrollProgress(ref, "pinned");
+  const active = stepIndex(progress, MYTH_GODS.length);
+
+  return (
+    <section
+      id="gods"
+      ref={ref}
+      // 신 한 명당 화면 하나 + 처음 들어올 때 여유 한 화면
+      style={desktop ? { height: `${(MYTH_GODS.length + 1) * 100}vh` } : undefined}
+      className="scroll-mt-14 bg-ink text-white"
+    >
+      <div className="py-24 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center md:py-0">
+        <div className={MYTH_CONTAINER}>
+          <p className="text-sm font-semibold text-white/50">{MYTH_COPY.godsTitle}</p>
+          <p className="mt-2 max-w-xl text-white/60">{MYTH_COPY.godsBody}</p>
+
+          {desktop ? (
+            <div className="mt-10 grid grid-cols-2 items-center gap-12">
+              {/* 네 명을 겹쳐 두고 지금 신만 보이게 해서, 바뀔 때 부드럽게 겹쳐 바뀝니다. */}
+              <div className="relative min-h-72">
+                {MYTH_GODS.map((god, i) => (
+                  <div
+                    key={god.name}
+                    aria-hidden={i !== active}
+                    className={`absolute inset-0 transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`}
+                  >
+                    <GodText god={god} index={i} />
+                  </div>
+                ))}
+              </div>
+              <div className="relative aspect-[4/5] max-h-[60vh] overflow-hidden rounded-[28px]">
+                {MYTH_GODS.map((god, i) => (
+                  <PhotoSlot
+                    key={god.name}
+                    label={`${god.name} · ${god.places[0]}`}
+                    tone="dark"
+                    className={`absolute inset-0 transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`}
+                  />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <ol className="mt-10 space-y-14">
+              {MYTH_GODS.map((god, i) => (
+                <li key={god.name} className="space-y-5">
+                  <PhotoSlot label={`${god.name} · ${god.places[0]}`} tone="dark" className="h-56 rounded-[24px]" />
+                  <GodText god={god} index={i} />
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function GodText({ god, index }: { god: MythGod; index: number }) {
+  return (
+    <div className="space-y-4">
+      <p className="text-sm font-semibold text-white/50">
+        {String(index + 1).padStart(2, "0")} / {String(MYTH_GODS.length).padStart(2, "0")} · {god.role}
+      </p>
+      <h3 className="text-3xl font-bold md:text-5xl">{god.name}</h3>
+      <p className="text-white/75 md:text-lg">{god.story}</p>
+      <p className="text-sm text-white/50">{god.places.join(" · ")}</p>
+    </div>
+  );
+}
