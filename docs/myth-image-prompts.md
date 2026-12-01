@@ -1,94 +1,252 @@
 # /myth 이미지 생성 프롬프트 (외부 AI 도구용)
 
-- 구성안(`docs/myth-illustrations.md`)을 그대로 옮긴 프롬프트입니다. 영어가 결과가 안정적이라 영어로 쓰고, 한국어 요약을 붙였습니다.
-- **그림체**: 90년대 TV 셀 애니메이션(이누야샤 같은 그림체). 많은 도구가 작품명·작가명을 막거나, 넣으면 그 작품의 캐릭터가 섞여 나옵니다. 그래서 작품명 대신 **그림체의 특징을 글로 풀어** 썼습니다.
-- **사용법**: 각 장면 프롬프트 앞에 `[STYLE]`, 뒤에 `[NEGATIVE]`를 붙여 쓰세요. 네거티브 칸이 따로 있는 도구는 그 칸에 넣으면 됩니다. 비율 옵션(`--ar`)은 Midjourney 형식이니, 다른 도구는 크기 설정에서 맞추세요.
-- **저장**: 결과물은 아래 파일명 그대로 `web/public/myth/`에 넣어 주세요. 그러면 제가 화면에 연결합니다.
-- **일관성**: 마음에 드는 신 그림이 나오면 그 이미지를 **캐릭터 참조**(Midjourney는 `--cref`)로 걸어 두세요. 첫 화면의 설문대할망을 2-1과 같은 얼굴·옷으로 맞출 수 있습니다.
+> 그림체: **이누야샤 애니메이션 같은 그림체**. 프롬프트에는 작품 이름 대신 그 그림체를 풀어서 적었습니다. 작품 이름을 넣으면 그 작품의 캐릭터(개 귀, 붉은 옷 등)가 섞여 나오거나 도구에서 막히는 경우가 많기 때문입니다.
+> 옷은 일본 기모노로 바뀌기 쉬워서, 프롬프트와 네거티브 프롬프트 양쪽에 **제주 전통 옷**을 강조했습니다.
 
----
+## 사용법
 
-## 공통 블록
+- **Prompt**를 복사해 붙여 넣고, 도구가 비율 설정을 따로 받으면 **비율**을 맞춰 주세요. Midjourney는 끝에 붙은 `--ar` 값을 그대로 쓰면 됩니다.
+- 네거티브 프롬프트를 받는 도구(Stable Diffusion 계열 등)에는 **Negative**도 넣어 주세요. Midjourney는 `--no` 뒤에 붙여 씁니다.
+- 신 4장은 얼굴이 같은 그림체로 나오도록 **한 장이 마음에 들면 그 이미지를 스타일 참고(레퍼런스)로** 나머지에 쓰는 것을 추천합니다.
+- 다 만든 뒤 `web/public/myth/` 에 아래 파일명으로 넣어 주시면 화면에 연결해 드립니다.
 
-**[STYLE]**
+## 공통 문구
+
+인물용 스타일:
 ```
-late-1990s Japanese TV anime cel animation style, hand-painted animation cel look, bold black ink outlines with varying line weight, flat cel coloring with a single hard-edged shadow tone, sharp almond-shaped expressive eyes with small highlights, long hair drawn in pointed flowing strands, dramatic wind-blown clothing, simple watercolor-painted background art, slightly muted retro color palette, subtle film grain, traditional Korean Jeju island folklore setting
+Japanese TV anime cel-shaded illustration in the look of a feudal-fantasy adventure anime: clean bold ink outlines with varied line weight, flat cel colors with one hard-edged shadow tone, large expressive almond-shaped eyes with sharp eyeliner, glossy black hair drawn in pointed clumps, dramatic wind-swept hair and clothing, hand-painted gouache background art with soft atmospheric gradients, subtle film grain
 ```
-
-**[NEGATIVE]**
+배경용 스타일:
 ```
-photorealistic, 3D render, CGI, chibi, glossy modern anime, text, letters, logo, watermark, signature, frame, animal ears, dog ears, red robe of fire-rat, katana, sword, Japanese kimono, samurai armor, Japanese shrine maiden outfit, Japanese torii, Chinese hanfu, extra fingers, deformed hands
-```
-
-> 네거티브에 일본 옷과 소품을 넣은 이유: 이 그림체로 그리면 옷이 일본식으로 바뀌기 쉬워서, 제주 옷을 지키려고 넣었습니다.
-
----
-
-## 1. 첫 화면 — `hero.jpg` · 16:9 (2400×1350)
-
-> 해 질 녘 한라산과 오름 능선. 뒤 하늘에 거대한 설문대할망이 치마폭의 흙을 한라산 꼭대기에 붓고 있음. 왼쪽 아래는 글자 자리라 어둡고 비워 둠.
-
-```
-[STYLE], epic wide landscape at dusk on Jeju island, Hallasan volcano mountain on the center-right, layers of rolling small volcanic hills (oreum) in front fading into haze, darkest hill ridge and a low black basalt stone wall silhouette in the foreground, behind the mountain a colossal gentle giant goddess fills the sky on the right side, translucent and softened by atmospheric haze, she bends down and pours soil from the folded front of her huge reddish-brown persimmon-dyed cotton skirt onto the summit of Hallasan, streams of soil grains falling onto the peak, long loose black hair, plain white silk underskirt with unfinished frayed hem, sky gradient from deep teal at the top to warm orange sunset near the horizon, a few small stars, calm and majestic mood, lower-left area kept dark and empty for text, [NEGATIVE] --ar 16:9
+Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain
 ```
 
-## 2. 제주의 신들 — 4장 · 4:5 (1200×1500)
+## 1. 첫 화면 · 한라산과 설문대할망
 
-공통: 어두운 밤 톤. 인물은 가운데 세로 띠에 둡니다(휴대폰에서 가로로 잘림).
+- **파일**: `hero.jpg`
+- **비율**: 16:9 (2400×1350)
+- **내용**: 해 질 녘 한라산과 겹겹의 오름 능선. 뒤 하늘에 거대한 설문대할망(2-1과 같은 옷)이 치마폭의 흙을 한라산 꼭대기에 붓는 모습. 왼쪽 아래는 글자 자리라 어둡고 단순하게.
 
-### 2-1. `god-seolmundae.jpg` — 설문대할망 (죽 쑤는 어머니)
-
-> 갈옷 저고리, 구멍 난 큰 치마, 덜 지어진 흰 명주 속옷, 맨발, 짚 끈으로 묶은 긴 머리. 큰 솥에 죽을 쑤고 김이 밤하늘로 오름. 아궁이 불빛만 주황.
-
+**Prompt**
 ```
-[STYLE], full-body portrait of a giant creator goddess of Jeju island, warm, humble and motherly expression, looking down, she wears a simple reddish-brown persimmon-dyed cotton jacket (galot) and an enormous matching wrap skirt with a torn hole near the hem where soil spills out, under it a plain white silk underskirt whose hem is unfinished with loose threads, barefoot, very long loose black hair tied at the ends with straw cord, she stirs a huge black cast-iron cauldron with a long wooden paddle, thick white steam rising from the cauldron and merging into the night sky, orange firelight from the fire pit under the cauldron is the only warm accent, dim silhouette of Hallasan mountain behind, dark navy night background, figure centered vertically and filling 80 percent of the height, [NEGATIVE] --ar 4:5
+Epic wide landscape of Jeju Island at dusk: Hallasan volcano in the center-right, layers of rounded oreum hills fading into the distance, dark basalt stone walls in the foreground silhouette. Behind the mountain, filling the right side of the sky, a colossal gentle mother goddess (Seolmundae Halmang) bends down and pours soil from the fold of her huge skirt onto the summit of Hallasan; she wears a reddish-brown persimmon-dyed galot jacket and skirt with a white silk underskirt, long loose black hair; she is rendered paler with atmospheric perspective so she looks behind the island. Sky gradient from deep teal at the top to sunset orange at the horizon, a few small stars. Keep the lower-left 60% x 55% area dark and simple, empty for overlay text. Traditional Korean Jeju attire, NOT Japanese kimono. Japanese TV anime cel-shaded illustration in the look of a feudal-fantasy adventure anime: clean bold ink outlines with varied line weight, flat cel colors with one hard-edged shadow tone, large expressive almond-shaped eyes with sharp eyeliner, glossy black hair drawn in pointed clumps, dramatic wind-swept hair and clothing, hand-painted gouache background art with soft atmospheric gradients, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 16:9
 ```
-
-### 2-2. `god-samseong.jpg` — 고·양·부 삼신인
-
-> 삼성혈 세 구멍에서 빛과 함께 솟아오르는 세 사람. 가운데 고을나(검은 털 감태와 두루마기, 활), 오른쪽 양을나(갈색 가죽 조끼와 행전, 창), 왼쪽 부을나(흰 털 망토와 짚신, 사냥 그물).
-
+**Negative**
 ```
-[STYLE], three young male founding demigods of the ancient Tamna kingdom rising out of three holes in the earth, golden-orange light beams shooting up from the holes, proud and determined faces, all three wear primitive leather and fur hunting clothes, CENTER and slightly in front: the eldest wears a black fur leather cap and a knee-length black fur coat and holds a wooden bow, RIGHT: wears a brown leather vest and leather leg wraps and holds a wooden spear, LEFT: wears a white fur cape and straw sandals with a hunting net over his shoulder, the three arranged in a triangle, dark forest clearing with a few old trees around, night, [NEGATIVE] --ar 4:5
+text, letters, logo, watermark, signature, existing anime characters, dog ears, red fire-rat robe, katana, Japanese kimono, hakama, Japanese shrine torii, modern clothing, photorealistic, 3D render, extra fingers, deformed hands
 ```
 
-### 2-3. `god-yeongdeung.jpg` — 영등할망
+## 2-1. 설문대할망 — 죽 쑤는 어머니
 
-> 해녀 물옷(흰 물적삼과 검은 물소중이) 위에 쪽빛 너울, 띠풀 도롱이, 흰 물수건. 거센 바람 속에 포구로 오며 씨앗(주황 빛 알갱이)을 바다에 뿌림. 아래에 물결과 작은 테우.
+- **파일**: `god-seolmundae.jpg`
+- **비율**: 4:5 (1200×1500)
+- **내용**: 한라산 자락의 큰 솥에 오백 아들을 위한 죽을 쑤는 거인 여신. 갈옷 치마(구멍 난), 덜 지어진 흰 명주 속옷, 맨발, 짚 끈으로 묶은 긴 머리.
 
+**Prompt**
 ```
-[STYLE], the Jeju wind and sea goddess arriving over the ocean in a strong wind, calm confident face, she wears a traditional Jeju woman diver outfit: a white cotton long-sleeved diving blouse (muljeoksam) and a black cotton one-piece diving suit (mulsojungi), over it a long sheer indigo-blue veil cloak streaming far to the right in the wind, a short straw rain cape made of dried grass (doroni) over her shoulders, a white cotton headscarf with tails fluttering, a straw seed pouch at her waist, her outstretched hand scatters glowing orange seeds into the sea, long black hair blowing to the right, white wind streaks across the sky, deep teal waves with white foam curls in the bottom third, a small log raft (teu) with a tiny straw sail, moonlit night sky, figure centered, [NEGATIVE] --ar 4:5
+A giant, warm and humble creator mother goddess of Jeju (Seolmundae Halmang) stirring porridge in an enormous black basalt cauldron on the slope of Hallasan, holding a long wooden paddle, looking down lovingly; huge clouds of steam rise from the cauldron into the night sky. She wears a coarse reddish-brown persimmon-dyed cotton galot jacket and a very large wide skirt with a torn hole, over a white silk underskirt whose hem is unfinished with loose threads; barefoot; very long loose black hair tied at the end with a straw cord. Only the fire under the cauldron glows tangerine orange; faint Hallasan in the background. clothing is traditional Korean Jeju Island attire, NOT Japanese kimono or hakama. Dark night mood, main figure centered in the vertical middle band. Japanese TV anime cel-shaded illustration in the look of a feudal-fantasy adventure anime: clean bold ink outlines with varied line weight, flat cel colors with one hard-edged shadow tone, large expressive almond-shaped eyes with sharp eyeliner, glossy black hair drawn in pointed clumps, dramatic wind-swept hair and clothing, hand-painted gouache background art with soft atmospheric gradients, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 4:5
+```
+**Negative**
+```
+text, letters, logo, watermark, signature, existing anime characters, dog ears, red fire-rat robe, katana, Japanese kimono, hakama, Japanese shrine torii, modern clothing, photorealistic, 3D render, extra fingers, deformed hands
 ```
 
-### 2-4. `god-baekjuddo.jpg` — 백주또
+## 2-2. 고·양·부 삼신인 — 땅에서 솟아남
 
-> 송당 본향신. 붉은 홍포 관디에 남색 쾌자, 오색 띠, 비녀 꽂은 쪽머리, 요령과 오곡 이삭. 큰 팽나무 아래 돌담 두른 신당, 둘레로 작은 빛들이 흩어짐.
+- **파일**: `god-samseong.jpg`
+- **비율**: 4:5 (1200×1500)
+- **내용**: 삼성혈 세 구멍에서 빛과 함께 솟아오르는 세 사냥꾼. 고을나(가운데): 검은 털 감태·털 두루마기·활 / 양을나(오른쪽): 갈색 가죽 조끼·행전·창 / 부을나(왼쪽): 흰 털 망토·짚신·그물.
 
+**Prompt**
 ```
-[STYLE], the noble mother goddess of all village gods of Jeju, dignified, graceful and kind expression, she wears a wide-sleeved crimson ceremonial robe (hongpo gwandi) with a sleeveless navy-blue long vest (kwaeja) over it and a five-colored sash at the waist, black hair in a low chignon with a long hairpin (binyeo), she holds a small brass ritual bell (yoryeong) in one hand and a bundle of five grain stalks in the other, standing under a huge old hackberry tree at a small village shrine surrounded by a black basalt stone wall, many small warm orange lights flying out from around her in all directions, low volcanic hills behind, night, figure centered, [NEGATIVE] --ar 4:5
+Three proud, rugged founding hunters of the ancient Tamna kingdom rising out of three holes in the earth in a forest clearing at night, beams of warm orange light shooting up from the holes. Center, slightly in front: Go-eulla, the eldest, wearing a black fur leather hat (gamtae) and a knee-length fur coat, holding a bow. Right: Yang-eulla in a brown leather vest and leather leg wraps, holding a spear. Left: Bu-eulla in a white fur cape and straw sandals with a hunting net over his shoulder. Arranged in a triangle, all three facing forward, dark green trees around. clothing is traditional Korean Jeju Island attire, NOT Japanese kimono or hakama. Dark night mood, main figure centered in the vertical middle band. Japanese TV anime cel-shaded illustration in the look of a feudal-fantasy adventure anime: clean bold ink outlines with varied line weight, flat cel colors with one hard-edged shadow tone, large expressive almond-shaped eyes with sharp eyeliner, glossy black hair drawn in pointed clumps, dramatic wind-swept hair and clothing, hand-painted gouache background art with soft atmospheric gradients, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 4:5
+```
+**Negative**
+```
+text, letters, logo, watermark, signature, existing anime characters, dog ears, red fire-rat robe, katana, Japanese kimono, hakama, Japanese shrine torii, modern clothing, photorealistic, 3D render, extra fingers, deformed hands
 ```
 
-## 3. 신화가 깃든 자리 — 장소 카드 10장 · 16:10 (800×500)
+## 2-3. 영등할망 — 바람과 씨앗
 
-공통: 밝은 낮 톤, 사람 없이 장소만 그립니다. ★ 표시한 장은 휴대폰 미리보기에서 **가운데 가로 띠만** 보이니, 핵심을 화면 가운데 높이에 두세요.
+- **파일**: `god-yeongdeung.jpg`
+- **비율**: 4:5 (1200×1500)
+- **내용**: 거센 바람·물결 위로 포구에 다가오며 씨앗(빛 알갱이)을 뿌리는 바다의 여신. 해녀 물옷(흰 물적삼+검은 물소중이), 쪽빛 너울, 띠풀 도롱이, 흰 물수건, 허리의 씨앗 주머니. 아래에 작은 테우.
 
-| 파일 | 한국어 요약 | 프롬프트 (앞에 [STYLE], 뒤에 [NEGATIVE] --ar 16:10) |
-|---|---|---|
-| `place-stone-park.jpg` ★ | 제주돌문화공원: 풀밭에 줄지은 돌하르방, 뒤로 오름 | `daytime anime background art, a row of Jeju stone grandfather statues (dol hareubang) made of black porous basalt standing on a green lawn, gentle green volcanic hills behind, clear sky, main subject in the vertical middle of the frame, no people` |
-| `place-yeongsil.jpg` | 한라산 영실: 뾰족 바위들, 나무 계단 길 | `daytime anime background art, Yeongsil valley on Hallasan mountain, many tall pointed rock pillars along the ridge like a crowd of standing warriors, wooden hiking stairs in the foreground, misty pine forest, no people` |
-| `place-sanbangsan.jpg` | 산방산: 종 모양 산, 유채꽃밭, 바다 | `daytime anime background art, Sanbangsan, a large bell-shaped volcanic lava dome mountain in the center, bright yellow canola flower field in the foreground, teal sea on the side, no people` |
-| `place-seongsan.jpg` | 성산일출봉: 바다의 분화구 봉우리, 해돋이 | `anime background art, Seongsan Ilchulbong tuff cone crater rising from the sea at sunrise, orange sun behind the crater rim, teal sea, no people` |
-| `place-samseonghyeol.jpg` ★ | 삼성혈: 숲속 빈터에 세 구멍 | `daytime anime background art, a quiet sacred forest clearing with three small shallow holes in the earth arranged in a triangle, surrounded by old trees and moss, soft sunbeams, main subject in the vertical middle of the frame, no people` |
-| `place-gwana.jpg` | 제주목 관아: 기와 누각(관덕정), 돌담 | `daytime anime background art, Gwandeokjeong, a traditional Korean pavilion with dark grey tiled curved roof and red wooden pillars, black basalt stone wall in front, clear blue sky, no people` |
-| `place-honinji.jpg` | 혼인지: 수풀에 둘러싸인 작은 연못 | `daytime anime background art, a small calm pond surrounded by reeds and green shrubs, the sky reflected on the water, peaceful, no people` |
-| `place-gwideok.jpg` ★ | 귀덕 복덕개: 현무암 포구, 작은 배 | `daytime anime background art, a small traditional Jeju fishing harbor made of black basalt rocks with a stone breakwater, one small wooden fishing boat, calm teal sea, main subject in the vertical middle of the frame, no people` |
-| `place-chilmeori.jpg` | 칠머리당: 바닷가 언덕의 작은 당, 오색 천 | `daytime anime background art, a small Korean shamanic shrine on a seaside hill, ropes hung with colorful five-color cloth strips (red, yellow, blue, green, white) fluttering in the wind, sea in the background, no people` |
-| `place-udo.jpg` | 우도: 바다 건너 낮은 섬과 하얀 등대 | `daytime anime background art, view across the teal sea to Udo, a low flat green island with a small white lighthouse, white sand beach in the foreground, no people` |
-
-## 4. 음력 2월 한정 — `season-yeongdeunggut.jpg` · 4:3 (1200×900)
-
-> 이른 봄 바닷가 영등굿. 왼쪽에 오색 천 날리는 대나무 깃대, 가운데~오른쪽에 바다를 향한 사람들 6~8명(작게), 오른쪽 아래 바다에 띄우는 짚배. 실제 굿 차림을 그대로 재현하지 않고 분위기만.
-
+**Prompt**
 ```
-[STYLE], early spring seaside village ritual on Jeju island to welcome the wind goddess, overcast pale sky, on the left a tall bamboo pole with long five-color cloth streamers (red, yellow, blue, green, white) blowing in strong wind, in the center and right a small group of six to eight villagers in simple traditional Korean clothes seen from behind, facing the sea, small in the frame, at the lower right a small straw boat offering floating on teal waves, black basalt rocks on the shore, atmospheric and reverent mood, [NEGATIVE] --ar 4:3
+A free-spirited goddess of wind and sea (Yeongdeung Halmang) arriving over stormy waves toward a Jeju harbor at night, scattering glowing orange seeds from her hand into the sea. She wears the traditional Jeju haenyeo diving outfit: a white cotton long-sleeved top and a black cotton sleeveless one-piece (mulsojungi), over it a long sheer indigo veil and her long black hair streaming to the right in the strong wind, a short straw rain cape of dried grass on her shoulders, a white cotton headscarf with tails fluttering, a small straw seed pouch at her waist. Lower third: layered teal waves with white foam curls and a small Jeju log raft (teu) with a straw sail. Moon in the upper left. clothing is traditional Korean Jeju Island attire, NOT Japanese kimono or hakama. Dark night mood, main figure centered in the vertical middle band. Japanese TV anime cel-shaded illustration in the look of a feudal-fantasy adventure anime: clean bold ink outlines with varied line weight, flat cel colors with one hard-edged shadow tone, large expressive almond-shaped eyes with sharp eyeliner, glossy black hair drawn in pointed clumps, dramatic wind-swept hair and clothing, hand-painted gouache background art with soft atmospheric gradients, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 4:5
+```
+**Negative**
+```
+text, letters, logo, watermark, signature, existing anime characters, dog ears, red fire-rat robe, katana, Japanese kimono, hakama, Japanese shrine torii, modern clothing, photorealistic, 3D render, extra fingers, deformed hands
+```
+
+## 2-4. 백주또 — 신들의 어머니
+
+- **파일**: `god-baekjuddo.jpg`
+- **비율**: 4:5 (1200×1500)
+- **내용**: 송당 신당의 큰 팽나무 아래 선 기품 있는 여신. 붉은 홍포 관디+남색 쾌자, 오색 띠, 비녀 쪽머리, 요령과 오곡 이삭. 둘레로 흩어지는 작은 빛(자식 신들).
+
+**Prompt**
+```
+A dignified, graceful mother of gods (Baekjuddo), village guardian goddess of Songdang, standing under a huge old hackberry tree at a Jeju village shrine encircled by a black basalt stone wall, low oreum hills behind. She wears a red wide-sleeved Korean shaman ceremonial robe (hongpo gwandi) under a navy sleeveless long vest (kwaeja), a five-colored sash at the waist, hair in a neat low bun with a long hairpin (binyeo), holding a small brass shaman bell (yoryeong) and a bundle of five-grain stalks. Small warm orange lights scatter outward from around her in all directions (her children becoming village gods). Night. clothing is traditional Korean Jeju Island attire, NOT Japanese kimono or hakama. Dark night mood, main figure centered in the vertical middle band. Japanese TV anime cel-shaded illustration in the look of a feudal-fantasy adventure anime: clean bold ink outlines with varied line weight, flat cel colors with one hard-edged shadow tone, large expressive almond-shaped eyes with sharp eyeliner, glossy black hair drawn in pointed clumps, dramatic wind-swept hair and clothing, hand-painted gouache background art with soft atmospheric gradients, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 4:5
+```
+**Negative**
+```
+text, letters, logo, watermark, signature, existing anime characters, dog ears, red fire-rat robe, katana, Japanese kimono, hakama, Japanese shrine torii, modern clothing, photorealistic, 3D render, extra fingers, deformed hands
+```
+
+## 3-1 ★. 제주돌문화공원
+
+- **파일**: `place-stone-park.jpg`
+- **비율**: 16:10 (800×500)
+
+**Prompt**
+```
+Rows of Jeju dol hareubang stone guardian statues and basalt sculptures on a green lawn, low oreum hill behind, clear day, Jeju Island, Korea, bright daytime anime scenery. Keep the key subject in the central horizontal band (image will also be cropped very wide). Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 16:10
+```
+**Negative**
+```
+text, letters, logo, watermark, people in foreground, existing anime characters, Japanese torii, Japanese pagoda, modern cars, photorealistic, 3D render
+```
+
+## 3-2. 한라산 영실 코스
+
+- **파일**: `place-yeongsil.jpg`
+- **비율**: 16:10 (800×500)
+
+**Prompt**
+```
+Jagged rock pinnacles (Five Hundred Generals rocks) rising above a misty valley on Hallasan, a wooden stair trail in the foreground, pine forest, Jeju Island, Korea, bright daytime anime scenery. Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 16:10
+```
+**Negative**
+```
+text, letters, logo, watermark, people in foreground, existing anime characters, Japanese torii, Japanese pagoda, modern cars, photorealistic, 3D render
+```
+
+## 3-3. 산방산
+
+- **파일**: `place-sanbangsan.jpg`
+- **비율**: 16:10 (800×500)
+
+**Prompt**
+```
+Sanbangsan, a massive bell-shaped dome mountain in the center, a field of yellow canola flowers in the foreground and blue-teal sea to the side, bright day, Jeju Island, Korea, bright daytime anime scenery. Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 16:10
+```
+**Negative**
+```
+text, letters, logo, watermark, people in foreground, existing anime characters, Japanese torii, Japanese pagoda, modern cars, photorealistic, 3D render
+```
+
+## 3-4. 성산일출봉
+
+- **파일**: `place-seongsan.jpg`
+- **비율**: 16:10 (800×500)
+
+**Prompt**
+```
+Seongsan Ilchulbong, a crater peak rising from the sea, with the sun rising behind it, teal sea and orange sunrise glow, Jeju Island, Korea, bright daytime anime scenery. Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 16:10
+```
+**Negative**
+```
+text, letters, logo, watermark, people in foreground, existing anime characters, Japanese torii, Japanese pagoda, modern cars, photorealistic, 3D render
+```
+
+## 3-5 ★. 삼성혈
+
+- **파일**: `place-samseonghyeol.jpg`
+- **비율**: 16:10 (800×500)
+
+**Prompt**
+```
+A quiet forest clearing with three small holes in the ground arranged in a triangle, surrounded by old trees, dappled daylight, Jeju Island, Korea, bright daytime anime scenery. Keep the key subject in the central horizontal band (image will also be cropped very wide). Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 16:10
+```
+**Negative**
+```
+text, letters, logo, watermark, people in foreground, existing anime characters, Japanese torii, Japanese pagoda, modern cars, photorealistic, 3D render
+```
+
+## 3-6. 제주목 관아
+
+- **파일**: `place-gwana.jpg`
+- **비율**: 16:10 (800×500)
+
+**Prompt**
+```
+Gwandeokjeong, a traditional Korean pavilion with a dark tiled roof and red wooden pillars, basalt stone wall, clear blue sky, Jeju Island, Korea, bright daytime anime scenery. Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 16:10
+```
+**Negative**
+```
+text, letters, logo, watermark, people in foreground, existing anime characters, Japanese torii, Japanese pagoda, modern cars, photorealistic, 3D render
+```
+
+## 3-7. 혼인지
+
+- **파일**: `place-honinji.jpg`
+- **비율**: 16:10 (800×500)
+
+**Prompt**
+```
+A small round pond surrounded by lush grasses and shrubs, the sky reflected in the water, calm morning, Jeju Island, Korea, bright daytime anime scenery. Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 16:10
+```
+**Negative**
+```
+text, letters, logo, watermark, people in foreground, existing anime characters, Japanese torii, Japanese pagoda, modern cars, photorealistic, 3D render
+```
+
+## 3-8 ★. 귀덕 복덕개
+
+- **파일**: `place-gwideok.jpg`
+- **비율**: 16:10 (800×500)
+
+**Prompt**
+```
+A small Jeju fishing harbor of black basalt rocks and a stone breakwater, one small boat, calm teal sea, Jeju Island, Korea, bright daytime anime scenery. Keep the key subject in the central horizontal band (image will also be cropped very wide). Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 16:10
+```
+**Negative**
+```
+text, letters, logo, watermark, people in foreground, existing anime characters, Japanese torii, Japanese pagoda, modern cars, photorealistic, 3D render
+```
+
+## 3-9. 칠머리당
+
+- **파일**: `place-chilmeori.jpg`
+- **비율**: 16:10 (800×500)
+
+**Prompt**
+```
+A small Korean shamanic shrine on a seaside hill with ropes of five-colored cloth strips fluttering, sea and sky behind, Jeju Island, Korea, bright daytime anime scenery. Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 16:10
+```
+**Negative**
+```
+text, letters, logo, watermark, people in foreground, existing anime characters, Japanese torii, Japanese pagoda, modern cars, photorealistic, 3D render
+```
+
+## 3-10. 우도
+
+- **파일**: `place-udo.jpg`
+- **비율**: 16:10 (800×500)
+
+**Prompt**
+```
+View across the sea to Udo, a low flat island with a white lighthouse, white sand beach in the foreground, Jeju Island, Korea, bright daytime anime scenery. Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 16:10
+```
+**Negative**
+```
+text, letters, logo, watermark, people in foreground, existing anime characters, Japanese torii, Japanese pagoda, modern cars, photorealistic, 3D render
+```
+
+## 4. 음력 2월 · 칠머리당 영등굿
+
+- **파일**: `season-yeongdeunggut.jpg`
+- **비율**: 4:3 (1200×900)
+- **내용**: 이른 봄 흐린 바닷가의 영등굿. 왼쪽에 오색 천 휘날리는 대나무 깃대, 가운데~오른쪽에 바다를 향한 작은 사람들, 오른쪽 아래 바다에 띄우는 짚배. 실제 굿 순서·복장은 재현하지 않고 분위기만.
+
+**Prompt**
+```
+A Korean seaside shamanic ritual for the wind goddess on an overcast early-spring day in Jeju: on the left a tall bamboo pole with long five-colored cloth strips (red, yellow, blue, green, white) streaming in the wind, in the center-right a small crowd of villagers in simple traditional Korean clothing seen from behind facing the sea, small figures without facial detail, in the lower right a small straw boat being floated out on teal waves. The colored cloth is the only vivid color; mood is hopeful and windy. Traditional Korean, NOT Japanese. Japanese TV anime background art in the look of a feudal-fantasy adventure anime: hand-painted gouache scenery, clean ink outlines on foreground objects, flat cel shading with one hard shadow tone, soft atmospheric gradients in the sky, subtle film grain. color palette: basalt charcoal #1F2430, sea teal #0F766E, deep sea #0B4F4A, oreum green #6B8F5E, sand #FAF7F2, tangerine accent #F26B1D used sparingly. --ar 4:3
+```
+**Negative**
+```
+text, letters, logo, watermark, people in foreground, existing anime characters, Japanese torii, Japanese pagoda, modern cars, photorealistic, 3D render
 ```
