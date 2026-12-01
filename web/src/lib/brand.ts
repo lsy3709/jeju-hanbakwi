@@ -10,5 +10,6 @@ export const BRAND = {
 // 머리말 메뉴. 화면을 더하면 여기에 한 줄 추가합니다.
 export const NAV_ITEMS = [
   { href: "/", label: "홈" },
+  { href: "/explore", label: "탐색" },
   { href: "/myth", label: "신화 여행" },
 ];
