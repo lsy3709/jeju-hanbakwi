@@ -1,7 +1,7 @@
 // 제주 신화 여행 패키지 소개 화면(/myth).
 // 토스 첫 화면 구성 분석 문서에서 함께 고른 내용을 반영했습니다:
 //   A 고정 첫 화면 → B 패키지(글 스크롤 + 고정 휴대폰) → C 가운데 큰 문장(낱말이 밝아짐, 바탕이 검정으로)
-//   → E 제주의 신들(어두운 긴 고정 구역) → D 장소 카드 줄(가로로 흐름) → 여행 흐름 → 음력 2월 한정
+//   → E 제주의 신들(어두운 긴 고정 구역) → 신화·전설 20개 사진 카드(종류 칩으로 거르기) → D 장소 카드 줄(가로로 흐름) → 여행 흐름 → 음력 2월 한정
 //   → F 마무리(첫 문장을 다시 말함) + 바닥글
 // 구역마다 바탕색(흰색 · 모래색 · 검정)을 번갈아 쓰고, 강조색(주황)은 가격과 패키지 버튼에만 씁니다.
 // 넓은 화면에서만 고정 구역을 쓰고, 좁은 화면에서는 내용을 차례대로 쌓습니다.
@@ -18,6 +18,7 @@ import { MythGods } from "@/components/myth/MythGods";
 import { MythHero } from "@/components/myth/MythHero";
 import { MythPlaces } from "@/components/myth/MythPlaces";
 import { MythStatement } from "@/components/myth/MythStatement";
+import { MythStories } from "@/components/myth/MythStories";
 import { MYTH_COPY, MYTH_STEPS } from "@/lib/myth-packages";
 
 export const metadata: Metadata = { title: "제주 신화 여행" };
@@ -28,6 +29,7 @@ const SECTIONS: ProgressItem[] = [
   { id: "packages", label: "패키지" },
   { id: "statement", label: "걸어서 만나는 신화" },
   { id: "gods", label: "제주의 신들" },
+  { id: "stories", label: "스무 가지 이야기" },
   { id: "places", label: "신화가 깃든 자리" },
   { id: "steps", label: "여행 흐름" },
   { id: "season", label: "음력 2월 한정" },
@@ -49,6 +51,8 @@ export default function MythPage() {
 
       <MythStatement />
       <MythGods />
+      {/* 검정(신들) → 흰색(이야기 카드) → 모래색(장소) 순으로 바탕이 번갈아 바뀝니다. */}
+      <MythStories />
       <MythPlaces />
 
       <MythSection id="steps">
