@@ -7,16 +7,19 @@ import { MapPin } from "lucide-react";
 import { SpotImage } from "@/components/SpotImage";
 import { IndoorBadge } from "@/components/SpotCard";
 import { Empty } from "@/components/States";
+import { useLang } from "@/hooks/useLang";
 import { buildQuery } from "@/lib/format";
+import { themeLabel } from "@/lib/i18n";
 import { getSpot } from "@/lib/spots";
 
 export default function SpotDetailPage() {
   const params = useParams<{ id: string }>();
+  const { lang, t } = useLang();
   // 임시 데이터에서 찾습니다. (3일차에 서버에 물어보는 것으로 바뀝니다)
   const spot = getSpot(params.id);
 
   if (!spot) {
-    return <Empty title="이 장소를 찾을 수 없어요" hint="주소가 틀렸거나 사라진 장소일 수 있어요." />;
+    return <Empty title={t.notFoundTitle} hint={t.notFoundHint} />;
   }
 
   return (
@@ -43,7 +46,7 @@ export default function SpotDetailPage() {
                 href={`/explore${buildQuery({ theme: tag })}`}
                 className="rounded-pill bg-teal-50 px-3 py-1 text-sm font-medium text-secondary hover:underline"
               >
-                #{tag}
+                #{themeLabel(lang, tag)}
               </Link>
             </li>
           ))}

@@ -1,12 +1,16 @@
+"use client";
+
 // 관광지 카드 한 장. 홈·탐색에서 같이 씁니다.
 import Link from "next/link";
+import { useLang } from "@/hooks/useLang";
 import type { Spot } from "@/lib/types";
 import { SpotImage } from "./SpotImage";
 
 export function IndoorBadge({ indoor }: { indoor: boolean }) {
+  const { t } = useLang();
   return (
     <span className="rounded-pill bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-secondary">
-      {indoor ? "실내" : "실외"}
+      {indoor ? t.indoor : t.outdoor}
     </span>
   );
 }
