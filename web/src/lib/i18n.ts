@@ -19,9 +19,7 @@ export type Messages = {
   brandName: string;
   description: string;
   greeting: string;
-  nav: { home: string; explore: string };
-  menuOpen: string;
-  menuClose: string;
+  nav: { explore: string; myth: string };
   language: string;
   searchPlaceholder: string;
   searchLabel: string;
@@ -46,9 +44,7 @@ const ko: Messages = {
   brandName: BRAND.name,
   description: BRAND.description,
   greeting: BRAND.greeting,
-  nav: { home: "홈", explore: "탐색" },
-  menuOpen: "메뉴 열기",
-  menuClose: "메뉴 닫기",
+  nav: { explore: "탐색", myth: "신화 여행" },
   language: "언어",
   searchPlaceholder: "관광지 이름이나 키워드를 검색해 보세요",
   searchLabel: "관광지 검색",
@@ -72,9 +68,7 @@ const en: Messages = {
   brandName: "Jeju Island Folktales",
   description: "Find places in Jeju that match your taste.",
   greeting: "Where shall we go around Jeju?",
-  nav: { home: "Home", explore: "Explore" },
-  menuOpen: "Open menu",
-  menuClose: "Close menu",
+  nav: { explore: "Explore", myth: "Myth Trips" },
   language: "Language",
   searchPlaceholder: "Search by place name or keyword",
   searchLabel: "Search places",
@@ -101,9 +95,7 @@ const ja: Messages = {
   brandName: "済州島の説話物語",
   description: "好みに合った済州の観光地を探せます。",
   greeting: "済州のどこを巡りましょうか？",
-  nav: { home: "ホーム", explore: "探す" },
-  menuOpen: "メニューを開く",
-  menuClose: "メニューを閉じる",
+  nav: { explore: "探す", myth: "神話の旅" },
   language: "言語",
   searchPlaceholder: "観光地名やキーワードで検索",
   searchLabel: "観光地を検索",
@@ -130,9 +122,7 @@ const zh: Messages = {
   brandName: "济州岛传说故事",
   description: "寻找符合你喜好的济州景点。",
   greeting: "想去济州哪里转一圈？",
-  nav: { home: "首页", explore: "探索" },
-  menuOpen: "打开菜单",
-  menuClose: "关闭菜单",
+  nav: { explore: "探索", myth: "神话之旅" },
   language: "语言",
   searchPlaceholder: "搜索景点名称或关键词",
   searchLabel: "搜索景点",
@@ -159,9 +149,7 @@ const es: Messages = {
   brandName: "Leyendas de la isla de Jeju",
   description: "Encuentra lugares de Jeju a tu gusto.",
   greeting: "¿Por dónde recorremos Jeju?",
-  nav: { home: "Inicio", explore: "Explorar" },
-  menuOpen: "Abrir menú",
-  menuClose: "Cerrar menú",
+  nav: { explore: "Explorar", myth: "Viaje mítico" },
   language: "Idioma",
   searchPlaceholder: "Busca por nombre o palabra clave",
   searchLabel: "Buscar lugares",

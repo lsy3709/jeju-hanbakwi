@@ -8,11 +8,11 @@ export const BRAND = {
   greeting: "어디로 한 바퀴 돌까요?",
 };
 
-/** 머리말 왼쪽 서비스 이름을 누르면 가는 곳. 이 서비스의 주제인 신화 여행 화면입니다. */
-export const BRAND_HREF = "/myth";
+/** 머리말 왼쪽 서비스 이름을 누르면 가는 곳(홈). 메뉴에 홈이 없어서 이름이 홈으로 가는 길입니다. */
+export const BRAND_HREF = "/";
 
 // 머리말 가운데 메뉴. 화면을 더하면 여기에 한 줄 추가하고, 이름은 i18n.ts 의 nav 에 언어별로 적습니다.
 export const NAV_ITEMS = [
-  { href: "/", key: "home" },
   { href: "/explore", key: "explore" },
+  { href: "/myth", key: "myth" },
 ] as const;

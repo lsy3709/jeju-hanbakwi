@@ -11,6 +11,7 @@ describe("parseLang", () => {
 });
 
 describe("getMessages", () => {
+  it("메뉴 이름이 언어마다 있다", () => expect(getMessages("ja").nav.myth).toBe("神話の旅"));
   it("한국어 서비스 이름은 brand.ts 와 같다", () => expect(getMessages("ko").brandName).toBe("제주섬 설화 이야기"));
   it("개수 문구를 언어마다 만든다", () => {
     expect(getMessages("ko").totalCount(3)).toBe("총 3곳");
