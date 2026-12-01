@@ -2,6 +2,7 @@
 // 한국어 문구는 brand.ts 를 그대로 가져와서, 서비스 이름·문구를 고칠 곳이 한 군데로 남게 했습니다.
 // 관광지 이름·소개, 신화 이야기처럼 서버에서 오는 내용은 아직 한국어만 있습니다(번역하려면 서버부터 바꿔야 함).
 import { BRAND } from "./brand";
+import { MYTH_PAGE, type MythPageCopy } from "./i18n-myth";
 import { MYTH_COPY } from "./myth-packages";
 
 export const LANGS = [
@@ -45,6 +46,10 @@ export type Messages = {
   regions: Record<string, string>;
   myth: { eyebrow: string; title: string; body: string; cta: string };
   footer: { menu: string; notice: string };
+  /** 사진을 받기 전 빈 사진 자리의 이름표 앞말 */
+  photoSlot: string;
+  /** 신화 여행 화면(/myth) 문구 — lib/i18n-myth.ts */
+  mythPage: MythPageCopy;
   /** 테마 값(한국어, 주소에 쓰임)은 그대로 두고 보이는 이름만 바꿉니다. */
   themes: Record<string, string>;
 };
@@ -77,6 +82,8 @@ const ko: Messages = {
   regions: {},
   myth: { eyebrow: "신화 여행", title: MYTH_COPY.heroLines.join(" "), body: MYTH_COPY.heroBody, cta: MYTH_COPY.heroCta },
   footer: { menu: "둘러보기", notice: MYTH_COPY.notice },
+  photoSlot: "사진 자리",
+  mythPage: MYTH_PAGE.ko,
   themes: {},
 };
 
@@ -116,6 +123,8 @@ const en: Messages = {
     cta: "See myth trips",
   },
   footer: { menu: "Browse", notice: "This is a sample site for a class. Products, prices and itineraries are not actually for sale." },
+  photoSlot: "Photo placeholder",
+  mythPage: MYTH_PAGE.en,
   themes: {
     바다: "Sea", 오름: "Oreum", 숲: "Forest", 폭포: "Waterfall", 박물관: "Museum", 체험: "Activities",
     카페: "Cafe", 시장: "Market", 역사: "History", 아이와: "With kids", 사진: "Photo spots", 드라이브: "Drive",
@@ -158,6 +167,8 @@ const ja: Messages = {
     cta: "神話の旅を見る",
   },
   footer: { menu: "メニュー", notice: "このサイトは授業用のサンプルです。商品・価格・日程は実際には販売していません。" },
+  photoSlot: "写真予定地",
+  mythPage: MYTH_PAGE.ja,
   themes: {
     바다: "海", 오름: "オルム", 숲: "森", 폭포: "滝", 박물관: "博物館", 체험: "体験",
     카페: "カフェ", 시장: "市場", 역사: "歴史", 아이와: "子どもと", 사진: "写真映え", 드라이브: "ドライブ",
@@ -200,6 +211,8 @@ const zh: Messages = {
     cta: "查看神话之旅",
   },
   footer: { menu: "浏览", notice: "本网站为课程示例。商品、价格和行程并未实际销售。" },
+  photoSlot: "照片位置",
+  mythPage: MYTH_PAGE.zh,
   themes: {
     바다: "大海", 오름: "火山丘", 숲: "森林", 폭포: "瀑布", 박물관: "博物馆", 체험: "体验",
     카페: "咖啡馆", 시장: "市场", 역사: "历史", 아이와: "亲子", 사진: "拍照", 드라이브: "自驾",
@@ -242,6 +255,8 @@ const es: Messages = {
     cta: "Ver viajes míticos",
   },
   footer: { menu: "Explorar", notice: "Este sitio es un ejemplo para una clase. Los productos, precios e itinerarios no están a la venta." },
+  photoSlot: "Espacio para foto",
+  mythPage: MYTH_PAGE.es,
   themes: {
     바다: "Mar", 오름: "Oreum", 숲: "Bosque", 폭포: "Cascada", 박물관: "Museo", 체험: "Actividades",
     카페: "Cafetería", 시장: "Mercado", 역사: "Historia", 아이와: "Con niños", 사진: "Fotos", 드라이브: "Ruta en coche",

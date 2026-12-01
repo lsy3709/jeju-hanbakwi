@@ -8,28 +8,30 @@ import { Reveal } from "@/components/Reveal";
 import { StoryCard } from "@/components/StoryCard";
 import { WordReveal } from "@/components/WordReveal";
 import { chip } from "@/components/ui";
+import { useLang } from "@/hooks/useLang";
 import { STORY_FILTERS, useStoryFilter } from "@/hooks/useStoryFilter";
-import { MYTH_COPY } from "@/lib/myth-packages";
+import { kindLabel } from "@/lib/i18n-myth";
 import { storiesByKind, type MythStory } from "@/lib/myth-stories";
 
 export function MythStories({ stories }: { stories: MythStory[] }) {
+  const m = useLang().t.mythPage; // 고른 언어의 신화 화면 문구
   const { kind, setKind, visible } = useStoryFilter(stories);
 
   return (
     <MythSection id="stories">
-      <WordReveal text={MYTH_COPY.storiesTitle} className="text-3xl font-bold leading-snug md:text-5xl" />
-      <p className="mt-4 max-w-xl text-muted md:text-lg">{MYTH_COPY.storiesBody}</p>
+      <WordReveal text={m.storiesTitle} className="text-3xl font-bold leading-snug md:text-5xl" />
+      <p className="mt-4 max-w-xl text-muted md:text-lg">{m.storiesBody}</p>
 
       <div className="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 py-1" role="group" aria-label="이야기 종류">
         {STORY_FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={kind === f} onClick={() => setKind(f)} className={chip(kind === f)}>
-            {f} {storiesByKind(stories, f).length}
+            {kindLabel(m, f)} {storiesByKind(stories, f).length}
           </button>
         ))}
       </div>
 
       {visible.length === 0 ? (
-        <p className="mt-10 rounded-card bg-sand p-8 text-center text-muted">이 종류의 이야기가 아직 없어요.</p>
+        <p className="mt-10 rounded-card bg-sand p-8 text-center text-muted">{m.storiesEmpty}</p>
       ) : (
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {/* 한 줄(3칸) 안에서 왼쪽부터 차례로 올라옵니다. */}
@@ -41,7 +43,7 @@ export function MythStories({ stories }: { stories: MythStory[] }) {
         </ul>
       )}
 
-      <p className="mt-10 text-xs text-muted">{MYTH_COPY.storiesNotice}</p>
+      <p className="mt-10 text-xs text-muted">{m.storiesNotice}</p>
     </MythSection>
   );
 }

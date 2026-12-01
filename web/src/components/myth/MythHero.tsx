@@ -6,16 +6,17 @@
 import { useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
 import { PhotoSlot } from "@/components/PhotoSlot";
+import { useLang } from "@/hooks/useLang";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
-import { MYTH_COPY } from "@/lib/myth-packages";
 import { revealedCount } from "@/lib/scroll";
 
 export function MythHero() {
+  const m = useLang().t.mythPage; // 고른 언어의 신화 화면 문구
   const ref = useRef<HTMLElement>(null);
   const desktop = useIsDesktop();
   const progress = useScrollProgress(ref, "pinned");
-  const lines = MYTH_COPY.heroLines;
+  const lines = m.heroLines;
   // 고정 구간의 앞 2/3 동안 제목이 다 나오고, 나머지는 다 나온 화면을 잠시 머물게 합니다.
   const shown = desktop ? revealedCount(progress * 1.5, lines.length) : lines.length;
   const done = shown >= lines.length;
@@ -38,13 +39,13 @@ export function MythHero() {
         <div className={MYTH_CONTAINER}>
           {/* 바탕색 없이 사진 카드만 그림자로 살짝 떠 보이게 하고, 열 때 카드 전체가 먼저 올라옵니다. */}
           <div className="relative flex min-h-[70vh] items-end overflow-hidden rounded-[32px] shadow-xl shadow-ink/10 motion-safe:animate-intro md:h-[calc(100vh-6rem)]">
-            <PhotoSlot label="한라산과 오름 능선" tone="brand" labelAt="top" className="absolute inset-0 p-6" />
+            <PhotoSlot label={m.heroPhoto} tone="brand" labelAt="top" className="absolute inset-0 p-6" />
             <div className="relative max-w-3xl space-y-6 p-6 pb-14 text-white md:p-14">
               <span
                 style={badge.style}
                 className={`inline-block rounded-pill bg-white/15 px-3 py-1 text-xs font-semibold ${badge.className}`}
               >
-                {MYTH_COPY.badge}
+                {m.badge}
               </span>
               <h1 className="text-4xl font-bold leading-tight md:text-6xl" aria-label={lines.join(" ")}>
                 {lines.map((line, i) => {
@@ -57,12 +58,12 @@ export function MythHero() {
                 })}
               </h1>
               <div style={rest.style} className={`space-y-6 ${rest.className}`}>
-                <p className="whitespace-pre-line text-white/80 md:text-lg">{MYTH_COPY.heroBody}</p>
+                <p className="whitespace-pre-line text-white/80 md:text-lg">{m.heroBody}</p>
                 <a
                   href="#packages"
                   className="inline-flex rounded-pill bg-white px-6 py-3 font-bold text-ink hover:bg-white/90"
                 >
-                  {MYTH_COPY.heroCta}
+                  {m.heroCta}
                 </a>
               </div>
             </div>

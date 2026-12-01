@@ -7,12 +7,14 @@ import { useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { Reveal } from "@/components/Reveal";
+import { useLang } from "@/hooks/useLang";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
-import { MYTH_COPY, type MythGod } from "@/lib/myth-packages";
+import type { MythGod } from "@/lib/myth-packages";
 import { stepIndex } from "@/lib/scroll";
 
 export function MythGods({ gods }: { gods: MythGod[] }) {
+  const m = useLang().t.mythPage; // 고른 언어의 신화 화면 문구
   const ref = useRef<HTMLElement>(null);
   const desktop = useIsDesktop();
   const progress = useScrollProgress(ref, "pinned");
@@ -28,8 +30,8 @@ export function MythGods({ gods }: { gods: MythGod[] }) {
     >
       <div className="py-24 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center md:py-0">
         <div className={MYTH_CONTAINER}>
-          <p className="text-sm font-semibold text-white/50">{MYTH_COPY.godsTitle}</p>
-          <p className="mt-2 max-w-xl text-white/60">{MYTH_COPY.godsBody}</p>
+          <p className="text-sm font-semibold text-white/50">{m.godsTitle}</p>
+          <p className="mt-2 max-w-xl text-white/60">{m.godsBody}</p>
 
           {desktop ? (
             <div className="mt-10 grid grid-cols-2 items-center gap-12">

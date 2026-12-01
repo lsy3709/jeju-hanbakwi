@@ -6,17 +6,18 @@
 import { useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
 import { Reveal } from "@/components/Reveal";
+import { useLang } from "@/hooks/useLang";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
-import { MYTH_COPY } from "@/lib/myth-packages";
 import { revealedCount } from "@/lib/scroll";
 
 export function MythStatement() {
+  const m = useLang().t.mythPage; // 고른 언어의 신화 화면 문구
   const ref = useRef<HTMLElement>(null);
   const desktop = useIsDesktop();
   const progress = useScrollProgress(ref, "pinned");
 
-  const lines = MYTH_COPY.statement.split("\n").map((line) => line.split(" "));
+  const lines = m.statement.split("\n").map((line) => line.split(" "));
   const total = lines.flat().length;
   const lit = desktop ? revealedCount(progress * 1.25, total) : total;
   const dark = !desktop || progress > 0.5;
@@ -34,7 +35,7 @@ export function MythStatement() {
         <Reveal className={`${MYTH_CONTAINER} text-center`}>
           <p
             className="text-4xl font-bold leading-tight md:text-6xl"
-            aria-label={MYTH_COPY.statement.replace("\n", " ")}
+            aria-label={m.statement.replace("\n", " ")}
           >
             {lines.map((words, li) => (
               <span key={li} className="block" aria-hidden>

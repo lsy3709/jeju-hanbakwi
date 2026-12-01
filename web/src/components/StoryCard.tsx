@@ -6,6 +6,8 @@
 import { useState } from "react";
 import { MapPin } from "lucide-react";
 import { PhotoSlot } from "@/components/PhotoSlot";
+import { useLang } from "@/hooks/useLang";
+import { kindLabel } from "@/lib/i18n-myth";
 import type { MythStory } from "@/lib/myth-stories";
 
 type Props = {
@@ -17,6 +19,7 @@ type Props = {
 
 export function StoryCard({ story, placeFirst = false, regionLabel }: Props) {
   const { image } = story;
+  const m = useLang().t.mythPage; // 카드의 고정 문구만 번역(이야기 내용은 서버 데이터라 한국어)
   // 사진 주소가 없거나 불러오지 못하면 사진 자리로 바꿉니다.
   const [failed, setFailed] = useState(!image.src);
 
@@ -36,7 +39,7 @@ export function StoryCard({ story, placeFirst = false, regionLabel }: Props) {
       <div className="flex flex-1 flex-col gap-2 p-5">
         <p className="text-xs font-semibold text-secondary">
           {regionLabel && `${regionLabel} · `}
-          {story.kind} · {story.hero}
+          {kindLabel(m, story.kind)} · {story.hero}
         </p>
         {/* 특정 장소가 없는 이야기(섬 전체)는 장소 대신 이야기 제목을 큰 제목으로 둡니다. */}
         {placeFirst && story.place ? (
@@ -51,18 +54,18 @@ export function StoryCard({ story, placeFirst = false, regionLabel }: Props) {
           <h3 className="text-lg font-bold">{story.title}</h3>
         )}
         <p className="text-sm text-muted">{story.summary}</p>
-        {!placeFirst && story.place && <p className="text-sm font-medium">장소 · {story.place}</p>}
+        {!placeFirst && story.place && <p className="text-sm font-medium">{m.place} · {story.place}</p>}
 
         <details className="group mt-1">
-          <summary className="cursor-pointer text-sm font-semibold text-secondary">이야기 펼치기</summary>
+          <summary className="cursor-pointer text-sm font-semibold text-secondary">{m.storyOpen}</summary>
           <p className="mt-2 text-sm leading-relaxed">{story.story}</p>
         </details>
 
         <p className="mt-auto pt-3 text-[11px] text-muted">
-          사진:{" "}
+          {m.photo}:{" "}
           {image.sourceUrl ? (
             <a href={image.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-ink">
-              {image.credit || "원본"}
+              {image.credit || m.photoOriginal}
             </a>
           ) : (
             image.credit

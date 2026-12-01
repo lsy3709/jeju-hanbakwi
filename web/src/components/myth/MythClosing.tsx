@@ -7,13 +7,15 @@
 import { useMemo, useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
 import { Reveal } from "@/components/Reveal";
+import { useLang } from "@/hooks/useLang";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
-import { MYTH_COPY, mythPlaces, nameCloud, type MythGod, type MythPackage } from "@/lib/myth-packages";
+import { mythPlaces, nameCloud, type MythGod, type MythPackage } from "@/lib/myth-packages";
 import { revealedCount } from "@/lib/scroll";
 
 // 서버에서 받기 전(또는 받지 못했을 때)에는 빈 목록이 와서, 이름 구름 없이 문장과 바닥글만 보입니다.
 export function MythClosing({ packages, gods }: { packages: MythPackage[]; gods: MythGod[] }) {
+  const m = useLang().t.mythPage; // 고른 언어의 신화 화면 문구
   // 화면을 채우는 이름들: 신 이름과 장소 이름을 번갈아 섞습니다.
   const cloud = useMemo(
     () => nameCloud(gods.map((g) => g.name), mythPlaces(packages).map((p) => p.place)),
@@ -50,7 +52,7 @@ export function MythClosing({ packages, gods }: { packages: MythPackage[]; gods:
               {/* 좁은 화면은 고정 효과가 없어서, 문장과 버튼이 차례로 올라오게 합니다. */}
               <Reveal>
                 <h2 className="text-4xl font-bold leading-tight md:text-6xl">
-                  {MYTH_COPY.heroLines.map((line) => (
+                  {m.heroLines.map((line) => (
                     <span key={line} className="block">
                       {line}
                     </span>
@@ -62,7 +64,7 @@ export function MythClosing({ packages, gods }: { packages: MythPackage[]; gods:
                   href="#packages"
                   className="inline-flex rounded-pill bg-white px-6 py-3 font-bold text-ink hover:bg-white/90"
                 >
-                  {MYTH_COPY.closingCta}
+                  {m.closingCta}
                 </a>
               </Reveal>
             </div>
@@ -74,10 +76,10 @@ export function MythClosing({ packages, gods }: { packages: MythPackage[]; gods:
       <footer className="border-t border-white/10 py-16">
         <div className={`${MYTH_CONTAINER} grid gap-12 md:grid-cols-[1fr_auto_auto] md:gap-16`}>
           <p className="text-2xl font-bold leading-snug text-white/90 md:text-[28px]">
-            {MYTH_COPY.heroLines.join(" ")}
+            {m.heroLines.join(" ")}
           </p>
-          <nav aria-label="신화 여행 바로 가기">
-            <p className="mb-4 text-sm text-white/40">신화 여행</p>
+          <nav aria-label={m.footerTrips}>
+            <p className="mb-4 text-sm text-white/40">{m.footerTrips}</p>
             <ul className="space-y-3">
               {packages.map((pkg) => (
                 <li key={pkg.id}>
@@ -88,27 +90,27 @@ export function MythClosing({ packages, gods }: { packages: MythPackage[]; gods:
               ))}
             </ul>
           </nav>
-          <nav aria-label="둘러보기">
-            <p className="mb-4 text-sm text-white/40">둘러보기</p>
+          <nav aria-label={m.footerBrowse}>
+            <p className="mb-4 text-sm text-white/40">{m.footerBrowse}</p>
             <ul className="space-y-3">
               <li>
                 <a href="#gods" className="font-semibold text-white/75 hover:text-white">
-                  {MYTH_COPY.godsTitle}
+                  {m.godsTitle}
                 </a>
               </li>
               <li>
                 <a href="#places" className="font-semibold text-white/75 hover:text-white">
-                  {MYTH_COPY.placesTitle}
+                  {m.placesTitle}
                 </a>
               </li>
               <li>
                 <a href="#season" className="font-semibold text-white/75 hover:text-white">
-                  음력 2월 한정
+                  {m.seasonLabel}
                 </a>
               </li>
             </ul>
           </nav>
-          <p className="text-xs text-white/40 md:col-span-3">{MYTH_COPY.notice}</p>
+          <p className="text-xs text-white/40 md:col-span-3">{m.notice}</p>
         </div>
       </footer>
     </section>

@@ -9,11 +9,13 @@ import { MYTH_CONTAINER } from "@/components/MythSection";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
+import { useLang } from "@/hooks/useLang";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
-import { MYTH_COPY, mythPlaces, type MythPackage } from "@/lib/myth-packages";
+import { mythPlaces, type MythPackage } from "@/lib/myth-packages";
 
 export function MythPlaces({ packages }: { packages: MythPackage[] }) {
+  const m = useLang().t.mythPage; // 고른 언어의 신화 화면 문구
   const places = useMemo(() => mythPlaces(packages), [packages]);
   const ref = useRef<HTMLElement>(null);
   const desktop = useIsDesktop();
@@ -25,8 +27,8 @@ export function MythPlaces({ packages }: { packages: MythPackage[] }) {
   return (
     <section id="places" ref={ref} className="scroll-mt-14 overflow-hidden bg-sand py-24 md:py-40">
       <div className={`${MYTH_CONTAINER} space-y-4`}>
-        <WordReveal text={MYTH_COPY.placesTitle} className="text-3xl font-bold md:text-5xl" />
-        <p className="max-w-xl text-muted md:text-lg">{MYTH_COPY.placesBody}</p>
+        <WordReveal text={m.placesTitle} className="text-3xl font-bold md:text-5xl" />
+        <p className="max-w-xl text-muted md:text-lg">{m.placesBody}</p>
       </div>
       <div className="no-scrollbar mt-12 overflow-x-auto md:overflow-visible">
         <ul

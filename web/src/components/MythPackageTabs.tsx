@@ -10,9 +10,12 @@ import { ChevronRight, MapPin } from "lucide-react";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { Reveal } from "@/components/Reveal";
 import { useActiveIndex } from "@/hooks/useActiveIndex";
-import { countStops, formatWon, periodLabel, type MythPackage } from "@/lib/myth-packages";
+import { useLang } from "@/hooks/useLang";
+import { countStops, type MythPackage } from "@/lib/myth-packages";
 
 export function MythPackageTabs({ packages }: { packages: MythPackage[] }) {
+  // 기간·장소 수·가격·일차 같은 문구는 고른 언어로 씁니다(패키지 이름·일정 내용은 서버 데이터라 한국어).
+  const m = useLang().t.mythPage;
   const blockRefs = useRef<(HTMLLIElement | null)[]>([]);
   const getBlocks = useCallback(() => blockRefs.current, []);
   const activeIndex = useActiveIndex(getBlocks);
@@ -50,8 +53,8 @@ export function MythPackageTabs({ packages }: { packages: MythPackage[] }) {
                   <p className="text-muted md:text-lg">{pkg.summary}</p>
                   <PackageChips pkg={pkg} />
                   <p className="text-2xl font-bold text-primary">
-                    {formatWon(pkg.price)}
-                    <span className="ml-1 text-sm font-medium text-muted">1인 · 예시 가격</span>
+                    {m.price(pkg.price)}
+                    <span className="ml-1 text-sm font-medium text-muted">{m.priceNote}</span>
                   </p>
                   <Reveal delay={150} className="pt-4 md:hidden">
                     <ItineraryPhone pkg={pkg} />
@@ -100,6 +103,7 @@ function PackageCompare({
   activeIndex: number;
   onSelect: (i: number) => void;
 }) {
+  const m = useLang().t.mythPage;
   return (
     <Reveal className="no-scrollbar -mx-4 mt-10 overflow-x-auto px-4 md:mx-0 md:px-0">
       <ul aria-label="패키지 한눈에 비교" className="flex gap-3 md:grid md:grid-cols-3 md:gap-4">
@@ -118,9 +122,10 @@ function PackageCompare({
               </span>
               <span className="mt-1 block font-bold">{pkg.title}</span>
               <span className="mt-3 block text-sm text-muted">
-                {periodLabel(pkg.nights)} · 장소 {countStops(pkg)}곳{pkg.season ? ` · ${pkg.season}` : ""}
+                {m.period(pkg.nights)} · {m.stops(countStops(pkg))}
+                {pkg.season ? ` · ${pkg.season}` : ""}
               </span>
-              <span className="mt-1 block font-bold text-primary">{formatWon(pkg.price)}</span>
+              <span className="mt-1 block font-bold text-primary">{m.price(pkg.price)}</span>
             </button>
           </li>
         ))}
@@ -130,11 +135,12 @@ function PackageCompare({
 }
 
 function PackageChips({ pkg }: { pkg: MythPackage }) {
+  const m = useLang().t.mythPage;
   const chip = "rounded-pill bg-ink/5 px-3 py-1 font-medium text-ink/70";
   return (
     <div className="flex flex-wrap gap-2 text-sm">
-      <span className={chip}>{periodLabel(pkg.nights)}</span>
-      <span className={chip}>장소 {countStops(pkg)}곳</span>
+      <span className={chip}>{m.period(pkg.nights)}</span>
+      <span className={chip}>{m.stops(countStops(pkg))}</span>
       {pkg.season && <span className={chip}>{pkg.season}</span>}
     </div>
   );
@@ -142,6 +148,7 @@ function PackageChips({ pkg }: { pkg: MythPackage }) {
 
 /** 휴대폰 모양 틀 안에 첫 장소 사진 자리 + 일정 타임라인 */
 function ItineraryPhone({ pkg }: { pkg: MythPackage }) {
+  const m = useLang().t.mythPage;
   const firstPlace = pkg.days[0]?.stops[0]?.place ?? pkg.title;
   return (
     <div className="mx-auto w-full max-w-[320px] rounded-[40px] border-8 border-ink bg-surface p-4 shadow-xl">
@@ -153,7 +160,7 @@ function ItineraryPhone({ pkg }: { pkg: MythPackage }) {
         {pkg.days.map((d) => (
           <li key={d.day}>
             <p className="text-sm font-bold">
-              {d.day}일차 <span className="font-medium text-muted">· {d.title}</span>
+              {m.day(d.day)} <span className="font-medium text-muted">· {d.title}</span>
             </p>
             <ul className="mt-2 space-y-2 border-l-2 border-line pl-3">
               {d.stops.map((s) => (
@@ -174,7 +181,7 @@ function ItineraryPhone({ pkg }: { pkg: MythPackage }) {
         href="#closing"
         className="mt-5 flex items-center justify-center gap-1 rounded-pill bg-primary py-3 text-sm font-bold text-white hover:bg-primary-dark"
       >
-        이 여행 알아보기 <ChevronRight size={16} aria-hidden />
+        {m.tripCta} <ChevronRight size={16} aria-hidden />
       </a>
     </div>
   );

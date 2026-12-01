@@ -1,7 +1,7 @@
 "use client";
 
 // 신화 여행 화면(/myth)의 본문. 화면 구성 설명은 app/myth/page.tsx 에 있습니다.
-// 이야기·패키지·신은 서버(GET /myth/...)에서 받아 오고(hooks/useMythData), 화면 문구는 lib/myth-packages.ts 의 MYTH_COPY 를 씁니다.
+// 이야기·패키지·신은 서버(GET /myth/...)에서 받아 오고(hooks/useMythData), 화면 문구는 고른 언어의 문구(lib/i18n-myth.ts)를 씁니다.
 // 서버가 꺼져 있어도 문구로만 된 구역(첫 화면 · 큰 문장 · 여행 흐름 · 마무리)은 그대로 보입니다.
 import { BookOpen, Footprints, Sparkles } from "lucide-react";
 import { MythPackageTabs } from "@/components/MythPackageTabs";
@@ -17,41 +17,33 @@ import { MythHero } from "@/components/myth/MythHero";
 import { MythPlaces } from "@/components/myth/MythPlaces";
 import { MythStatement } from "@/components/myth/MythStatement";
 import { MythStories } from "@/components/myth/MythStories";
+import { useLang } from "@/hooks/useLang";
 import { useMythData } from "@/hooks/useMythData";
-import { MYTH_COPY, MYTH_STEPS } from "@/lib/myth-packages";
 
 // 왼쪽 진행 표시에 나오는 구역. id 는 각 구역의 id 와 같아야 합니다.
-// 여행 흐름 세 단계(MYTH_STEPS)의 아이콘: 고르기 · 듣기(읽기) · 걷기
+// 여행 흐름 세 단계(문구의 steps)의 아이콘: 고르기 · 듣기(읽기) · 걷기
 const STEP_ICONS = [Sparkles, BookOpen, Footprints];
 
-const SECTIONS: ProgressItem[] = [
-  { id: "intro", label: "처음" },
-  { id: "packages", label: "패키지" },
-  { id: "statement", label: "걸어서 만나는 신화" },
-  { id: "gods", label: "제주의 신들" },
-  { id: "stories", label: "스무 가지 이야기" },
-  { id: "places", label: "신화가 깃든 자리" },
-  { id: "steps", label: "여행 흐름" },
-  { id: "season", label: "음력 2월 한정" },
-  { id: "closing", label: "마무리" },
-];
+const SECTION_IDS = ["intro", "packages", "statement", "gods", "stories", "places", "steps", "season", "closing"];
 
 export function MythContent() {
+  const m = useLang().t.mythPage; // 고른 언어의 신화 화면 문구
+  const sections: ProgressItem[] = SECTION_IDS.map((id) => ({ id, label: m.sections[id] ?? id }));
   const { state, retry } = useMythData();
   const data = state.status === "ready" ? state.data : null;
 
   return (
     // break-keep: 한국어 낱말이 중간에서 끊기지 않게 합니다(좁은 화면).
     <div className="break-keep">
-      <SectionProgress items={SECTIONS} />
+      <SectionProgress items={sections} />
 
       <MythHero />
 
       <MythSection id="packages" tone="sand">
-        <WordReveal text={MYTH_COPY.packagesTitle} className="text-3xl font-bold leading-snug md:text-5xl" />
-        {state.status === "loading" && <Loading text="신화 여행을 불러오는 중이에요..." />}
+        <WordReveal text={m.packagesTitle} className="text-3xl font-bold leading-snug md:text-5xl" />
+        {state.status === "loading" && <Loading text={m.loading} />}
         {state.status === "error" && <ErrorState message={state.message} onRetry={retry} />}
-        {data && (data.packages.length > 0 ? <MythPackageTabs packages={data.packages} /> : <Empty title="아직 준비된 신화 여행이 없어요." />)}
+        {data && (data.packages.length > 0 ? <MythPackageTabs packages={data.packages} /> : <Empty title={m.empty} />)}
       </MythSection>
 
       <MythStatement />
@@ -63,13 +55,13 @@ export function MythContent() {
       {data && data.packages.length > 0 && <MythPlaces packages={data.packages} />}
 
       <MythSection id="steps">
-        <WordReveal text={MYTH_COPY.stepsTitle} className="text-3xl font-bold md:text-5xl" />
+        <WordReveal text={m.stepsTitle} className="text-3xl font-bold md:text-5xl" />
         {/* 아이콘 동그라미를 선으로 이어 "차례대로 하는 일"로 보이게 합니다.
             좁은 화면: 세로로 쌓고 아이콘 아래로 선 · 넓은 화면: 세 칸 가로, 아이콘 오른쪽으로 다음 칸까지 선 */}
         <ol className="mt-12 grid gap-10 md:grid-cols-3">
-          {MYTH_STEPS.map((step, i) => {
+          {m.steps.map((step, i) => {
             const Icon = STEP_ICONS[i] ?? Sparkles;
-            const last = i === MYTH_STEPS.length - 1;
+            const last = i === m.steps.length - 1;
             return (
               <Reveal as="li" key={step.title} delay={i * 150} className="relative flex gap-5 md:block">
                 {!last && (
@@ -95,18 +87,18 @@ export function MythContent() {
       <MythSection id="season" tone="sand">
         <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
           <div className="space-y-5">
-            <p className="text-sm font-semibold text-muted">음력 2월 한정</p>
-            <WordReveal text={MYTH_COPY.darkTitle} className="text-3xl font-bold leading-snug md:text-5xl" />
-            <p className="whitespace-pre-line text-muted md:text-lg">{MYTH_COPY.darkBody}</p>
+            <p className="text-sm font-semibold text-muted">{m.seasonLabel}</p>
+            <WordReveal text={m.darkTitle} className="text-3xl font-bold leading-snug md:text-5xl" />
+            <p className="whitespace-pre-line text-muted md:text-lg">{m.darkBody}</p>
             <a
               href="#packages"
               className="inline-flex rounded-pill border border-ink/20 px-5 py-2.5 text-sm font-bold hover:bg-ink/5"
             >
-              패키지 일정 보기
+              {m.seasonCta}
             </a>
           </div>
           <Reveal>
-            <PhotoSlot label="칠머리당 영등굿" className="aspect-[4/3] rounded-[28px]" />
+            <PhotoSlot label={m.seasonPhoto} className="aspect-[4/3] rounded-[28px]" />
           </Reveal>
         </div>
       </MythSection>
