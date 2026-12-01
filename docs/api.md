@@ -62,6 +62,10 @@
 | GET | `/meta` | - | 화면에서 쓰는 선택지 |
 | GET | `/spots` | - | 관광지 목록 |
 | GET | `/spots/{id}` | - | 관광지 한 곳 (없으면 404) |
+| GET | `/myth/stories` | - | 신화·전설 이야기 목록 (내 주제) |
+| GET | `/myth/stories/{id}` | - | 이야기 하나 (없으면 404) |
+| GET | `/myth/packages` | - | 신화 여행 패키지 (예시 상품) |
+| GET | `/myth/gods` | - | 제주를 지키는 신들 |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
 | GET | `/me` | 필요 | 로그인한 사용자 |
@@ -114,6 +118,73 @@
 
 ```json
 { "items": [ Spot, ... ], "total": 42, "page": 1, "size": 20 }
+```
+
+### 신화 여행 (내 주제) — `/myth/...`
+
+학습용 샘플 데이터입니다. 패키지의 가격·일정은 예시이며 실제로 판매하지 않습니다. 목록은 모두 화면에 보여 줄 순서로 옵니다.
+
+#### MythStory (신화 이야기)
+
+```json
+{
+  "id": "seolmundae",
+  "title": "섬을 빚은 설문대할망",
+  "kind": "전설",
+  "hero": "설문대할망",
+  "place": "제주돌문화공원",
+  "region": "제주시",
+  "summary": "한 줄 요약",
+  "story": "줄거리",
+  "keywords": ["창조", "거인", "오름"],
+  "public_title": "설문대할망",
+  "image_url": "/myth/stories/seolmundae.jpg",
+  "image_alt": "사진에 보이는 것",
+  "image_credit": "Bernard Gagnon",
+  "image_license": "CC0",
+  "image_source_url": "https://commons.wikimedia.org/wiki/File:..."
+}
+```
+
+- `id` 는 숫자가 아니라 글자입니다(웹 주소·사진 파일 이름과 같음).
+- `kind`: 본풀이 · 전설 · 민속신앙
+- `place`, `region` 은 `null` 일 수 있습니다(특정 장소가 없는 본풀이). `region`: 제주시 · 서귀포시
+- `public_title` 은 공공데이터 "제주신화정보"에 실린 같은 이야기의 제목. 없으면 `null`.
+- `image_url` 은 Spot 과 달리 **웹의 `public` 폴더 안 경로**입니다(`/myth/...`). 웹은 그대로 쓰고, 앱은 웹 주소를 앞에 붙입니다. `image_credit`·`image_license` 는 사진 아래에 보여 줍니다.
+
+#### GET /myth/stories
+
+쿼리(모두 선택): `kind`(본풀이 · 전설 · 민속신앙, 다른 값이면 `422`), `q`(제목·주인공·장소·낱말에서 찾기, 띄어쓰기 무시, 50자까지)
+
+```json
+{ "items": [ MythStory, ... ], "total": 20 }
+```
+
+#### GET /myth/packages
+
+```json
+[
+  {
+    "id": "yeongdeung",
+    "title": "바람의 여신 영등할망",
+    "myth": "영등할망",
+    "nights": 2,
+    "price": 359000,
+    "summary": "한 줄 소개",
+    "season": "음력 2월 한정",
+    "days": [
+      { "day": 1, "title": "여신이 들어오는 포구", "stops": [ { "time": "오후", "place": "귀덕 복덕개", "story": "짧은 이야기" } ] }
+    ]
+  }
+]
+```
+
+- `nights` 가 `0` 이면 당일. `season` 은 늘 떠날 수 있으면 `null`.
+
+#### GET /myth/gods
+
+```json
+[ { "id": "seolmundae", "name": "설문대할망", "role": "섬을 빚은 거인 여신", "story": "짧은 이야기", "places": ["제주돌문화공원", "한라산 영실"] } ]
 ```
 
 ### GET /weather

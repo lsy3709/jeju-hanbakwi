@@ -6,6 +6,10 @@
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
   list_spots(page, size) → (목록, 전체 개수)
   get_spot(spot_id) → 한 곳 또는 None
+  list_myth_stories(kind) → 신화 이야기 목록      (내 주제: 제주 신화 여행)
+  get_myth_story(story_id) → 이야기 하나 또는 None
+  list_myth_packages() → 신화 여행 패키지 목록
+  list_myth_gods() → 신 목록
 """
 
 from functools import lru_cache
@@ -38,6 +42,25 @@ class SupabaseRepo:
     def get_spot(self, spot_id: int):
         result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
         return result.data[0] if result.data else None
+
+    # ---------- 내 주제: 제주 신화 여행 ----------
+    # sort_order 는 화면에 보여 줄 순서라 응답에서는 빼고, 정렬에만 씁니다.
+    def list_myth_stories(self, kind: str | None = None):
+        """신화 이야기를 화면 순서대로. kind 가 있으면 그 종류만."""
+        query = self.db.table("myth_stories").select("*")
+        if kind:
+            query = query.eq("kind", kind)
+        return query.order("sort_order").execute().data
+
+    def get_myth_story(self, story_id: str):
+        result = self.db.table("myth_stories").select("*").eq("id", story_id).limit(1).execute()
+        return result.data[0] if result.data else None
+
+    def list_myth_packages(self):
+        return self.db.table("myth_packages").select("*").order("sort_order").execute().data
+
+    def list_myth_gods(self):
+        return self.db.table("myth_gods").select("*").order("sort_order").execute().data
 
 
 def get_repo() -> SupabaseRepo:

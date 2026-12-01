@@ -38,6 +38,59 @@ SPOTS = [
 ]
 
 
+def make_story(sort_order: int, story_id: str, title: str, kind: str, hero: str, place: str | None, keywords: list[str]) -> dict:
+    """DB 의 myth_stories 한 줄과 같은 모양(sort_order 포함)."""
+    return {
+        "id": story_id,
+        "sort_order": sort_order,
+        "title": title,
+        "kind": kind,
+        "hero": hero,
+        "place": place,
+        "region": "제주시" if place else None,
+        "summary": f"{title} 요약",
+        "story": f"{title} 줄거리",
+        "keywords": keywords,
+        "public_title": None,
+        "image_url": f"/myth/stories/{story_id}.jpg",
+        "image_alt": "사진 설명",
+        "image_credit": "찍은 사람",
+        "image_license": "CC0",
+        "image_source_url": None,
+    }
+
+
+# 신화 이야기 4건 (일부러 sort_order 를 섞어 두어 순서 정렬도 확인합니다)
+MYTH_STORIES = [
+    make_story(2, "samseong", "탐라를 연 삼성신화", "본풀이", "고·양·부 삼신인", "삼성혈", ["탐라", "건국"]),
+    make_story(1, "seolmundae", "섬을 빚은 설문대할망", "전설", "설문대할망", "제주돌문화공원", ["창조", "거인", "오름"]),
+    make_story(3, "yeongdeung", "바람의 여신 영등할망", "민속신앙", "영등할망", "칠머리당", ["바람", "바다"]),
+    make_story(4, "chogong", "초공본풀이", "본풀이", "자지명왕아기씨", None, ["무조신"]),
+]
+
+MYTH_PACKAGES = [
+    {
+        "id": "samseong", "sort_order": 2, "title": "탐라 개국 신화 여행", "myth": "고·양·부 삼신인",
+        "nights": 1, "price": 219000, "summary": "요약", "season": None,
+        "days": [{"day": 1, "title": "첫날", "stops": [{"time": "오후", "place": "삼성혈", "story": "이야기"}]}],
+    },
+    {
+        "id": "seolmundae", "sort_order": 1, "title": "설문대할망 창조 신화 길", "myth": "설문대할망",
+        "nights": 2, "price": 389000, "summary": "요약", "season": None,
+        "days": [{"day": 1, "title": "첫날", "stops": [{"time": "오후", "place": "제주돌문화공원", "story": "이야기"}]}],
+    },
+]
+
+MYTH_GODS = [
+    {"id": "seolmundae", "sort_order": 1, "name": "설문대할망", "role": "섬을 빚은 거인 여신", "story": "이야기", "places": ["제주돌문화공원"]},
+    {"id": "yeongdeung", "sort_order": 2, "name": "영등할망", "role": "바람의 여신", "story": "이야기", "places": ["칠머리당"]},
+]
+
+
+def _by_order(rows: list[dict]) -> list[dict]:
+    return sorted((dict(r) for r in rows), key=lambda r: r["sort_order"])
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
@@ -48,3 +101,16 @@ class FakeRepo:
 
     def get_spot(self, spot_id):
         return next((s for s in self.spots if s["id"] == spot_id), None)
+
+    # ---------- 신화 여행 ----------
+    def list_myth_stories(self, kind=None):
+        return [s for s in _by_order(MYTH_STORIES) if kind is None or s["kind"] == kind]
+
+    def get_myth_story(self, story_id):
+        return next((s for s in MYTH_STORIES if s["id"] == story_id), None)
+
+    def list_myth_packages(self):
+        return _by_order(MYTH_PACKAGES)
+
+    def list_myth_gods(self):
+        return _by_order(MYTH_GODS)
