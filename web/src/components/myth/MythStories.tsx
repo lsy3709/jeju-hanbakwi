@@ -1,6 +1,6 @@
 "use client";
 
-// 제주 신화·전설 20개를 사진 카드로 보여 주는 구역.
+// 제주 신화·전설을 사진 카드로 보여 주는 구역. 이야기 목록은 서버에서 받아 넘겨받습니다.
 // 위쪽 칩으로 종류(본풀이·전설·민속신앙)를 거르고, 카드의 "이야기 펼치기"를 누르면 줄거리 전체가 보입니다.
 // 사진을 못 불러오면 단색 사진 자리(PhotoSlot)로 바꿔서, 사진 하나 때문에 카드가 깨지지 않게 합니다.
 import { useState } from "react";
@@ -10,10 +10,10 @@ import { WordReveal } from "@/components/WordReveal";
 import { chip } from "@/components/ui";
 import { STORY_FILTERS, useStoryFilter } from "@/hooks/useStoryFilter";
 import { MYTH_COPY } from "@/lib/myth-packages";
-import { MYTH_STORIES, storiesByKind, type MythStory } from "@/lib/myth-stories";
+import { storiesByKind, type MythStory } from "@/lib/myth-stories";
 
-export function MythStories() {
-  const { kind, setKind, visible } = useStoryFilter(MYTH_STORIES);
+export function MythStories({ stories }: { stories: MythStory[] }) {
+  const { kind, setKind, visible } = useStoryFilter(stories);
 
   return (
     <MythSection id="stories">
@@ -23,7 +23,7 @@ export function MythStories() {
       <div className="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 py-1" role="group" aria-label="이야기 종류">
         {STORY_FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={kind === f} onClick={() => setKind(f)} className={chip(kind === f)}>
-            {f} {storiesByKind(MYTH_STORIES, f).length}
+            {f} {storiesByKind(stories, f).length}
           </button>
         ))}
       </div>
@@ -46,8 +46,9 @@ export function MythStories() {
 }
 
 function StoryCard({ story }: { story: MythStory }) {
-  const [failed, setFailed] = useState(false);
   const { image } = story;
+  // 사진 주소가 없거나 불러오지 못하면 사진 자리로 바꿉니다.
+  const [failed, setFailed] = useState(!image.src);
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface">
@@ -77,10 +78,14 @@ function StoryCard({ story }: { story: MythStory }) {
 
         <p className="mt-auto pt-3 text-[11px] text-muted">
           사진:{" "}
-          <a href={image.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-ink">
-            {image.credit}
-          </a>{" "}
-          · {image.license}
+          {image.sourceUrl ? (
+            <a href={image.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-ink">
+              {image.credit || "원본"}
+            </a>
+          ) : (
+            image.credit
+          )}
+          {image.license && ` · ${image.license}`}
         </p>
       </div>
     </article>

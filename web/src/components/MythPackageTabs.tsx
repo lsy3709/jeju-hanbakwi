@@ -9,13 +9,13 @@ import { useCallback, useRef } from "react";
 import { ChevronRight, MapPin } from "lucide-react";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { useActiveIndex } from "@/hooks/useActiveIndex";
-import { MYTH_PACKAGES, countStops, formatWon, periodLabel, type MythPackage } from "@/lib/myth-packages";
+import { countStops, formatWon, periodLabel, type MythPackage } from "@/lib/myth-packages";
 
-export function MythPackageTabs() {
+export function MythPackageTabs({ packages }: { packages: MythPackage[] }) {
   const blockRefs = useRef<(HTMLLIElement | null)[]>([]);
   const getBlocks = useCallback(() => blockRefs.current, []);
   const activeIndex = useActiveIndex(getBlocks);
-  const active = MYTH_PACKAGES[activeIndex] ?? MYTH_PACKAGES[0];
+  const active = packages[activeIndex] ?? packages[0];
 
   // 오른쪽 점을 누르면 그 패키지 글로 이동합니다(움직임 줄이기 설정이면 바로 이동).
   const goTo = (i: number) => {
@@ -26,7 +26,7 @@ export function MythPackageTabs() {
   return (
     <div className="md:grid md:grid-cols-2 md:gap-12">
       <ol aria-label="신화 여행 패키지">
-        {MYTH_PACKAGES.map((pkg, i) => {
+        {packages.map((pkg, i) => {
           const isActive = i === activeIndex;
           return (
             <li
@@ -62,7 +62,7 @@ export function MythPackageTabs() {
         <div className="sticky top-24 space-y-4 py-6">
           <ItineraryPhone pkg={active} />
           <div className="flex justify-center gap-2" aria-label="패키지 위치">
-            {MYTH_PACKAGES.map((pkg, i) => (
+            {packages.map((pkg, i) => (
               <button
                 key={pkg.id}
                 type="button"

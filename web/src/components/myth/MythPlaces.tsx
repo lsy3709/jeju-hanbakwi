@@ -4,17 +4,16 @@
 // 넓은 화면: 구역이 화면을 지나가는 동안 장소 카드 줄이 스크롤에 맞춰 왼쪽으로 흘러갑니다.
 // 좁은 화면: 흐르지 않고 손가락으로 가로로 밀어 봅니다.
 // 카드는 테두리 없이 흰 카드와 모래색 바탕의 차이로만 나눕니다.
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { WordReveal } from "@/components/WordReveal";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
-import { MYTH_COPY, MYTH_PACKAGES, mythPlaces } from "@/lib/myth-packages";
+import { MYTH_COPY, mythPlaces, type MythPackage } from "@/lib/myth-packages";
 
-const PLACES = mythPlaces(MYTH_PACKAGES);
-
-export function MythPlaces() {
+export function MythPlaces({ packages }: { packages: MythPackage[] }) {
+  const places = useMemo(() => mythPlaces(packages), [packages]);
   const ref = useRef<HTMLElement>(null);
   const desktop = useIsDesktop();
   const progress = useScrollProgress(ref, "pass");
@@ -33,7 +32,7 @@ export function MythPlaces() {
           style={shift}
           className="flex w-max snap-x gap-4 px-4 will-change-transform lg:px-12 xl:pl-[max(3rem,calc((100vw-72rem)/2+3rem))]"
         >
-          {PLACES.map((p) => (
+          {places.map((p) => (
             <li key={p.place} className="w-64 shrink-0 snap-start overflow-hidden rounded-card bg-surface md:w-72">
               <PhotoSlot label={p.place} className="h-44" />
               <div className="space-y-1 p-5">

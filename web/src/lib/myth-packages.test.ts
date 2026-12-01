@@ -1,31 +1,32 @@
 import { describe, expect, it } from "vitest";
-import { MYTH_PACKAGES, countStops, formatWon, mythPlaces, periodLabel, type MythPackage } from "./myth-packages";
+import { countStops, formatWon, mythPlaces, nameCloud, periodLabel } from "./myth-packages";
+import { TEST_PACKAGES } from "./myth-test-data";
 
 describe("mythPlaces", () => {
-  it("모든 패키지의 장소를 처음 나온 순서대로 모은다", () => {
-    const places = mythPlaces(MYTH_PACKAGES);
-    expect(places[0]).toEqual({
-      place: "제주돌문화공원",
-      story: MYTH_PACKAGES[0].days[0].stops[0].story,
-      myth: "설문대할망",
-    });
-    expect(places).toHaveLength(10);
+  it("모든 패키지의 장소를 처음 나온 순서대로, 겹치지 않게 모은다", () => {
+    const places = mythPlaces(TEST_PACKAGES);
+    expect(places.map((p) => p.place)).toEqual(["제주돌문화공원", "한라산 영실", "산방산", "삼성혈"]);
+    // 두 번 나온 장소는 처음 것의 이야기를 씁니다
+    expect(places[0]).toEqual({ place: "제주돌문화공원", story: "공원 이야기", myth: "설문대할망" });
   });
-  it("같은 장소가 두 번 나오면 한 번만 넣는다", () => {
-    const stop = { time: "오전", place: "삼성혈", story: "이야기" };
-    const pkg: MythPackage = {
-      id: "x",
-      title: "t",
-      myth: "m",
-      nights: 1,
-      price: 0,
-      summary: "",
-      days: [
-        { day: 1, title: "", stops: [stop] },
-        { day: 2, title: "", stops: [stop] },
-      ],
-    };
-    expect(mythPlaces([pkg])).toHaveLength(1);
+  it("패키지가 없으면 빈 목록(서버에서 받기 전)", () => {
+    expect(mythPlaces([])).toEqual([]);
+  });
+});
+
+describe("nameCloud", () => {
+  it("장소 사이사이에 신 이름을 앞에서부터 끼운다", () => {
+    expect(nameCloud(["설문대할망", "영등할망"], ["돌문화공원", "산방산", "우도"])).toEqual([
+      "설문대할망",
+      "돌문화공원",
+      "영등할망",
+      "산방산",
+      "우도",
+    ]);
+  });
+  it("같은 이름은 한 번만 넣고(화면 key 가 겹치지 않게), 빈 목록이면 빈 목록", () => {
+    expect(nameCloud(["우도"], ["우도", "성산"])).toEqual(["우도", "성산"]);
+    expect(nameCloud([], [])).toEqual([]);
   });
 });
 
@@ -46,17 +47,9 @@ describe("periodLabel", () => {
   });
 });
 
-describe("MYTH_PACKAGES", () => {
-  it("일정 일수가 박 수 + 1 과 같다", () => {
-    for (const pkg of MYTH_PACKAGES) {
-      expect(pkg.days).toHaveLength(pkg.nights + 1);
-    }
-  });
-  it("id 가 겹치지 않는다(탭 선택에 씀)", () => {
-    const ids = MYTH_PACKAGES.map((p) => p.id);
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-  it("들르는 장소 수를 센다", () => {
-    expect(countStops(MYTH_PACKAGES[0])).toBe(4);
+describe("countStops", () => {
+  it("일정 전체에 들르는 장소 수를 센다", () => {
+    expect(countStops(TEST_PACKAGES[0])).toBe(3);
+    expect(countStops(TEST_PACKAGES[1])).toBe(2);
   });
 });

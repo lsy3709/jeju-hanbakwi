@@ -1,0 +1,127 @@
+// 서버(api/) 부르기. 화면·훅은 fetch 를 직접 쓰지 않고 이 파일의 함수만 부릅니다.
+// 서버는 snake_case(public_title), 화면은 camelCase(publicTitle)를 쓰므로 여기서 한 번 바꿔 줍니다(어댑터).
+// 그래서 서버 응답 모양이 바뀌어도 이 파일만 고치면 됩니다. 응답 모양은 docs/api.md 를 따릅니다.
+import type { MythGod, MythPackage } from "./myth-packages";
+import { MYTH_KINDS, type MythKind, type MythStory } from "./myth-stories";
+
+/**
+ * 서버 주소를 정합니다.
+ * 휴대폰에서 개발 서버를 IP 로 열면(http://192.168.0.5:3000) 휴대폰에게 localhost 는 휴대폰 자신입니다.
+ * 그래서 설정이 localhost 인데 화면을 다른 주소로 열었으면, 서버 주소의 호스트를 화면을 연 호스트로 바꿉니다.
+ */
+export function resolveApiBase(envUrl: string | undefined, pageHost?: string): string {
+  const base = (envUrl || "http://localhost:8000").replace(/\/+$/, "");
+  if (!pageHost || pageHost === "localhost" || pageHost === "127.0.0.1") return base;
+  const url = new URL(base);
+  if (url.hostname !== "localhost" && url.hostname !== "127.0.0.1") return base;
+  url.hostname = pageHost;
+  return url.toString().replace(/\/+$/, "");
+}
+
+function apiBase(): string {
+  const host = typeof window === "undefined" ? undefined : window.location.hostname;
+  return resolveApiBase(process.env.NEXT_PUBLIC_API_URL, host);
+}
+
+/** 서버가 오류로 답했거나 아예 닿지 않았을 때. status 0 = 서버에 닿지 못함(꺼져 있음 등) */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(`${apiBase()}${path}`, { signal });
+  } catch (err) {
+    if (signal?.aborted) throw err; // 화면을 떠나 취소한 것은 오류로 보이지 않게 그대로 넘깁니다
+    throw new ApiError("서버에 연결하지 못했어요. 서버가 켜져 있는지 확인해 주세요.", 0);
+  }
+  if (!res.ok) {
+    const body = await res.json().catch(() => null);
+    throw new ApiError(body?.detail ?? `서버가 오류로 답했어요 (${res.status})`, res.status);
+  }
+  return res.json() as Promise<T>;
+}
+
+// ---------- 신화 여행: 서버 응답 모양 (docs/api.md) ----------
+
+export type ApiMythStory = {
+  id: string;
+  title: string;
+  kind: string;
+  hero: string;
+  place: string | null;
+  region: string | null;
+  summary: string;
+  story: string;
+  keywords: string[];
+  public_title: string | null;
+  image_url: string | null;
+  image_alt: string;
+  image_credit: string | null;
+  image_license: string | null;
+  image_source_url: string | null;
+};
+
+export type ApiMythPackage = Omit<MythPackage, "season"> & { season: string | null };
+export type ApiMythGod = MythGod & { id: string };
+
+// ---------- 서버 모양 → 화면 모양 ----------
+
+export function toMythStory(raw: ApiMythStory): MythStory {
+  // 모르는 종류가 오면 화면의 종류 칩에서 빠지지 않게 "전설"로 둡니다(DB 는 세 종류만 허락하므로 드문 일).
+  const kind = (MYTH_KINDS as string[]).includes(raw.kind) ? (raw.kind as MythKind) : "전설";
+  const region = raw.region === "제주시" || raw.region === "서귀포시" ? raw.region : null;
+  return {
+    id: raw.id,
+    title: raw.title,
+    kind,
+    hero: raw.hero,
+    place: raw.place,
+    region,
+    summary: raw.summary,
+    story: raw.story,
+    keywords: raw.keywords ?? [],
+    publicTitle: raw.public_title,
+    image: {
+      src: raw.image_url ?? "",
+      alt: raw.image_alt,
+      credit: raw.image_credit ?? "",
+      license: raw.image_license ?? "",
+      sourceUrl: raw.image_source_url,
+    },
+  };
+}
+
+export function toMythPackage(raw: ApiMythPackage): MythPackage {
+  // 화면은 "기간 한정 없음"을 undefined 로 다룹니다(서버는 null).
+  return { ...raw, season: raw.season ?? undefined };
+}
+
+export function toMythGod(raw: ApiMythGod): MythGod {
+  return { name: raw.name, role: raw.role, story: raw.story, places: raw.places ?? [] };
+}
+
+// ---------- 신화 여행: 부르는 함수 ----------
+
+export type MythData = { stories: MythStory[]; packages: MythPackage[]; gods: MythGod[] };
+
+/** 신화 화면에 필요한 세 가지를 한꺼번에(동시에) 받아 옵니다. 하나라도 실패하면 오류. */
+export async function fetchMythData(signal?: AbortSignal): Promise<MythData> {
+  const [stories, packages, gods] = await Promise.all([
+    getJson<{ items: ApiMythStory[] }>("/myth/stories", signal),
+    getJson<ApiMythPackage[]>("/myth/packages", signal),
+    getJson<ApiMythGod[]>("/myth/gods", signal),
+  ]);
+  return {
+    stories: stories.items.map(toMythStory),
+    packages: packages.map(toMythPackage),
+    gods: gods.map(toMythGod),
+  };
+}

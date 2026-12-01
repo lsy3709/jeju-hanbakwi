@@ -1,6 +1,6 @@
 # 제주 신화·전설 샘플 데이터 (20개)
 
-데이터 파일: `web/src/lib/myth-stories.ts` · 사진: `web/public/myth/stories/` · 테스트: `web/src/lib/myth-stories.test.ts`
+데이터: DB `myth_stories` 테이블(`supabase/seed_myth.sql`, 서버 `GET /myth/stories`) · 모양·거르기 함수: `web/src/lib/myth-stories.ts` · 사진: `web/public/myth/stories/` · 테스트: `web/src/lib/myth-stories.test.ts`(사진 파일이 모두 있는지 포함)
 
 ## 1. 공공데이터에서 찾은 것
 
