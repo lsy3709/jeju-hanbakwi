@@ -111,7 +111,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 구글 로그인 · `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ⏳ 웹 코드에 로그인이 아직 없어 넣지 않음 |
 | 휴대폰 폭(375px)으로 배포 웹 보기 | ⏳ 넓은 화면에서만 봄 |
 | `jeju-hanbakwi-api.vercel.app` 주소 | — 다른 사람의 프로젝트가 쓰고 있어 `-beta` 주소를 받음 |
-| 자동 배포(CI/CD) — 두 프로젝트의 Production Branch 를 `my-jeju` 로, 서버 Root Directory 를 `api` 로 | ⏳ 이 줄을 푸시해서 확인하는 중 |
+| 자동 배포(CI/CD) — 두 프로젝트의 Production Branch 를 `my-jeju` 로, 서버 Root Directory 를 `api` 로 | ✅ 76be59e 푸시 → 웹·서버 모두 `git` 출처 production 배포가 저절로 생겨 Ready, 두 주소가 새 배포를 가리키고 `/myth` 화면·`/health`·`/myth/packages` 정상 |
 
 ### 신화 화면 ↔ 서버 연결 (2026-12-01)
 
