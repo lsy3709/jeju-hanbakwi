@@ -1,0 +1,75 @@
+"use client";
+
+// 신화·전설 이야기 카드 한 장. 신화 여행 화면(이야기 20개)과 탐색 화면에서 같이 씁니다.
+// placeFirst 면 장소(관광지) 이름을 큰 제목으로, 이야기 제목을 그 아래에 둡니다 — 탐색은 "어디에 가면 어떤 설화가 있나"를 보여 주기 때문입니다.
+// 사진을 못 불러오면 단색 사진 자리(PhotoSlot)로 바꿔서, 사진 하나 때문에 카드가 깨지지 않게 합니다.
+import { useState } from "react";
+import { MapPin } from "lucide-react";
+import { PhotoSlot } from "@/components/PhotoSlot";
+import type { MythStory } from "@/lib/myth-stories";
+
+type Props = {
+  story: MythStory;
+  placeFirst?: boolean;
+  /** 카드 위 작은 이름표 앞에 붙일 지역 이름(탐색 화면) */
+  regionLabel?: string;
+};
+
+export function StoryCard({ story, placeFirst = false, regionLabel }: Props) {
+  const { image } = story;
+  // 사진 주소가 없거나 불러오지 못하면 사진 자리로 바꿉니다.
+  const [failed, setFailed] = useState(!image.src);
+
+  return (
+    <article className="flex h-full flex-col overflow-hidden rounded-card bg-surface shadow-sm">
+      {failed ? (
+        <PhotoSlot label={story.place ?? story.title} className="aspect-4/3" />
+      ) : (
+        <img
+          src={image.src}
+          alt={image.alt}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="aspect-4/3 w-full object-cover"
+        />
+      )}
+      <div className="flex flex-1 flex-col gap-2 p-5">
+        <p className="text-xs font-semibold text-secondary">
+          {regionLabel && `${regionLabel} · `}
+          {story.kind} · {story.hero}
+        </p>
+        {/* 특정 장소가 없는 이야기(섬 전체)는 장소 대신 이야기 제목을 큰 제목으로 둡니다. */}
+        {placeFirst && story.place ? (
+          <>
+            <h3 className="flex items-center gap-1.5 text-xl font-bold">
+              <MapPin size={18} className="shrink-0 text-primary" aria-hidden />
+              {story.place}
+            </h3>
+            <p className="font-semibold">{story.title}</p>
+          </>
+        ) : (
+          <h3 className="text-lg font-bold">{story.title}</h3>
+        )}
+        <p className="text-sm text-muted">{story.summary}</p>
+        {!placeFirst && story.place && <p className="text-sm font-medium">장소 · {story.place}</p>}
+
+        <details className="group mt-1">
+          <summary className="cursor-pointer text-sm font-semibold text-secondary">이야기 펼치기</summary>
+          <p className="mt-2 text-sm leading-relaxed">{story.story}</p>
+        </details>
+
+        <p className="mt-auto pt-3 text-[11px] text-muted">
+          사진:{" "}
+          {image.sourceUrl ? (
+            <a href={image.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-ink">
+              {image.credit || "원본"}
+            </a>
+          ) : (
+            image.credit
+          )}
+          {image.license && ` · ${image.license}`}
+        </p>
+      </div>
+    </article>
+  );
+}

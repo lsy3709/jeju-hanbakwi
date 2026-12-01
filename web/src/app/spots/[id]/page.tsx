@@ -43,7 +43,8 @@ export default function SpotDetailPage() {
           {spot.theme_tags.map((tag) => (
             <li key={tag}>
               <Link
-                href={`/explore${buildQuery({ theme: tag })}`}
+                // 탐색은 테마 대신 지역·검색으로 거르므로, 태그를 검색어로 넘겨 관련 설화를 찾게 합니다.
+                href={`/explore${buildQuery({ q: tag })}`}
                 className="rounded-pill bg-teal-50 px-3 py-1 text-sm font-medium text-secondary hover:underline"
               >
                 #{themeLabel(lang, tag)}

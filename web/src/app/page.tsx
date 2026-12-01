@@ -1,6 +1,6 @@
 "use client";
 
-// 홈: 큰 인사 + 검색바 → 테마 칩 → 신화 여행 입구(검정 배너) → "지금 가기 좋은 곳"
+// 홈: 큰 인사 + 검색바 → 지역 칩(탐색으로) → 신화 여행 입구(검정 배너) → "지금 가기 좋은 곳"
 // 제목 크기·간격은 신화 여행 화면과 같게(SectionHeading) 맞췄습니다.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,11 +11,13 @@ import { SpotCard } from "@/components/SpotCard";
 import { ThemeChips } from "@/components/ThemeChips";
 import { useLang } from "@/hooks/useLang";
 import { buildQuery } from "@/lib/format";
-import { findSpots, THEMES } from "@/lib/spots";
+import { regionLabel } from "@/lib/i18n";
+import { MYTH_REGIONS } from "@/lib/myth-regions";
+import { findSpots } from "@/lib/spots";
 
 export default function HomePage() {
   const router = useRouter();
-  const { t } = useLang();
+  const { lang, t } = useLang();
   // 임시 데이터의 앞쪽 6건 (3일차에 서버에서 받아 옵니다)
   const recommended = findSpots().slice(0, 6);
 
@@ -29,8 +31,13 @@ export default function HomePage() {
       </section>
 
       <section className="space-y-6">
-        <SectionHeading title={t.themesTitle} />
-        <ThemeChips themes={THEMES} onSelect={(theme) => router.push(`/explore${buildQuery({ theme })}`)} />
+        <SectionHeading title={t.regionsTitle} />
+        <ThemeChips
+          themes={MYTH_REGIONS}
+          onSelect={(region) => router.push(`/explore${buildQuery({ region })}`)}
+          labelOf={(r) => regionLabel(lang, r)}
+          ariaLabel={t.regionsTitle}
+        />
       </section>
 
       {/* 이 서비스의 주제인 신화 여행으로 들어가는 입구. 신화 화면 첫 장면과 같은 문장·검정 바탕을 씁니다. */}

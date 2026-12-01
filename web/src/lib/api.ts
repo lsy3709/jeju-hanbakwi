@@ -125,3 +125,9 @@ export async function fetchMythData(signal?: AbortSignal): Promise<MythData> {
     gods: gods.map(toMythGod),
   };
 }
+
+/** 탐색 화면용: 신화·전설 이야기만 받아 옵니다. */
+export async function fetchMythStories(signal?: AbortSignal): Promise<MythStory[]> {
+  const body = await getJson<{ items: ApiMythStory[] }>("/myth/stories", signal);
+  return body.items.map(toMythStory);
+}

@@ -39,6 +39,10 @@ export type Messages = {
   retry: string;
   tagline: string;
   exploreBody: string;
+  regionsTitle: string;
+  storyCount: (n: number) => string;
+  /** 지역 값(한국어, 주소에 쓰임)의 보이는 이름. 한국어는 비워 두면 원래 이름 */
+  regions: Record<string, string>;
   myth: { eyebrow: string; title: string; body: string; cta: string };
   footer: { menu: string; notice: string };
   /** 테마 값(한국어, 주소에 쓰임)은 그대로 두고 보이는 이름만 바꿉니다. */
@@ -51,7 +55,7 @@ const ko: Messages = {
   greeting: BRAND.greeting,
   nav: { explore: "탐색", myth: "신화 여행" },
   language: "언어",
-  searchPlaceholder: "관광지 이름이나 키워드를 검색해 보세요",
+  searchPlaceholder: "관광지 이름이나 설화 관련 키워드를 검색해 보세요",
   searchLabel: "관광지 검색",
   searchButton: "검색",
   themesTitle: "테마로 찾기",
@@ -59,7 +63,7 @@ const ko: Messages = {
   exploreTitle: "탐색",
   totalCount: (n) => `총 ${n}곳`,
   noResultTitle: "조건에 맞는 장소가 없어요",
-  noResultHint: "검색어나 테마를 바꿔 보세요.",
+  noResultHint: "검색어나 지역을 바꿔 보세요.",
   notFoundTitle: "이 장소를 찾을 수 없어요",
   notFoundHint: "주소가 틀렸거나 사라진 장소일 수 있어요.",
   indoor: "실내",
@@ -67,7 +71,10 @@ const ko: Messages = {
   loading: "불러오는 중이에요...",
   retry: "다시 시도",
   tagline: BRAND.tagline,
-  exploreBody: "검색어와 테마로 제주 관광지를 찾아보세요.",
+  exploreBody: "지역을 고르면 그곳에 깃든 제주의 설화와 관광지를 보여 드려요.",
+  regionsTitle: "지역으로 찾기",
+  storyCount: (n) => `이야기 ${n}개`,
+  regions: {},
   myth: { eyebrow: "신화 여행", title: MYTH_COPY.heroLines.join(" "), body: MYTH_COPY.heroBody, cta: MYTH_COPY.heroCta },
   footer: { menu: "둘러보기", notice: MYTH_COPY.notice },
   themes: {},
@@ -79,7 +86,7 @@ const en: Messages = {
   greeting: "Where shall we go around Jeju?",
   nav: { explore: "Explore", myth: "Myth Trips" },
   language: "Language",
-  searchPlaceholder: "Search by place name or keyword",
+  searchPlaceholder: "Search by place name or myth keyword",
   searchLabel: "Search places",
   searchButton: "Search",
   themesTitle: "Browse by theme",
@@ -87,7 +94,7 @@ const en: Messages = {
   exploreTitle: "Explore",
   totalCount: (n) => `${n} places`,
   noResultTitle: "No places match your search",
-  noResultHint: "Try a different keyword or theme.",
+  noResultHint: "Try a different keyword or region.",
   notFoundTitle: "We couldn't find this place",
   notFoundHint: "The address may be wrong, or the place may no longer exist.",
   indoor: "Indoor",
@@ -95,7 +102,13 @@ const en: Messages = {
   loading: "Loading...",
   retry: "Try again",
   tagline: "Your own guide to Jeju",
-  exploreBody: "Find places in Jeju by keyword and theme.",
+  exploreBody: "Pick a region to see the Jeju myths and places found there.",
+  regionsTitle: "Browse by region",
+  storyCount: (n) => `${n} stories`,
+  regions: {
+    제주시내: "Jeju City", "조천·구좌": "Jocheon·Gujwa", 우도: "Udo Island", 성산: "Seongsan", 한라산: "Hallasan",
+    서귀포시내: "Seogwipo City", 중문: "Jungmun", "산방산·안덕": "Sanbangsan·Andeok", "섬 전체": "Whole island",
+  },
   myth: {
     eyebrow: "Myth Trips",
     title: "An island of 18,000 gods — walk Jeju through its myths",
@@ -115,7 +128,7 @@ const ja: Messages = {
   greeting: "済州のどこを巡りましょうか？",
   nav: { explore: "探す", myth: "神話の旅" },
   language: "言語",
-  searchPlaceholder: "観光地名やキーワードで検索",
+  searchPlaceholder: "観光地名や説話のキーワードで検索",
   searchLabel: "観光地を検索",
   searchButton: "検索",
   themesTitle: "テーマで探す",
@@ -123,7 +136,7 @@ const ja: Messages = {
   exploreTitle: "探す",
   totalCount: (n) => `全${n}件`,
   noResultTitle: "条件に合う場所がありません",
-  noResultHint: "キーワードやテーマを変えてみてください。",
+  noResultHint: "キーワードや地域を変えてみてください。",
   notFoundTitle: "この場所が見つかりません",
   notFoundHint: "アドレスが間違っているか、場所が削除された可能性があります。",
   indoor: "屋内",
@@ -131,7 +144,13 @@ const ja: Messages = {
   loading: "読み込み中...",
   retry: "再試行",
   tagline: "あなただけの済州旅ガイド",
-  exploreBody: "キーワードとテーマで済州の観光地を探せます。",
+  exploreBody: "地域を選ぶと、そこに伝わる済州の説話と観光地を紹介します。",
+  regionsTitle: "地域で探す",
+  storyCount: (n) => `物語${n}件`,
+  regions: {
+    제주시내: "済州市内", "조천·구좌": "朝天・旧左", 우도: "牛島", 성산: "城山", 한라산: "漢拏山",
+    서귀포시내: "西帰浦市内", 중문: "中文", "산방산·안덕": "山房山・安徳", "섬 전체": "島全体",
+  },
   myth: {
     eyebrow: "神話の旅",
     title: "一万八千の神が住む島、神話をたどって歩く済州",
@@ -151,7 +170,7 @@ const zh: Messages = {
   greeting: "想去济州哪里转一圈？",
   nav: { explore: "探索", myth: "神话之旅" },
   language: "语言",
-  searchPlaceholder: "搜索景点名称或关键词",
+  searchPlaceholder: "搜索景点名称或传说关键词",
   searchLabel: "搜索景点",
   searchButton: "搜索",
   themesTitle: "按主题查找",
@@ -159,7 +178,7 @@ const zh: Messages = {
   exploreTitle: "探索",
   totalCount: (n) => `共${n}处`,
   noResultTitle: "没有符合条件的地方",
-  noResultHint: "请换个关键词或主题试试。",
+  noResultHint: "请换个关键词或地区试试。",
   notFoundTitle: "找不到这个地方",
   notFoundHint: "地址可能有误，或该地点已不存在。",
   indoor: "室内",
@@ -167,7 +186,13 @@ const zh: Messages = {
   loading: "加载中...",
   retry: "重试",
   tagline: "专属你的济州旅行向导",
-  exploreBody: "通过关键词和主题寻找济州景点。",
+  exploreBody: "选择地区，看看那里流传的济州传说和景点。",
+  regionsTitle: "按地区查找",
+  storyCount: (n) => `共${n}个故事`,
+  regions: {
+    제주시내: "济州市区", "조천·구좌": "朝天·旧左", 우도: "牛岛", 성산: "城山", 한라산: "汉拿山",
+    서귀포시내: "西归浦市区", 중문: "中文", "산방산·안덕": "山房山·安德", "섬 전체": "全岛",
+  },
   myth: {
     eyebrow: "神话之旅",
     title: "一万八千神灵居住的岛屿，循着神话漫步济州",
@@ -187,7 +212,7 @@ const es: Messages = {
   greeting: "¿Por dónde recorremos Jeju?",
   nav: { explore: "Explorar", myth: "Viaje mítico" },
   language: "Idioma",
-  searchPlaceholder: "Busca por nombre o palabra clave",
+  searchPlaceholder: "Busca por lugar o palabra clave de leyendas",
   searchLabel: "Buscar lugares",
   searchButton: "Buscar",
   themesTitle: "Buscar por tema",
@@ -195,7 +220,7 @@ const es: Messages = {
   exploreTitle: "Explorar",
   totalCount: (n) => `${n} lugares`,
   noResultTitle: "No hay lugares que coincidan",
-  noResultHint: "Prueba con otra palabra clave o tema.",
+  noResultHint: "Prueba con otra palabra clave o zona.",
   notFoundTitle: "No encontramos este lugar",
   notFoundHint: "La dirección puede ser incorrecta o el lugar ya no existe.",
   indoor: "Interior",
@@ -203,7 +228,13 @@ const es: Messages = {
   loading: "Cargando...",
   retry: "Reintentar",
   tagline: "Tu guía personal de Jeju",
-  exploreBody: "Busca lugares de Jeju por palabra clave y tema.",
+  exploreBody: "Elige una zona para ver las leyendas y los lugares de Jeju que guarda.",
+  regionsTitle: "Buscar por zona",
+  storyCount: (n) => `${n} historias`,
+  regions: {
+    제주시내: "Ciudad de Jeju", "조천·구좌": "Jocheon·Gujwa", 우도: "Isla Udo", 성산: "Seongsan", 한라산: "Hallasan",
+    서귀포시내: "Ciudad de Seogwipo", 중문: "Jungmun", "산방산·안덕": "Sanbangsan·Andeok", "섬 전체": "Toda la isla",
+  },
   myth: {
     eyebrow: "Viaje mítico",
     title: "Una isla de 18.000 dioses: recorre Jeju siguiendo sus mitos",
@@ -229,6 +260,11 @@ export function getMessages(lang: Lang): Messages {
 }
 
 /** 테마의 보이는 이름. 번역이 없으면 원래 한국어 이름을 그대로 씁니다. */
+/** 지역의 보이는 이름. 번역이 없으면 원래 한국어 이름을 그대로 씁니다. */
+export function regionLabel(lang: Lang, region: string): string {
+  return MESSAGES[lang].regions[region] ?? region;
+}
+
 export function themeLabel(lang: Lang, theme: string): string {
   return MESSAGES[lang].themes[theme] ?? theme;
 }
