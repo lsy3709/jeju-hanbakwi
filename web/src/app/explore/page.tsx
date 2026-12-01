@@ -5,6 +5,7 @@
 // 검색어와 지역은 주소의 쿼리(?q=&region=)와 항상 맞춥니다 → 새로고침하거나 주소를 공유해도 같은 화면이 나옵니다.
 import { Suspense, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Reveal } from "@/components/Reveal";
 import { SearchBar } from "@/components/SearchBar";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Empty, ErrorState, Loading } from "@/components/States";
@@ -51,15 +52,20 @@ function Explore() {
       <SectionHeading level={1} title={t.exploreTitle} body={t.exploreBody} className="pb-2" />
 
       {/* key={q}: 주소의 q 가 바뀌면 입력창도 새로 만들어 글자를 맞춥니다 */}
-      <SearchBar key={q} initial={q} onSearch={(text) => update({ q: text })} />
+      {/* 화면을 열면 제목 → 설명 → 검색바 → 지역 칩 순서로 올라옵니다. */}
+      <Reveal intro delay={450}>
+        <SearchBar key={q} initial={q} onSearch={(text) => update({ q: text })} />
+      </Reveal>
 
-      <ThemeChips
-        themes={MYTH_REGIONS}
-        selected={region ?? ""}
-        onSelect={(r) => update({ region: r })}
-        labelOf={(r) => regionLabel(lang, r)}
-        ariaLabel={t.regionsTitle}
-      />
+      <Reveal intro delay={550}>
+        <ThemeChips
+          themes={MYTH_REGIONS}
+          selected={region ?? ""}
+          onSelect={(r) => update({ region: r })}
+          labelOf={(r) => regionLabel(lang, r)}
+          ariaLabel={t.regionsTitle}
+        />
+      </Reveal>
 
       {state.status === "loading" && <Loading />}
       {state.status === "error" && <ErrorState message={state.message} onRetry={retry} />}
@@ -70,14 +76,15 @@ function Explore() {
           <>
             <p className="text-sm text-muted">{t.storyCount(visible.length)}</p>
             <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {visible.map((story) => (
-                <li key={story.id}>
+              {/* 카드는 한 줄(3칸) 안에서 왼쪽부터 차례로 올라옵니다. */}
+              {visible.map((story, i) => (
+                <Reveal as="li" key={story.id} intro delay={(i % 3) * 120}>
                   <StoryCard
                     story={story}
                     placeFirst
                     regionLabel={regionLabel(lang, regionOf(story))}
                   />
-                </li>
+                </Reveal>
               ))}
             </ul>
           </>

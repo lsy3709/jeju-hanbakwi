@@ -36,5 +36,5 @@ export function useRevealOnScroll<T extends HTMLElement>(threshold = 0.15) {
     };
   }, [threshold]);
 
-  return { ref, hidden: state === "hidden" };
+  return { ref, state, hidden: state === "hidden" };
 }
