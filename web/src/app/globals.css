@@ -16,6 +16,8 @@
 
   /* 첫 화면 등장 효과: 아래에서 살짝 올라오며 나타남. 클래스 이름은 animate-intro */
   --animate-intro: intro-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  /* 펼침 목록(언어 선택)이 살짝 커지며 나타남. 클래스 이름은 animate-pop */
+  --animate-pop: pop-in 0.16s ease-out both;
 
   --radius-card: 16px;
   --radius-pill: 999px;
@@ -50,6 +52,18 @@ body {
   from {
     opacity: 0;
     transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 펼침 목록이 열릴 때: 살짝 작고 흐린 상태에서 제자리로 */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
   }
   to {
     opacity: 1;
