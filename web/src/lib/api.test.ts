@@ -17,6 +17,9 @@ const RAW_STORY: ApiMythStory = {
   image_credit: "Bernard Gagnon",
   image_license: "CC0",
   image_source_url: "https://commons.wikimedia.org/wiki/File:x.jpg",
+  area: "동부",
+  sources: [{ title: "나무위키 「설문대할망」", url: "https://namu.wiki/w/x" }],
+  caution: null,
 };
 
 describe("resolveApiBase", () => {
@@ -44,6 +47,21 @@ describe("toMythStory", () => {
       license: "CC0",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:x.jpg",
     });
+  });
+  it("권역·출처·유의점을 그대로 옮긴다", () => {
+    const s = toMythStory({ ...RAW_STORY, caution: "출처 논란" });
+    expect(s.area).toBe("동부");
+    expect(s.sources).toEqual([{ title: "나무위키 「설문대할망」", url: "https://namu.wiki/w/x" }]);
+    expect(s.caution).toBe("출처 논란");
+  });
+  it("옛 서버라 권역·출처·유의점이 없거나 모르는 권역이면 섬 전체·빈 목록으로", () => {
+    const old: ApiMythStory = { ...RAW_STORY };
+    delete old.area;
+    delete old.sources;
+    delete old.caution;
+    const s = toMythStory(old);
+    expect([s.area, s.sources, s.caution]).toEqual([null, [], null]);
+    expect(toMythStory({ ...RAW_STORY, area: "부산" }).area).toBeNull();
   });
   it("사진·지역이 비어 있어도 죽지 않는다", () => {
     const s = toMythStory({ ...RAW_STORY, place: null, region: null, image_url: null, image_credit: null, image_license: null, image_source_url: null });

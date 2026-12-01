@@ -24,8 +24,8 @@ export function MythGods({ gods }: { gods: MythGod[] }) {
     <section
       id="gods"
       ref={ref}
-      // 신 한 명당 화면 0.7개 + 처음 들어올 때 여유 (전에는 한 명당 화면 하나라 너무 길었음)
-      style={desktop ? { height: `${gods.length * 70 + 60}vh` } : undefined}
+      // 신 한 명당 화면 0.5개 + 처음 들어올 때 여유. 신이 8명이라 한 명당 길게 잡으면 구역이 너무 길어집니다.
+      style={desktop ? { height: `${gods.length * 50 + 60}vh` } : undefined}
       className="scroll-mt-14 bg-ink text-white"
     >
       <div className="py-24 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center md:py-0">
@@ -35,7 +35,7 @@ export function MythGods({ gods }: { gods: MythGod[] }) {
 
           {desktop ? (
             <div className="mt-10 grid grid-cols-2 items-center gap-12">
-              {/* 네 명을 겹쳐 두고 지금 신만 보이게 합니다. 나가는 신은 0.2초 만에 사라지고,
+              {/* 신들을 겹쳐 두고 지금 신만 보이게 합니다. 나가는 신은 0.2초 만에 사라지고,
                   들어오는 신은 그 뒤에 올라오며 나타나서 두 이름이 반쯤 겹쳐 보이지 않습니다. */}
               <div className="relative min-h-72">
                 {gods.map((god, i) => (

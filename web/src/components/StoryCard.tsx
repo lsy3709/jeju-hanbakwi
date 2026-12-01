@@ -4,7 +4,7 @@
 // placeFirst 면 장소(관광지) 이름을 큰 제목으로, 이야기 제목을 그 아래에 둡니다 — 탐색은 "어디에 가면 어떤 설화가 있나"를 보여 주기 때문입니다.
 // 사진을 못 불러오면 단색 사진 자리(PhotoSlot)로 바꿔서, 사진 하나 때문에 카드가 깨지지 않게 합니다.
 import { useState } from "react";
-import { MapPin } from "lucide-react";
+import { Info, MapPin } from "lucide-react";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { useLang } from "@/hooks/useLang";
 import { kindLabel } from "@/lib/i18n-myth";
@@ -54,6 +54,13 @@ export function StoryCard({ story, placeFirst = false, regionLabel }: Props) {
           <h3 className="text-lg font-bold">{story.title}</h3>
         )}
         <p className="text-sm text-muted">{story.summary}</p>
+        {/* 유의점(방문 예절 · 출처 논란 · 가족 여행 주의). 1차 자료 정리 문서의 내용이라 한국어 그대로입니다. */}
+        {story.caution && (
+          <p className="flex items-start gap-1.5 rounded-2xl bg-sand px-3 py-2 text-xs leading-relaxed text-ink">
+            <Info size={14} className="mt-0.5 shrink-0 text-primary" aria-hidden />
+            {story.caution}
+          </p>
+        )}
         {!placeFirst && story.place && <p className="text-sm font-medium">{m.place} · {story.place}</p>}
 
         <details className="group mt-1">
@@ -61,17 +68,39 @@ export function StoryCard({ story, placeFirst = false, regionLabel }: Props) {
           <p className="mt-2 text-sm leading-relaxed">{story.story}</p>
         </details>
 
-        <p className="mt-auto pt-3 text-[11px] text-muted">
-          {m.photo}:{" "}
-          {image.sourceUrl ? (
-            <a href={image.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-ink">
-              {image.credit || m.photoOriginal}
-            </a>
-          ) : (
-            image.credit
+        {/* 출처(이야기) · 사진 출처. 사진이 없는 이야기(사진 자리)는 사진 줄을 숨깁니다. */}
+        <div className="mt-auto space-y-1 pt-3 text-[11px] text-muted">
+          {story.sources.length > 0 && (
+            <p>
+              {m.sourcesLabel}:{" "}
+              {story.sources.map((src, i) => (
+                <span key={src.title}>
+                  {i > 0 && " · "}
+                  {src.url ? (
+                    <a href={src.url} target="_blank" rel="noreferrer" className="underline hover:text-ink">
+                      {src.title}
+                    </a>
+                  ) : (
+                    src.title
+                  )}
+                </span>
+              ))}
+            </p>
           )}
-          {image.license && ` · ${image.license}`}
-        </p>
+          {image.src && (
+            <p>
+              {m.photo}:{" "}
+              {image.sourceUrl ? (
+                <a href={image.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-ink">
+                  {image.credit || m.photoOriginal}
+                </a>
+              ) : (
+                image.credit
+              )}
+              {image.license && ` · ${image.license}`}
+            </p>
+          )}
+        </div>
       </div>
     </article>
   );

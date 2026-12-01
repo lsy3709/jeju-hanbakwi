@@ -6,6 +6,13 @@
 
 export type MythKind = "본풀이" | "전설" | "민속신앙";
 
+/** 권역(1차 자료 정리 문서의 다섯 권역). 서버 constants.MYTH_AREAS 와 같습니다. 특정 장소가 없는 이야기는 null. */
+export const MYTH_AREAS = ["제주시", "동부", "서부", "서귀포", "한라산"] as const;
+export type MythArea = (typeof MYTH_AREAS)[number];
+
+/** 이야기를 정리할 때 본 자료. 책처럼 주소가 없으면 url 이 null */
+export type MythSource = { title: string; url: string | null };
+
 export type MythImage = {
   /** web/public 안 경로(예: /myth/stories/seolmundae.jpg). 사진이 없으면 빈 글자 */
   src: string;
@@ -26,6 +33,11 @@ export type MythStory = {
   /** 이야기가 깃든 장소. 특정 장소가 없는 본풀이는 null */
   place: string | null;
   region: "제주시" | "서귀포시" | null;
+  /** 권역(탐색 화면의 지역 칩). 특정 장소가 없으면 null = 섬 전체 */
+  area: MythArea | null;
+  sources: MythSource[];
+  /** 카드에 짧게 붙이는 유의점(방문 예절 · 출처 논란 등). 없으면 null */
+  caution: string | null;
   summary: string;
   story: string;
   keywords: string[];

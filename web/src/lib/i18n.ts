@@ -76,7 +76,7 @@ const ko: Messages = {
   loading: "불러오는 중이에요...",
   retry: "다시 시도",
   tagline: BRAND.tagline,
-  exploreBody: "지역을 고르면 그곳에 깃든 제주의 설화와 관광지를 보여 드려요.",
+  exploreBody: "권역을 고르면 그곳에 깃든 제주의 설화와 장소를 보여 드려요.",
   regionsTitle: "지역으로 찾기",
   storyCount: (n) => `이야기 ${n}개`,
   regions: {},
@@ -112,10 +112,7 @@ const en: Messages = {
   exploreBody: "Pick a region to see the Jeju myths and places found there.",
   regionsTitle: "Browse by region",
   storyCount: (n) => `${n} stories`,
-  regions: {
-    제주시내: "Jeju City", "조천·구좌": "Jocheon·Gujwa", 우도: "Udo Island", 성산: "Seongsan", 한라산: "Hallasan",
-    서귀포시내: "Seogwipo City", 중문: "Jungmun", "산방산·안덕": "Sanbangsan·Andeok", "섬 전체": "Whole island",
-  },
+  regions: { 제주시: "Jeju City", 동부: "East", 서부: "West", 서귀포: "Seogwipo", 한라산: "Hallasan", "섬 전체": "Whole island" },
   myth: {
     eyebrow: "Myth Trips",
     title: "An island of 18,000 gods — walk Jeju through its myths",
@@ -156,10 +153,7 @@ const ja: Messages = {
   exploreBody: "地域を選ぶと、そこに伝わる済州の説話と観光地を紹介します。",
   regionsTitle: "地域で探す",
   storyCount: (n) => `物語${n}件`,
-  regions: {
-    제주시내: "済州市内", "조천·구좌": "朝天・旧左", 우도: "牛島", 성산: "城山", 한라산: "漢拏山",
-    서귀포시내: "西帰浦市内", 중문: "中文", "산방산·안덕": "山房山・安徳", "섬 전체": "島全体",
-  },
+  regions: { 제주시: "済州市", 동부: "東部", 서부: "西部", 서귀포: "西帰浦", 한라산: "漢拏山", "섬 전체": "島全体" },
   myth: {
     eyebrow: "神話の旅",
     title: "一万八千の神が住む島、神話をたどって歩く済州",
@@ -200,10 +194,7 @@ const zh: Messages = {
   exploreBody: "选择地区，看看那里流传的济州传说和景点。",
   regionsTitle: "按地区查找",
   storyCount: (n) => `共${n}个故事`,
-  regions: {
-    제주시내: "济州市区", "조천·구좌": "朝天·旧左", 우도: "牛岛", 성산: "城山", 한라산: "汉拿山",
-    서귀포시내: "西归浦市区", 중문: "中文", "산방산·안덕": "山房山·安德", "섬 전체": "全岛",
-  },
+  regions: { 제주시: "济州市", 동부: "东部", 서부: "西部", 서귀포: "西归浦", 한라산: "汉拿山", "섬 전체": "全岛" },
   myth: {
     eyebrow: "神话之旅",
     title: "一万八千神灵居住的岛屿，循着神话漫步济州",
@@ -244,10 +235,7 @@ const es: Messages = {
   exploreBody: "Elige una zona para ver las leyendas y los lugares de Jeju que guarda.",
   regionsTitle: "Buscar por zona",
   storyCount: (n) => `${n} historias`,
-  regions: {
-    제주시내: "Ciudad de Jeju", "조천·구좌": "Jocheon·Gujwa", 우도: "Isla Udo", 성산: "Seongsan", 한라산: "Hallasan",
-    서귀포시내: "Ciudad de Seogwipo", 중문: "Jungmun", "산방산·안덕": "Sanbangsan·Andeok", "섬 전체": "Toda la isla",
-  },
+  regions: { 제주시: "Ciudad de Jeju", 동부: "Este", 서부: "Oeste", 서귀포: "Seogwipo", 한라산: "Hallasan", "섬 전체": "Toda la isla" },
   myth: {
     eyebrow: "Viaje mítico",
     title: "Una isla de 18.000 dioses: recorre Jeju siguiendo sus mitos",

@@ -7,7 +7,7 @@ import { MythSection } from "@/components/MythSection";
 import { Reveal } from "@/components/Reveal";
 import { StoryCard } from "@/components/StoryCard";
 import { WordReveal } from "@/components/WordReveal";
-import { chip } from "@/components/ui";
+import { btnOutline, chip } from "@/components/ui";
 import { useLang } from "@/hooks/useLang";
 import { STORY_FILTERS, useStoryFilter } from "@/hooks/useStoryFilter";
 import { kindLabel } from "@/lib/i18n-myth";
@@ -15,7 +15,7 @@ import { storiesByKind, type MythStory } from "@/lib/myth-stories";
 
 export function MythStories({ stories }: { stories: MythStory[] }) {
   const m = useLang().t.mythPage; // 고른 언어의 신화 화면 문구
-  const { kind, setKind, visible } = useStoryFilter(stories);
+  const { kind, setKind, visible, left, showMore } = useStoryFilter(stories);
 
   return (
     <MythSection id="stories">
@@ -41,6 +41,13 @@ export function MythStories({ stories }: { stories: MythStory[] }) {
             </Reveal>
           ))}
         </ul>
+      )}
+      {left > 0 && (
+        <div className="mt-10 flex justify-center">
+          <button type="button" onClick={showMore} className={btnOutline}>
+            {m.moreStories(left)}
+          </button>
+        </div>
       )}
 
       <p className="mt-10 text-xs text-muted">{m.storiesNotice}</p>

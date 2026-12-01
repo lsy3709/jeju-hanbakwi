@@ -90,7 +90,7 @@ export function MythPackageTabs({ packages }: { packages: MythPackage[] }) {
 }
 
 /**
- * 패키지 세 개를 한눈에 비교하는 줄: 이름 · 기간 · 장소 수 · 가격.
+ * 패키지(스토리 라인 5개)를 한눈에 비교하는 줄: 이름 · 기간 · 장소 수 · 가격.
  * 누르면 그 패키지 글로 이동하고, 지금 보고 있는 패키지는 검정 테두리로 표시합니다.
  * 좁은 화면에서는 가로로 밀어 봅니다.
  */
@@ -106,7 +106,7 @@ function PackageCompare({
   const m = useLang().t.mythPage;
   return (
     <Reveal className="no-scrollbar -mx-4 mt-10 overflow-x-auto px-4 md:mx-0 md:px-0">
-      <ul aria-label="패키지 한눈에 비교" className="flex gap-3 md:grid md:grid-cols-3 md:gap-4">
+      <ul aria-label="패키지 한눈에 비교" className="flex gap-3 md:grid md:grid-cols-3 md:gap-4 lg:grid-cols-5">
         {packages.map((pkg, i) => (
           <li key={pkg.id} className="w-60 shrink-0 md:w-auto">
             <button

@@ -2,7 +2,7 @@
 // 서버는 snake_case(public_title), 화면은 camelCase(publicTitle)를 쓰므로 여기서 한 번 바꿔 줍니다(어댑터).
 // 그래서 서버 응답 모양이 바뀌어도 이 파일만 고치면 됩니다. 응답 모양은 docs/api.md 를 따릅니다.
 import type { MythGod, MythPackage } from "./myth-packages";
-import { MYTH_KINDS, type MythKind, type MythStory } from "./myth-stories";
+import { MYTH_AREAS, MYTH_KINDS, type MythArea, type MythKind, type MythSource, type MythStory } from "./myth-stories";
 
 /**
  * 서버 주소를 정합니다.
@@ -67,6 +67,10 @@ export type ApiMythStory = {
   image_credit: string | null;
   image_license: string | null;
   image_source_url: string | null;
+  // 아래 셋은 004_myth_research 이후 생긴 칸입니다. 옛 서버·DB 는 보내지 않을 수 있어서 선택으로 둡니다.
+  area?: string | null;
+  sources?: MythSource[] | null;
+  caution?: string | null;
 };
 
 export type ApiMythPackage = Omit<MythPackage, "season"> & { season: string | null };
@@ -78,6 +82,8 @@ export function toMythStory(raw: ApiMythStory): MythStory {
   // 모르는 종류가 오면 화면의 종류 칩에서 빠지지 않게 "전설"로 둡니다(DB 는 세 종류만 허락하므로 드문 일).
   const kind = (MYTH_KINDS as string[]).includes(raw.kind) ? (raw.kind as MythKind) : "전설";
   const region = raw.region === "제주시" || raw.region === "서귀포시" ? raw.region : null;
+  // 모르는 권역이 오면 "섬 전체"(null)로 둡니다.
+  const area = (MYTH_AREAS as readonly string[]).includes(raw.area ?? "") ? (raw.area as MythArea) : null;
   return {
     id: raw.id,
     title: raw.title,
@@ -85,6 +91,9 @@ export function toMythStory(raw: ApiMythStory): MythStory {
     hero: raw.hero,
     place: raw.place,
     region,
+    area,
+    sources: raw.sources ?? [],
+    caution: raw.caution ?? null,
     summary: raw.summary,
     story: raw.story,
     keywords: raw.keywords ?? [],
