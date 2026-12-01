@@ -6,6 +6,7 @@
 import { useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
 import { PhotoSlot } from "@/components/PhotoSlot";
+import { Reveal } from "@/components/Reveal";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { MYTH_COPY, type MythGod } from "@/lib/myth-packages";
@@ -58,10 +59,10 @@ export function MythGods({ gods }: { gods: MythGod[] }) {
           ) : (
             <ol className="mt-10 space-y-14">
               {gods.map((god, i) => (
-                <li key={god.name} className="space-y-5">
+                <Reveal as="li" key={god.name} className="space-y-5">
                   <PhotoSlot label={`${god.name} · ${god.places[0] ?? god.role}`} tone="dark" className="h-56 rounded-[24px]" />
                   <GodText god={god} index={i} total={gods.length} />
-                </li>
+                </Reveal>
               ))}
             </ol>
           )}

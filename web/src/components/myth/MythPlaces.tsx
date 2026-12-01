@@ -7,6 +7,7 @@
 import { useMemo, useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
 import { PhotoSlot } from "@/components/PhotoSlot";
+import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
@@ -32,15 +33,20 @@ export function MythPlaces({ packages }: { packages: MythPackage[] }) {
           style={shift}
           className="flex w-max snap-x gap-4 px-4 will-change-transform lg:px-12 xl:pl-[max(3rem,calc((100vw-72rem)/2+3rem))]"
         >
-          {places.map((p) => (
-            <li key={p.place} className="w-64 shrink-0 snap-start overflow-hidden rounded-card bg-surface md:w-72">
+          {places.map((p, i) => (
+            <Reveal
+              as="li"
+              key={p.place}
+              delay={Math.min(i, 3) * 100}
+              className="w-64 shrink-0 snap-start overflow-hidden rounded-card bg-surface md:w-72"
+            >
               <PhotoSlot label={p.place} className="h-44" />
               <div className="space-y-1 p-5">
                 <p className="text-xs font-semibold text-muted">{p.myth}</p>
                 <h3 className="text-lg font-bold">{p.place}</h3>
                 <p className="text-sm text-muted">{p.story}</p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

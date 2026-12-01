@@ -4,6 +4,7 @@
 // 위쪽 칩으로 종류(본풀이·전설·민속신앙)를 거르고, 카드의 "이야기 펼치기"를 누르면 줄거리 전체가 보입니다.
 // 사진을 못 불러오면 단색 사진 자리(PhotoSlot)로 바꿔서, 사진 하나 때문에 카드가 깨지지 않게 합니다.
 import { MythSection } from "@/components/MythSection";
+import { Reveal } from "@/components/Reveal";
 import { StoryCard } from "@/components/StoryCard";
 import { WordReveal } from "@/components/WordReveal";
 import { chip } from "@/components/ui";
@@ -31,10 +32,11 @@ export function MythStories({ stories }: { stories: MythStory[] }) {
         <p className="mt-10 rounded-card bg-sand p-8 text-center text-muted">이 종류의 이야기가 아직 없어요.</p>
       ) : (
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((story) => (
-            <li key={story.id}>
+          {/* 한 줄(3칸) 안에서 왼쪽부터 차례로 올라옵니다. */}
+          {visible.map((story, i) => (
+            <Reveal as="li" key={story.id} delay={(i % 3) * 120}>
               <StoryCard story={story} />
-            </li>
+            </Reveal>
           ))}
         </ul>
       )}

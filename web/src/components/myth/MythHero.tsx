@@ -20,27 +20,43 @@ export function MythHero() {
   const shown = desktop ? revealedCount(progress * 1.5, lines.length) : lines.length;
   const done = shown >= lines.length;
 
+  // 넓은 화면: 스크롤 진행에 맞춰 나타남(transition).
+  // 좁은 화면: 고정하지 않으므로, 화면을 열 때 배지 → 제목 줄 → 설명이 차례로 올라옵니다(CSS animate-intro).
   const fade = (visible: boolean) =>
     `motion-safe:transition motion-safe:duration-700 ${visible ? "opacity-100" : "translate-y-6 opacity-0"}`;
+  /** order: 좁은 화면에서 나오는 차례(0 = 배지) */
+  const show = (visible: boolean, order: number) =>
+    desktop
+      ? { className: fade(visible) }
+      : { className: "motion-safe:animate-intro", style: { animationDelay: `${300 + order * 120}ms` } };
+  const badge = show(true, 0);
+  const rest = show(done, lines.length + 1);
 
   return (
-    <section id="intro" ref={ref} className="scroll-mt-14 bg-surface md:h-[220vh]">
+    <section id="intro" ref={ref} className="scroll-mt-14 md:h-[220vh]">
       <div className="py-4 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center">
         <div className={MYTH_CONTAINER}>
-          <div className="relative flex min-h-[70vh] items-end overflow-hidden rounded-[32px] md:h-[calc(100vh-6rem)]">
+          {/* 바탕색 없이 사진 카드만 그림자로 살짝 떠 보이게 하고, 열 때 카드 전체가 먼저 올라옵니다. */}
+          <div className="relative flex min-h-[70vh] items-end overflow-hidden rounded-[32px] shadow-xl shadow-ink/10 motion-safe:animate-intro md:h-[calc(100vh-6rem)]">
             <PhotoSlot label="한라산과 오름 능선" tone="brand" labelAt="top" className="absolute inset-0 p-6" />
             <div className="relative max-w-3xl space-y-6 p-6 pb-14 text-white md:p-14">
-              <span className="inline-block rounded-pill bg-white/15 px-3 py-1 text-xs font-semibold">
+              <span
+                style={badge.style}
+                className={`inline-block rounded-pill bg-white/15 px-3 py-1 text-xs font-semibold ${badge.className}`}
+              >
                 {MYTH_COPY.badge}
               </span>
               <h1 className="text-4xl font-bold leading-tight md:text-6xl" aria-label={lines.join(" ")}>
-                {lines.map((line, i) => (
-                  <span key={line} aria-hidden className={`block ${fade(i < shown)}`}>
-                    {line}
-                  </span>
-                ))}
+                {lines.map((line, i) => {
+                  const s = show(i < shown, i + 1);
+                  return (
+                    <span key={line} aria-hidden style={s.style} className={`block ${s.className}`}>
+                      {line}
+                    </span>
+                  );
+                })}
               </h1>
-              <div className={`space-y-6 ${fade(done)}`}>
+              <div style={rest.style} className={`space-y-6 ${rest.className}`}>
                 <p className="whitespace-pre-line text-white/80 md:text-lg">{MYTH_COPY.heroBody}</p>
                 <a
                   href="#packages"

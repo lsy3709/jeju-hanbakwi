@@ -8,6 +8,7 @@
 import { useCallback, useRef } from "react";
 import { ChevronRight, MapPin } from "lucide-react";
 import { PhotoSlot } from "@/components/PhotoSlot";
+import { Reveal } from "@/components/Reveal";
 import { useActiveIndex } from "@/hooks/useActiveIndex";
 import { countStops, formatWon, periodLabel, type MythPackage } from "@/lib/myth-packages";
 
@@ -36,7 +37,8 @@ export function MythPackageTabs({ packages }: { packages: MythPackage[] }) {
               }}
               className="py-8 md:flex md:min-h-[90vh] md:items-center md:py-0"
             >
-              <div
+              {/* 화면에 들어오면 패키지 글이 아래에서 올라옵니다(좁은 화면에서도 보이는 효과). */}
+              <Reveal
                 className={`space-y-4 transition-opacity duration-500 ${isActive ? "opacity-100" : "md:opacity-20"}`}
               >
                 <p className="text-sm font-semibold text-muted">
@@ -49,10 +51,10 @@ export function MythPackageTabs({ packages }: { packages: MythPackage[] }) {
                   {formatWon(pkg.price)}
                   <span className="ml-1 text-sm font-medium text-muted">1인 · 예시 가격</span>
                 </p>
-                <div className="pt-4 md:hidden">
+                <Reveal delay={150} className="pt-4 md:hidden">
                   <ItineraryPhone pkg={pkg} />
-                </div>
-              </div>
+                </Reveal>
+              </Reveal>
             </li>
           );
         })}

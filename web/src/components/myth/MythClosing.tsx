@@ -6,6 +6,7 @@
 // 그 아래 바닥글에 첫 문장을 한 번 더 두고, 오른쪽에 바로 가기 링크를 둡니다.
 import { useMemo, useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
+import { Reveal } from "@/components/Reveal";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { MYTH_COPY, mythPlaces, nameCloud, type MythGod, type MythPackage } from "@/lib/myth-packages";
@@ -46,19 +47,24 @@ export function MythClosing({ packages, gods }: { packages: MythPackage[]; gods:
                 showTitle ? "opacity-100" : "opacity-0"
               } mt-16 md:mt-0`}
             >
-              <h2 className="text-4xl font-bold leading-tight md:text-6xl">
-                {MYTH_COPY.heroLines.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </h2>
-              <a
-                href="#packages"
-                className="inline-flex rounded-pill bg-white px-6 py-3 font-bold text-ink hover:bg-white/90"
-              >
-                {MYTH_COPY.closingCta}
-              </a>
+              {/* 좁은 화면은 고정 효과가 없어서, 문장과 버튼이 차례로 올라오게 합니다. */}
+              <Reveal>
+                <h2 className="text-4xl font-bold leading-tight md:text-6xl">
+                  {MYTH_COPY.heroLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </h2>
+              </Reveal>
+              <Reveal delay={200}>
+                <a
+                  href="#packages"
+                  className="inline-flex rounded-pill bg-white px-6 py-3 font-bold text-ink hover:bg-white/90"
+                >
+                  {MYTH_COPY.closingCta}
+                </a>
+              </Reveal>
             </div>
           </div>
         </div>

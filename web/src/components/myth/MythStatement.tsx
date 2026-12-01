@@ -5,6 +5,7 @@
 // 다음 구역(제주의 신들)도 검정이라 자연스럽게 이어집니다. 좁은 화면: 검정 바탕에 문장을 다 보여 줍니다.
 import { useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
+import { Reveal } from "@/components/Reveal";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import { MYTH_COPY } from "@/lib/myth-packages";
@@ -29,7 +30,8 @@ export function MythStatement() {
       className={`scroll-mt-14 transition-colors duration-700 md:h-[250vh] ${dark ? "bg-ink" : "bg-surface"}`}
     >
       <div className="py-32 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center md:py-0">
-        <div className={`${MYTH_CONTAINER} text-center`}>
+        {/* 좁은 화면은 낱말이 밝아지는 효과가 없어서, 문장 전체가 아래에서 올라오게 합니다. */}
+        <Reveal className={`${MYTH_CONTAINER} text-center`}>
           <p
             className="text-4xl font-bold leading-tight md:text-6xl"
             aria-label={MYTH_COPY.statement.replace("\n", " ")}
@@ -49,7 +51,7 @@ export function MythStatement() {
               </span>
             ))}
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
