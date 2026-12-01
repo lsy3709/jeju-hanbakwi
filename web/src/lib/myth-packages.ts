@@ -14,7 +14,8 @@ export type MythPackage = {
   season?: string;
   days: MythDay[];
 };
-export type MythGod = { name: string; role: string; story: string; places: string[] };
+/** id 는 서버의 myth_gods.id 이고, 신 그림 파일 이름(god-<id>.jpg)에도 씁니다. */
+export type MythGod = { id: string; name: string; role: string; story: string; places: string[] };
 
 export const MYTH_COPY = {
   badge: "학습용 샘플 화면",

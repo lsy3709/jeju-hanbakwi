@@ -5,10 +5,11 @@
 // 좁은 화면: 고정하지 않고 모두 처음부터 보여 줍니다.
 import { useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
-import { PhotoSlot } from "@/components/PhotoSlot";
+import { MythImage } from "@/components/MythImage";
 import { useLang } from "@/hooks/useLang";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { MYTH_HERO_IMAGE } from "@/lib/myth-images";
 import { revealedCount } from "@/lib/scroll";
 
 export function MythHero() {
@@ -39,7 +40,18 @@ export function MythHero() {
         <div className={MYTH_CONTAINER}>
           {/* 바탕색 없이 사진 카드만 그림자로 살짝 떠 보이게 하고, 열 때 카드 전체가 먼저 올라옵니다. */}
           <div className="relative flex min-h-[70vh] items-end overflow-hidden rounded-[32px] shadow-xl shadow-ink/10 motion-safe:animate-intro md:h-[calc(100vh-6rem)]">
-            <PhotoSlot label={m.heroPhoto} tone="brand" labelAt="top" className="absolute inset-0 p-6" />
+            <MythImage
+              src={MYTH_HERO_IMAGE}
+              alt={m.heroPhoto}
+              label={m.heroPhoto}
+              tone="brand"
+              labelAt="top"
+              lazy={false}
+              className="absolute inset-0 h-full w-full p-0"
+            />
+            {/* 그림 위 흰 글자가 잘 읽히도록 아래·왼쪽을 어둡게 덮습니다. */}
+            <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/30 to-transparent md:bg-linear-to-tr" />
+            <span className="absolute right-4 top-4 rounded-pill bg-ink/40 px-2.5 py-1 text-[11px] text-white/80">{m.aiImage}</span>
             <div className="relative max-w-3xl space-y-6 p-6 pb-14 text-white md:p-14">
               <span
                 style={badge.style}

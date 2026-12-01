@@ -74,7 +74,7 @@ export type ApiMythStory = {
 };
 
 export type ApiMythPackage = Omit<MythPackage, "season"> & { season: string | null };
-export type ApiMythGod = MythGod & { id: string };
+export type ApiMythGod = MythGod;
 
 // ---------- 서버 모양 → 화면 모양 ----------
 
@@ -114,7 +114,7 @@ export function toMythPackage(raw: ApiMythPackage): MythPackage {
 }
 
 export function toMythGod(raw: ApiMythGod): MythGod {
-  return { name: raw.name, role: raw.role, story: raw.story, places: raw.places ?? [] };
+  return { id: raw.id, name: raw.name, role: raw.role, story: raw.story, places: raw.places ?? [] };
 }
 
 // ---------- 신화 여행: 부르는 함수 ----------

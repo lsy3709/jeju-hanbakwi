@@ -6,12 +6,13 @@
 // 카드는 테두리 없이 흰 카드와 모래색 바탕의 차이로만 나눕니다.
 import { useMemo, useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
-import { PhotoSlot } from "@/components/PhotoSlot";
+import { MythImage } from "@/components/MythImage";
 import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
 import { useLang } from "@/hooks/useLang";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { placeImage } from "@/lib/myth-images";
 import { mythPlaces, type MythPackage } from "@/lib/myth-packages";
 
 export function MythPlaces({ packages }: { packages: MythPackage[] }) {
@@ -42,7 +43,7 @@ export function MythPlaces({ packages }: { packages: MythPackage[] }) {
               delay={Math.min(i, 3) * 100}
               className="w-64 shrink-0 snap-start overflow-hidden rounded-card bg-surface md:w-72"
             >
-              <PhotoSlot label={p.place} className="h-44" />
+              <MythImage src={placeImage(p.place)} alt={p.place} label={p.place} className="h-44 w-full" />
               <div className="space-y-1 p-5">
                 <p className="text-xs font-semibold text-muted">{p.myth}</p>
                 <h3 className="text-lg font-bold">{p.place}</h3>

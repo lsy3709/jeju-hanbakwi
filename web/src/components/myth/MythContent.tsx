@@ -6,7 +6,7 @@
 import { BookOpen, Footprints, Sparkles } from "lucide-react";
 import { MythPackageTabs } from "@/components/MythPackageTabs";
 import { MythSection } from "@/components/MythSection";
-import { PhotoSlot } from "@/components/PhotoSlot";
+import { MythImage } from "@/components/MythImage";
 import { Reveal } from "@/components/Reveal";
 import { SectionProgress, type ProgressItem } from "@/components/SectionProgress";
 import { Empty, ErrorState, Loading } from "@/components/States";
@@ -19,6 +19,7 @@ import { MythStatement } from "@/components/myth/MythStatement";
 import { MythStories } from "@/components/myth/MythStories";
 import { useLang } from "@/hooks/useLang";
 import { useMythData } from "@/hooks/useMythData";
+import { MYTH_SEASON_IMAGE } from "@/lib/myth-images";
 
 // 왼쪽 진행 표시에 나오는 구역. id 는 각 구역의 id 와 같아야 합니다.
 // 여행 흐름 세 단계(문구의 steps)의 아이콘: 고르기 · 듣기(읽기) · 걷기
@@ -98,7 +99,7 @@ export function MythContent() {
             </a>
           </div>
           <Reveal>
-            <PhotoSlot label={m.seasonPhoto} className="aspect-[4/3] rounded-[28px]" />
+            <MythImage src={MYTH_SEASON_IMAGE} alt={m.seasonPhoto} label={m.seasonPhoto} className="aspect-[4/3] w-full rounded-[28px]" />
           </Reveal>
         </div>
       </MythSection>

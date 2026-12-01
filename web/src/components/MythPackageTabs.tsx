@@ -7,10 +7,11 @@
 // 강조색(주황)은 가격과 휴대폰 안 버튼 하나에만 씁니다.
 import { useCallback, useRef } from "react";
 import { ChevronRight, MapPin } from "lucide-react";
-import { PhotoSlot } from "@/components/PhotoSlot";
+import { MythImage } from "@/components/MythImage";
 import { Reveal } from "@/components/Reveal";
 import { useActiveIndex } from "@/hooks/useActiveIndex";
 import { useLang } from "@/hooks/useLang";
+import { placeImage } from "@/lib/myth-images";
 import { countStops, type MythPackage } from "@/lib/myth-packages";
 
 export function MythPackageTabs({ packages }: { packages: MythPackage[] }) {
@@ -153,7 +154,7 @@ function ItineraryPhone({ pkg }: { pkg: MythPackage }) {
   return (
     <div className="mx-auto w-full max-w-[320px] rounded-[40px] border-8 border-ink bg-surface p-4 shadow-xl">
       <div className="mx-auto mb-4 h-1.5 w-16 rounded-pill bg-line" aria-hidden />
-      <PhotoSlot label={firstPlace} className="h-28 rounded-2xl" />
+      <MythImage src={placeImage(firstPlace)} alt={firstPlace} label={firstPlace} className="h-28 w-full rounded-2xl" />
       <p className="mt-4 text-xs font-semibold text-muted">{pkg.myth}</p>
       <p className="mt-1 text-lg font-bold">{pkg.title}</p>
       <ol className="mt-4 space-y-4">

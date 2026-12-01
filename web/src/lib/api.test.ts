@@ -95,7 +95,7 @@ describe("fetchMythData", () => {
     const data = await fetchMythData();
     expect(data.stories[0].publicTitle).toBe("설문대할망");
     expect(data.packages).toEqual([]);
-    expect(data.gods).toEqual([{ name: "설문대할망", role: "여신", story: "이야기", places: ["돌문화공원"] }]);
+    expect(data.gods).toEqual([{ id: "seolmundae", name: "설문대할망", role: "여신", story: "이야기", places: ["돌문화공원"] }]);
   });
 
   it("서버가 꺼져 있으면 status 0 의 ApiError", async () => {

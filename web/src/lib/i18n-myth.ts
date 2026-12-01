@@ -40,6 +40,8 @@ export type MythPageCopy = {
   moreStories: (left: number) => string;
   photo: string;
   photoOriginal: string;
+  /** 외부 AI 도구로 만든 그림에 붙이는 표시(진짜 사진으로 오해하지 않게) */
+  aiImage: string;
   place: string;
   footerTrips: string;
   footerBrowse: string;
@@ -72,6 +74,7 @@ const ko: MythPageCopy = {
   moreStories: (n) => `이야기 더 보기 (${n})`,
   photo: "사진",
   photoOriginal: "원본",
+  aiImage: "AI 생성 그림",
   place: "장소",
   footerTrips: "신화 여행",
   footerBrowse: "둘러보기",
@@ -135,6 +138,7 @@ const en: MythPageCopy = {
   moreStories: (n) => `Show more stories (${n})`,
   photo: "Photo",
   photoOriginal: "original",
+  aiImage: "AI-generated illustration",
   place: "Place",
   footerTrips: "Myth trips",
   footerBrowse: "Browse",
@@ -195,6 +199,7 @@ const ja: MythPageCopy = {
   moreStories: (n) => `物語をもっと見る（${n}）`,
   photo: "写真",
   photoOriginal: "元の画像",
+  aiImage: "AI生成イラスト",
   place: "場所",
   footerTrips: "神話の旅",
   footerBrowse: "見て回る",
@@ -255,6 +260,7 @@ const zh: MythPageCopy = {
   moreStories: (n) => `查看更多故事（${n}）`,
   photo: "照片",
   photoOriginal: "原图",
+  aiImage: "AI 生成插图",
   place: "地点",
   footerTrips: "神话之旅",
   footerBrowse: "浏览",
@@ -318,6 +324,7 @@ const es: MythPageCopy = {
   moreStories: (n) => `Ver más historias (${n})`,
   photo: "Foto",
   photoOriginal: "original",
+  aiImage: "Ilustración generada con IA",
   place: "Lugar",
   footerTrips: "Viajes míticos",
   footerBrowse: "Explorar",

@@ -8,6 +8,7 @@ import { Info, MapPin } from "lucide-react";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { useLang } from "@/hooks/useLang";
 import { kindLabel } from "@/lib/i18n-myth";
+import { AI_IMAGE_CREDIT } from "@/lib/myth-images";
 import type { MythStory } from "@/lib/myth-stories";
 
 type Props = {
@@ -87,7 +88,9 @@ export function StoryCard({ story, placeFirst = false, regionLabel }: Props) {
               ))}
             </p>
           )}
-          {image.src && (
+          {/* AI 로 만든 그림은 "사진:" 대신 "AI 생성 그림"이라고만 적습니다(진짜 사진으로 오해하지 않게). */}
+          {image.src && image.credit === AI_IMAGE_CREDIT && <p>{m.aiImage}</p>}
+          {image.src && image.credit !== AI_IMAGE_CREDIT && (
             <p>
               {m.photo}:{" "}
               {image.sourceUrl ? (

@@ -5,11 +5,12 @@
 // 좁은 화면: 고정하지 않고 신들을 차례대로 쌓습니다. 신 목록은 서버에서 받아 넘겨받습니다.
 import { useRef } from "react";
 import { MYTH_CONTAINER } from "@/components/MythSection";
-import { PhotoSlot } from "@/components/PhotoSlot";
+import { MythImage } from "@/components/MythImage";
 import { Reveal } from "@/components/Reveal";
 import { useLang } from "@/hooks/useLang";
 import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { godImage } from "@/lib/myth-images";
 import type { MythGod } from "@/lib/myth-packages";
 import { stepIndex } from "@/lib/scroll";
 
@@ -50,11 +51,13 @@ export function MythGods({ gods }: { gods: MythGod[] }) {
               </div>
               <div className="relative aspect-[4/5] max-h-[60vh] overflow-hidden rounded-[28px]">
                 {gods.map((god, i) => (
-                  <PhotoSlot
-                    key={god.name}
+                  <MythImage
+                    key={god.id}
+                    src={godImage(god.id)}
+                    alt={`${god.name} — ${god.role}`}
                     label={`${god.name} · ${god.places[0] ?? god.role}`}
                     tone="dark"
-                    className={`absolute inset-0 transition ${swap(i === active)}`}
+                    className={`absolute inset-0 h-full w-full transition ${swap(i === active)}`}
                   />
                 ))}
               </div>
@@ -63,7 +66,13 @@ export function MythGods({ gods }: { gods: MythGod[] }) {
             <ol className="mt-10 space-y-14">
               {gods.map((god, i) => (
                 <Reveal as="li" key={god.name} className="space-y-5">
-                  <PhotoSlot label={`${god.name} · ${god.places[0] ?? god.role}`} tone="dark" className="h-56 rounded-[24px]" />
+                  <MythImage
+                    src={godImage(god.id)}
+                    alt={`${god.name} — ${god.role}`}
+                    label={`${god.name} · ${god.places[0] ?? god.role}`}
+                    tone="dark"
+                    className="aspect-[4/5] w-full rounded-[24px]"
+                  />
                   <GodText god={god} index={i} total={gods.length} />
                 </Reveal>
               ))}
