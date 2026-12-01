@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { BRAND } from "@/lib/brand";
 
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         {/* 폭 제한은 각 화면이 정합니다. 신화 여행 화면은 구역 바탕색을 화면 끝까지 채우기 때문입니다. */}
         <main className="w-full">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

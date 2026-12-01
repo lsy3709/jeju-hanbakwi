@@ -2,6 +2,7 @@
 // 한국어 문구는 brand.ts 를 그대로 가져와서, 서비스 이름·문구를 고칠 곳이 한 군데로 남게 했습니다.
 // 관광지 이름·소개, 신화 이야기처럼 서버에서 오는 내용은 아직 한국어만 있습니다(번역하려면 서버부터 바꿔야 함).
 import { BRAND } from "./brand";
+import { MYTH_COPY } from "./myth-packages";
 
 export const LANGS = [
   { code: "ko", label: "한국어" },
@@ -36,6 +37,10 @@ export type Messages = {
   outdoor: string;
   loading: string;
   retry: string;
+  tagline: string;
+  exploreBody: string;
+  myth: { eyebrow: string; title: string; body: string; cta: string };
+  footer: { menu: string; notice: string };
   /** 테마 값(한국어, 주소에 쓰임)은 그대로 두고 보이는 이름만 바꿉니다. */
   themes: Record<string, string>;
 };
@@ -61,6 +66,10 @@ const ko: Messages = {
   outdoor: "실외",
   loading: "불러오는 중이에요...",
   retry: "다시 시도",
+  tagline: BRAND.tagline,
+  exploreBody: "검색어와 테마로 제주 관광지를 찾아보세요.",
+  myth: { eyebrow: "신화 여행", title: MYTH_COPY.heroLines.join(" "), body: MYTH_COPY.heroBody, cta: MYTH_COPY.heroCta },
+  footer: { menu: "둘러보기", notice: MYTH_COPY.notice },
   themes: {},
 };
 
@@ -85,6 +94,15 @@ const en: Messages = {
   outdoor: "Outdoor",
   loading: "Loading...",
   retry: "Try again",
+  tagline: "Your own guide to Jeju",
+  exploreBody: "Find places in Jeju by keyword and theme.",
+  myth: {
+    eyebrow: "Myth Trips",
+    title: "An island of 18,000 gods — walk Jeju through its myths",
+    body: "From the giant goddess who shaped the island to the sea goddess who brings the wind.\nChoose a trip to the places where the stories began.",
+    cta: "See myth trips",
+  },
+  footer: { menu: "Browse", notice: "This is a sample site for a class. Products, prices and itineraries are not actually for sale." },
   themes: {
     바다: "Sea", 오름: "Oreum", 숲: "Forest", 폭포: "Waterfall", 박물관: "Museum", 체험: "Activities",
     카페: "Cafe", 시장: "Market", 역사: "History", 아이와: "With kids", 사진: "Photo spots", 드라이브: "Drive",
@@ -112,6 +130,15 @@ const ja: Messages = {
   outdoor: "屋外",
   loading: "読み込み中...",
   retry: "再試行",
+  tagline: "あなただけの済州旅ガイド",
+  exploreBody: "キーワードとテーマで済州の観光地を探せます。",
+  myth: {
+    eyebrow: "神話の旅",
+    title: "一万八千の神が住む島、神話をたどって歩く済州",
+    body: "島をつくった巨人の女神から、風を連れてくる海の女神まで。\n物語が始まった場所を訪ねる旅を選んでみてください。",
+    cta: "神話の旅を見る",
+  },
+  footer: { menu: "メニュー", notice: "このサイトは授業用のサンプルです。商品・価格・日程は実際には販売していません。" },
   themes: {
     바다: "海", 오름: "オルム", 숲: "森", 폭포: "滝", 박물관: "博物館", 체험: "体験",
     카페: "カフェ", 시장: "市場", 역사: "歴史", 아이와: "子どもと", 사진: "写真映え", 드라이브: "ドライブ",
@@ -139,6 +166,15 @@ const zh: Messages = {
   outdoor: "室外",
   loading: "加载中...",
   retry: "重试",
+  tagline: "专属你的济州旅行向导",
+  exploreBody: "通过关键词和主题寻找济州景点。",
+  myth: {
+    eyebrow: "神话之旅",
+    title: "一万八千神灵居住的岛屿，循着神话漫步济州",
+    body: "从塑造岛屿的巨人女神，到带来海风的大海女神。\n选择一段前往故事起源之地的旅程吧。",
+    cta: "查看神话之旅",
+  },
+  footer: { menu: "浏览", notice: "本网站为课程示例。商品、价格和行程并未实际销售。" },
   themes: {
     바다: "大海", 오름: "火山丘", 숲: "森林", 폭포: "瀑布", 박물관: "博物馆", 체험: "体验",
     카페: "咖啡馆", 시장: "市场", 역사: "历史", 아이와: "亲子", 사진: "拍照", 드라이브: "自驾",
@@ -166,6 +202,15 @@ const es: Messages = {
   outdoor: "Exterior",
   loading: "Cargando...",
   retry: "Reintentar",
+  tagline: "Tu guía personal de Jeju",
+  exploreBody: "Busca lugares de Jeju por palabra clave y tema.",
+  myth: {
+    eyebrow: "Viaje mítico",
+    title: "Una isla de 18.000 dioses: recorre Jeju siguiendo sus mitos",
+    body: "Desde la diosa gigante que formó la isla hasta la diosa del mar que trae el viento.\nElige un viaje a los lugares donde nacieron las historias.",
+    cta: "Ver viajes míticos",
+  },
+  footer: { menu: "Explorar", notice: "Este sitio es un ejemplo para una clase. Los productos, precios e itinerarios no están a la venta." },
   themes: {
     바다: "Mar", 오름: "Oreum", 숲: "Bosque", 폭포: "Cascada", 박물관: "Museo", 체험: "Actividades",
     카페: "Cafetería", 시장: "Mercado", 역사: "Historia", 아이와: "Con niños", 사진: "Fotos", 드라이브: "Ruta en coche",

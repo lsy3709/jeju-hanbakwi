@@ -5,6 +5,7 @@
 import { Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SearchBar } from "@/components/SearchBar";
+import { SectionHeading } from "@/components/SectionHeading";
 import { SpotCard } from "@/components/SpotCard";
 import { Empty, Loading } from "@/components/States";
 import { ThemeChips } from "@/components/ThemeChips";
@@ -40,8 +41,8 @@ function Explore() {
   const spots = findSpots({ q, theme });
 
   return (
-    <div className="space-y-5">
-      <h1 className="text-2xl font-extrabold">{t.exploreTitle}</h1>
+    <div className="space-y-6">
+      <SectionHeading level={1} title={t.exploreTitle} body={t.exploreBody} className="pb-2" />
 
       {/* key={q}: 주소의 q 가 바뀌면 입력창도 새로 만들어 글자를 맞춥니다 */}
       <SearchBar key={q} initial={q} onSearch={(text) => update({ q: text })} />

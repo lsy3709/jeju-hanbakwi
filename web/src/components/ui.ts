@@ -15,6 +15,9 @@ export function chip(selected: boolean) {
   }`;
 }
 
-export const card = "rounded-card border border-line bg-surface";
+// 카드는 테두리 없이 흰 카드와 모래색 바탕의 차이로만 나눕니다(신화 여행 화면과 같은 방식).
+export const card = "rounded-card bg-surface";
+/** 누를 수 있는 카드: 마우스를 올리면 살짝 떠오릅니다(움직임 줄이기 설정이면 그림자만). */
+export const cardLink = `${card} shadow-sm transition hover:shadow-lg motion-safe:hover:-translate-y-1`;
 export const inputClass =
   "w-full rounded-pill border border-line bg-surface px-4 py-2.5 text-sm placeholder:text-muted";

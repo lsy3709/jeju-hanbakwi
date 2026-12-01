@@ -23,8 +23,8 @@ export default function SpotDetailPage() {
   }
 
   return (
-    <article className="mx-auto max-w-3xl space-y-5">
-      <SpotImage imageUrl={spot.image_url} title={spot.title} tags={spot.theme_tags} className="aspect-16/9 w-full rounded-card" />
+    <article className="mx-auto max-w-3xl space-y-6">
+      <SpotImage imageUrl={spot.image_url} title={spot.title} tags={spot.theme_tags} className="aspect-16/9 w-full rounded-[28px]" />
 
       <div className="flex items-center gap-2 text-sm text-muted">
         <span>{spot.category}</span>
@@ -34,7 +34,7 @@ export default function SpotDetailPage() {
       </div>
 
       <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold">{spot.title}</h1>
+        <h1 className="text-4xl font-bold leading-tight md:text-5xl">{spot.title}</h1>
         <p className="text-lg text-muted">{spot.one_liner}</p>
       </div>
 
