@@ -12,15 +12,18 @@ router = APIRouter(prefix="/myth", tags=["신화 여행"])
 
 # 정해진 종류 말고 다른 글자가 오면 FastAPI 가 422 로 돌려보냅니다. (constants.MYTH_KINDS 와 같은 값)
 Kind = Literal["본풀이", "전설", "민속신앙"]
+# 권역도 같은 방식 (constants.MYTH_AREAS 와 같은 값)
+Area = Literal["제주시", "동부", "서부", "서귀포", "한라산"]
 
 
 @router.get("/stories", response_model=MythStoryList)
 def list_stories(
     kind: Kind | None = None,
+    area: Area | None = None,
     q: str = Query(default="", max_length=50),
     repo=Depends(get_repo),
 ):
-    items = myth.list_stories(repo, kind=kind, q=q)
+    items = myth.list_stories(repo, kind=kind, area=area, q=q)
     return {"items": items, "total": len(items)}
 
 

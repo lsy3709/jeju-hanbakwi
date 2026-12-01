@@ -24,6 +24,6 @@ def search_stories(stories: list[dict], query: str) -> list[dict]:
     ]
 
 
-def list_stories(repo, kind: str | None = None, q: str = "") -> list[dict]:
-    """종류로 거른 뒤(DB) 검색어로 한 번 더 거릅니다(여기)."""
-    return search_stories(repo.list_myth_stories(kind=kind), q)
+def list_stories(repo, kind: str | None = None, area: str | None = None, q: str = "") -> list[dict]:
+    """종류·권역으로 거른 뒤(DB) 검색어로 한 번 더 거릅니다(여기)."""
+    return search_stories(repo.list_myth_stories(kind=kind, area=area), q)

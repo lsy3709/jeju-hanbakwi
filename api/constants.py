@@ -11,3 +11,7 @@ CATEGORIES = ["관광지", "문화시설", "축제", "레포츠", "쇼핑", "음
 
 # 신화 이야기 종류 (내 주제: 제주 신화 여행). 웹 lib/myth-stories.ts 의 MYTH_KINDS 와 같아야 합니다.
 MYTH_KINDS = ["본풀이", "전설", "민속신앙"]
+
+# 신화 이야기의 권역 (1차 자료 정리 문서의 다섯 권역). 특정 장소가 없는 이야기는 null = "섬 전체".
+# DB 004_myth_research.sql 의 검사 조건, 웹 lib/myth-regions.ts 의 MYTH_AREAS 와 같아야 합니다.
+MYTH_AREAS = ["제주시", "동부", "서부", "서귀포", "한라산"]

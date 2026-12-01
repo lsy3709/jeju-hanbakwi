@@ -23,6 +23,9 @@ services:
       # 내 주제(신화) 테이블과 데이터. DB 를 처음 만들 때(데이터가 비었을 때)만 저절로 실행됩니다.
       - ../supabase/migrations/003_myth.sql:/docker-entrypoint-initdb.d/03_myth.sql:ro
       - ../supabase/seed_myth.sql:/docker-entrypoint-initdb.d/04_seed_myth.sql:ro
+      # 1차 자료 정리 문서의 권역·출처·유의점 칸과 장소 이야기·신·패키지
+      - ../supabase/migrations/004_myth_research.sql:/docker-entrypoint-initdb.d/05_myth_research.sql:ro
+      - ../supabase/seed_myth_research.sql:/docker-entrypoint-initdb.d/06_seed_myth_research.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 2s

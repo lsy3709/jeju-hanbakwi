@@ -35,6 +35,11 @@ class Meta(BaseModel):
 
 # ---------- 내 주제: 제주 신화 여행 ----------
 
+class MythSource(BaseModel):
+    title: str                             # 자료 이름 (예: "나무위키 「설문대할망」")
+    url: str | None = None                 # 책처럼 주소가 없으면 null
+
+
 class MythStory(BaseModel):
     id: str                                # 글자 id (예: "seolmundae"). 웹 주소·사진 이름과 같습니다
     title: str
@@ -51,6 +56,9 @@ class MythStory(BaseModel):
     image_credit: str | None = None
     image_license: str | None = None
     image_source_url: str | None = None
+    area: str | None = None                # 권역: 제주시 · 동부 · 서부 · 서귀포 · 한라산 · null(섬 전체)
+    sources: list[MythSource] = []         # 이야기를 정리할 때 본 자료
+    caution: str | None = None             # 카드에 짧게 붙이는 유의점(방문 예절 · 출처 논란 등)
 
 
 class MythStoryList(BaseModel):

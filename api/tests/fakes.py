@@ -38,7 +38,10 @@ SPOTS = [
 ]
 
 
-def make_story(sort_order: int, story_id: str, title: str, kind: str, hero: str, place: str | None, keywords: list[str]) -> dict:
+def make_story(
+    sort_order: int, story_id: str, title: str, kind: str, hero: str, place: str | None, keywords: list[str],
+    area: str | None = None, caution: str | None = None,
+) -> dict:
     """DB 의 myth_stories 한 줄과 같은 모양(sort_order 포함)."""
     return {
         "id": story_id,
@@ -57,14 +60,18 @@ def make_story(sort_order: int, story_id: str, title: str, kind: str, hero: str,
         "image_credit": "찍은 사람",
         "image_license": "CC0",
         "image_source_url": None,
+        "area": area,
+        "sources": [{"title": "지역N문화 문화지도(제주)", "url": "https://www.nculture.org/map/cultureMap.do"}],
+        "caution": caution,
     }
 
 
 # 신화 이야기 4건 (일부러 sort_order 를 섞어 두어 순서 정렬도 확인합니다)
 MYTH_STORIES = [
-    make_story(2, "samseong", "탐라를 연 삼성신화", "본풀이", "고·양·부 삼신인", "삼성혈", ["탐라", "건국"]),
-    make_story(1, "seolmundae", "섬을 빚은 설문대할망", "전설", "설문대할망", "제주돌문화공원", ["창조", "거인", "오름"]),
-    make_story(3, "yeongdeung", "바람의 여신 영등할망", "민속신앙", "영등할망", "칠머리당", ["바람", "바다"]),
+    make_story(2, "samseong", "탐라를 연 삼성신화", "본풀이", "고·양·부 삼신인", "삼성혈", ["탐라", "건국"], area="제주시"),
+    make_story(1, "seolmundae", "섬을 빚은 설문대할망", "전설", "설문대할망", "제주돌문화공원", ["창조", "거인", "오름"], area="동부"),
+    make_story(3, "yeongdeung", "바람의 여신 영등할망", "민속신앙", "영등할망", "칠머리당", ["바람", "바다"],
+               area="제주시", caution="살아 있는 신앙의 당이에요"),
     make_story(4, "chogong", "초공본풀이", "본풀이", "자지명왕아기씨", None, ["무조신"]),
 ]
 
@@ -103,8 +110,11 @@ class FakeRepo:
         return next((s for s in self.spots if s["id"] == spot_id), None)
 
     # ---------- 신화 여행 ----------
-    def list_myth_stories(self, kind=None):
-        return [s for s in _by_order(MYTH_STORIES) if kind is None or s["kind"] == kind]
+    def list_myth_stories(self, kind=None, area=None):
+        return [
+            s for s in _by_order(MYTH_STORIES)
+            if (kind is None or s["kind"] == kind) and (area is None or s["area"] == area)
+        ]
 
     def get_myth_story(self, story_id):
         return next((s for s in MYTH_STORIES if s["id"] == story_id), None)

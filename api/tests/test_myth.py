@@ -6,6 +6,7 @@ from tests.fakes import MYTH_STORIES
 STORY_FIELDS = {
     "id", "title", "kind", "hero", "place", "region", "summary", "story", "keywords", "public_title",
     "image_url", "image_alt", "image_credit", "image_license", "image_source_url",
+    "area", "sources", "caution",
 }
 
 
@@ -39,6 +40,27 @@ def test_search_ignores_spaces_and_looks_at_keywords():
     assert [s["id"] for s in search_stories(MYTH_STORIES, "칠머리당")] == ["yeongdeung"]  # 장소
     # 장소가 없는(None) 이야기가 있어도 죽지 않습니다
     assert len(search_stories(MYTH_STORIES, "  ")) == 4
+
+
+def test_stories_filter_by_area(client):
+    body = client.get("/myth/stories", params={"area": "제주시"}).json()
+    assert [s["id"] for s in body["items"]] == ["samseong", "yeongdeung"]
+    # 권역과 종류를 함께
+    both = client.get("/myth/stories", params={"area": "제주시", "kind": "본풀이"}).json()
+    assert [s["id"] for s in both["items"]] == ["samseong"]
+
+
+def test_stories_bad_area_is_rejected(client):
+    assert client.get("/myth/stories", params={"area": "부산"}).status_code == 422
+
+
+def test_story_sources_and_caution(client):
+    story = client.get("/myth/stories/yeongdeung").json()
+    assert story["area"] == "제주시"
+    assert story["caution"] == "살아 있는 신앙의 당이에요"
+    assert story["sources"][0] == {"title": "지역N문화 문화지도(제주)", "url": "https://www.nculture.org/map/cultureMap.do"}
+    # 장소가 없는 이야기는 권역도 없습니다(화면에서 "섬 전체")
+    assert client.get("/myth/stories/chogong").json()["area"] is None
 
 
 def test_story_detail_and_404(client):
