@@ -16,6 +16,12 @@ function localNetworkHosts(): string[] {
 // 교재용으로 설정을 최소로 유지합니다.
 const nextConfig: NextConfig = {
   allowedDevOrigins: localNetworkHosts(),
+  // 링크로 들어오거나 주소만 쳐서 들어온 사람은 언제나 신화 여행 화면에서 시작합니다.
+  // 307(임시)로 둬서, 나중에 시작 화면을 바꿔도 브라우저가 옛 이동을 기억하지 않게 했습니다.
+  // 예전 홈 화면(검색·지역·추천)은 /home 으로 옮겼고, 머리말의 서비스 이름을 누르면 갑니다.
+  async redirects() {
+    return [{ source: "/", destination: "/myth", permanent: false }];
+  },
   // Tailwind CSS v4 를 Turbopack 에서 처리하는 설정 (create-next-app 이 만들어 준 그대로)
   turbopack: {
     rules: {
