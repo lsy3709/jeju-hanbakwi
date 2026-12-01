@@ -1,0 +1,9 @@
+# Vercel CLI 로 올릴 때 빼는 것 — 비밀 값(.env)과 내 PC 전용 폴더는 올리지 않습니다.
+# 비밀 값은 Vercel 프로젝트의 Environment Variables 에 넣습니다.
+.env
+.env.*
+!.env.example
+.venv
+__pycache__
+.pytest_cache
+tests

@@ -94,9 +94,23 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 패키지 `GET /myth/packages` (날짜별 일정 포함) | ✅ | ✅ | ✅ 3건, 영등할망은 "음력 2월 한정" |
 | 신 `GET /myth/gods` | ✅ | ✅ | ✅ 4명 |
 | 도커 DB 를 처음 만들 때 신화 테이블·데이터 저절로 넣기 | — | ⏳ 지금 DB 는 지우지 않으려고 손으로 넣음(`down -v` 뒤 다시 켜서 확인 필요) | — |
-| 진짜 Supabase 프로젝트 | — | ⏳ 프로젝트 키가 없어 로컬 DB 로만 확인 | ⏳ |
+| 진짜 Supabase 프로젝트 | — | ✅ 배포 서버로 확인 (아래 "배포" 표) | ✅ 이야기 20 · 패키지 3 · 신 4 · 관광지 12 |
 
 서버 테스트 **13건 통과**(이 브랜치 기준: 관광지 5 + 신화 8).
+
+### 배포 — Supabase + Vercel (2026-12-01, `my-jeju` 를 Vercel CLI 로 올림)
+
+| 항목 | 확인 |
+|---|---|
+| Supabase 에 SQL 실행 (001 → 002 → 003 → seed_step2 → seed_myth) | ✅ 서버 응답으로 데이터 수 확인 |
+| 서버 `jeju-hanbakwi-api` (Root `api`) — `https://jeju-hanbakwi-api-beta.vercel.app` | ✅ `/health` 200 · `/myth/stories` 20건 · `/myth/packages` 3 · `/myth/gods` 4 · `/spots` 12 |
+| 서버 CORS — 웹 주소 허용 | ✅ `Access-Control-Allow-Origin` 에 웹 주소 |
+| 웹 `jeju-hanbakwi` (Root `web`) — `https://jeju-hanbakwi-dusky.vercel.app` | ✅ `/myth` 가 배포 서버에서 이야기·패키지를 받아 표시, 오류 문구 없음 · `/explore` 에 관광지 표시 |
+| 비밀 값이 올라가지 않음 | ✅ `.vercelignore` 로 `.env*` 제외, 비밀 키는 Vercel 환경변수에만 |
+| 서버 `/status` (문서의 점검 주소) | ⏳ 이 브랜치 서버에는 아직 없는 주소 |
+| 구글 로그인 · `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ⏳ 웹 코드에 로그인이 아직 없어 넣지 않음 |
+| 휴대폰 폭(375px)으로 배포 웹 보기 | ⏳ 넓은 화면에서만 봄 |
+| `jeju-hanbakwi-api.vercel.app` 주소 | — 다른 사람의 프로젝트가 쓰고 있어 `-beta` 주소를 받음 |
 
 ### 신화 화면 ↔ 서버 연결 (2026-12-01)
 

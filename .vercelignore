@@ -1,0 +1,21 @@
+# Vercel CLI 로 저장소 맨 위에서 올릴 때 빼는 것 (웹 프로젝트는 Root Directory 가 web 이라 여기서 올립니다)
+# 비밀 값은 올리지 않습니다 — Vercel 의 Environment Variables 에 넣습니다.
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.local.example
+env.json
+**/env.json
+# 내 PC 전용 폴더
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.next
+**/.vercel
+.claude
+Claude outputs
+app/build
+app/.dart_tool
