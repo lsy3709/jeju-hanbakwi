@@ -22,8 +22,8 @@ export function MythGods({ gods }: { gods: MythGod[] }) {
     <section
       id="gods"
       ref={ref}
-      // 신 한 명당 화면 하나 + 처음 들어올 때 여유 한 화면
-      style={desktop ? { height: `${(gods.length + 1) * 100}vh` } : undefined}
+      // 신 한 명당 화면 0.7개 + 처음 들어올 때 여유 (전에는 한 명당 화면 하나라 너무 길었음)
+      style={desktop ? { height: `${gods.length * 70 + 60}vh` } : undefined}
       className="scroll-mt-14 bg-ink text-white"
     >
       <div className="py-24 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center md:py-0">
@@ -33,13 +33,14 @@ export function MythGods({ gods }: { gods: MythGod[] }) {
 
           {desktop ? (
             <div className="mt-10 grid grid-cols-2 items-center gap-12">
-              {/* 네 명을 겹쳐 두고 지금 신만 보이게 해서, 바뀔 때 부드럽게 겹쳐 바뀝니다. */}
+              {/* 네 명을 겹쳐 두고 지금 신만 보이게 합니다. 나가는 신은 0.2초 만에 사라지고,
+                  들어오는 신은 그 뒤에 올라오며 나타나서 두 이름이 반쯤 겹쳐 보이지 않습니다. */}
               <div className="relative min-h-72">
                 {gods.map((god, i) => (
                   <div
                     key={god.name}
                     aria-hidden={i !== active}
-                    className={`absolute inset-0 transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`}
+                    className={`absolute inset-0 transition ${swap(i === active)}`}
                   >
                     <GodText god={god} index={i} total={gods.length} />
                   </div>
@@ -51,7 +52,7 @@ export function MythGods({ gods }: { gods: MythGod[] }) {
                     key={god.name}
                     label={`${god.name} · ${god.places[0] ?? god.role}`}
                     tone="dark"
-                    className={`absolute inset-0 transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-0"}`}
+                    className={`absolute inset-0 transition ${swap(i === active)}`}
                   />
                 ))}
               </div>
@@ -70,6 +71,13 @@ export function MythGods({ gods }: { gods: MythGod[] }) {
       </div>
     </section>
   );
+}
+
+/** 신이 바뀔 때: 들어오는 쪽은 나가는 쪽이 사라진 뒤(0.2초) 올라오며 나타납니다. */
+function swap(isActive: boolean): string {
+  return isActive
+    ? "translate-y-0 opacity-100 delay-200 duration-500"
+    : "pointer-events-none translate-y-3 opacity-0 delay-0 duration-200";
 }
 
 function GodText({ god, index, total }: { god: MythGod; index: number; total: number }) {

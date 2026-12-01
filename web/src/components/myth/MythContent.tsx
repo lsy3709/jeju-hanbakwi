@@ -3,6 +3,7 @@
 // 신화 여행 화면(/myth)의 본문. 화면 구성 설명은 app/myth/page.tsx 에 있습니다.
 // 이야기·패키지·신은 서버(GET /myth/...)에서 받아 오고(hooks/useMythData), 화면 문구는 lib/myth-packages.ts 의 MYTH_COPY 를 씁니다.
 // 서버가 꺼져 있어도 문구로만 된 구역(첫 화면 · 큰 문장 · 여행 흐름 · 마무리)은 그대로 보입니다.
+import { BookOpen, Footprints, Sparkles } from "lucide-react";
 import { MythPackageTabs } from "@/components/MythPackageTabs";
 import { MythSection } from "@/components/MythSection";
 import { PhotoSlot } from "@/components/PhotoSlot";
@@ -20,6 +21,9 @@ import { useMythData } from "@/hooks/useMythData";
 import { MYTH_COPY, MYTH_STEPS } from "@/lib/myth-packages";
 
 // 왼쪽 진행 표시에 나오는 구역. id 는 각 구역의 id 와 같아야 합니다.
+// 여행 흐름 세 단계(MYTH_STEPS)의 아이콘: 고르기 · 듣기(읽기) · 걷기
+const STEP_ICONS = [Sparkles, BookOpen, Footprints];
+
 const SECTIONS: ProgressItem[] = [
   { id: "intro", label: "처음" },
   { id: "packages", label: "패키지" },
@@ -60,16 +64,31 @@ export function MythContent() {
 
       <MythSection id="steps">
         <WordReveal text={MYTH_COPY.stepsTitle} className="text-3xl font-bold md:text-5xl" />
+        {/* 아이콘 동그라미를 선으로 이어 "차례대로 하는 일"로 보이게 합니다.
+            좁은 화면: 세로로 쌓고 아이콘 아래로 선 · 넓은 화면: 세 칸 가로, 아이콘 오른쪽으로 다음 칸까지 선 */}
         <ol className="mt-12 grid gap-10 md:grid-cols-3">
-          {MYTH_STEPS.map((step, i) => (
-            <li key={step.title}>
-              <Reveal className="space-y-2">
-                <span className="text-5xl font-bold text-ink/15">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="text-xl font-bold">{step.title}</h3>
-                <p className="text-muted">{step.body}</p>
+          {MYTH_STEPS.map((step, i) => {
+            const Icon = STEP_ICONS[i] ?? Sparkles;
+            const last = i === MYTH_STEPS.length - 1;
+            return (
+              <Reveal as="li" key={step.title} delay={i * 150} className="relative flex gap-5 md:block">
+                {!last && (
+                  <span
+                    aria-hidden
+                    className="absolute -bottom-8 left-7 top-16 w-px bg-line md:bottom-auto md:left-16 md:top-7 md:h-px md:w-[calc(100%-2rem)]"
+                  />
+                )}
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ink text-white">
+                  <Icon size={24} aria-hidden />
+                </span>
+                <div className="space-y-2 md:mt-6">
+                  <p className="text-sm font-semibold text-muted">STEP {String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="text-xl font-bold">{step.title}</h3>
+                  <p className="text-muted">{step.body}</p>
+                </div>
               </Reveal>
-            </li>
-          ))}
+            );
+          })}
         </ol>
       </MythSection>
 

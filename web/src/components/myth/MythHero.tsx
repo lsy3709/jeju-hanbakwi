@@ -33,7 +33,7 @@ export function MythHero() {
   const rest = show(done, lines.length + 1);
 
   return (
-    <section id="intro" ref={ref} className="scroll-mt-14 md:h-[220vh]">
+    <section id="intro" ref={ref} className="scroll-mt-14 md:h-[160vh]">
       <div className="py-4 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center">
         <div className={MYTH_CONTAINER}>
           {/* 바탕색 없이 사진 카드만 그림자로 살짝 떠 보이게 하고, 열 때 카드 전체가 먼저 올라옵니다. */}

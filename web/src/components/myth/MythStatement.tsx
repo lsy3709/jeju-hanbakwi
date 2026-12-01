@@ -27,7 +27,7 @@ export function MythStatement() {
     <section
       id="statement"
       ref={ref}
-      className={`scroll-mt-14 transition-colors duration-700 md:h-[250vh] ${dark ? "bg-ink" : "bg-surface"}`}
+      className={`scroll-mt-14 transition-colors duration-700 md:h-[180vh] ${dark ? "bg-ink" : "bg-surface"}`}
     >
       <div className="py-32 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center md:py-0">
         {/* 좁은 화면은 낱말이 밝아지는 효과가 없어서, 문장 전체가 아래에서 올라오게 합니다. */}

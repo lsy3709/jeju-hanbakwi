@@ -25,61 +25,107 @@ export function MythPackageTabs({ packages }: { packages: MythPackage[] }) {
   };
 
   return (
-    <div className="md:grid md:grid-cols-2 md:gap-12">
-      <ol aria-label="신화 여행 패키지">
-        {packages.map((pkg, i) => {
-          const isActive = i === activeIndex;
-          return (
-            <li
-              key={pkg.id}
-              ref={(el) => {
-                blockRefs.current[i] = el;
-              }}
-              className="py-8 md:flex md:min-h-[90vh] md:items-center md:py-0"
-            >
-              {/* 화면에 들어오면 패키지 글이 아래에서 올라옵니다(좁은 화면에서도 보이는 효과). */}
-              <Reveal
-                className={`space-y-4 transition-opacity duration-500 ${isActive ? "opacity-100" : "md:opacity-20"}`}
-              >
-                <p className="text-sm font-semibold text-muted">
-                  {String(i + 1).padStart(2, "0")} · {pkg.myth}
-                </p>
-                <h3 className="text-3xl font-bold md:text-4xl">{pkg.title}</h3>
-                <p className="text-muted md:text-lg">{pkg.summary}</p>
-                <PackageChips pkg={pkg} />
-                <p className="text-2xl font-bold text-primary">
-                  {formatWon(pkg.price)}
-                  <span className="ml-1 text-sm font-medium text-muted">1인 · 예시 가격</span>
-                </p>
-                <Reveal delay={150} className="pt-4 md:hidden">
-                  <ItineraryPhone pkg={pkg} />
-                </Reveal>
-              </Reveal>
-            </li>
-          );
-        })}
-      </ol>
-
-      <div className="hidden md:block">
-        <div className="sticky top-24 space-y-4 py-6">
-          <ItineraryPhone pkg={active} />
-          <div className="flex justify-center gap-2" aria-label="패키지 위치">
-            {packages.map((pkg, i) => (
-              <button
+    <div>
+      <PackageCompare packages={packages} activeIndex={activeIndex} onSelect={goTo} />
+      <div className="md:grid md:grid-cols-2 md:gap-12">
+        <ol aria-label="신화 여행 패키지">
+          {packages.map((pkg, i) => {
+            const isActive = i === activeIndex;
+            return (
+              <li
                 key={pkg.id}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={`${pkg.title}로 이동`}
-                aria-current={i === activeIndex ? "true" : undefined}
-                className={`h-2 rounded-pill transition-all ${
-                  i === activeIndex ? "w-6 bg-ink" : "w-2 bg-ink/20 hover:bg-ink/40"
-                }`}
-              />
-            ))}
+                ref={(el) => {
+                  blockRefs.current[i] = el;
+                }}
+                className="py-8 md:flex md:min-h-[70vh] md:items-center md:py-0"
+              >
+                {/* 화면에 들어오면 패키지 글이 아래에서 올라옵니다(좁은 화면에서도 보이는 효과). */}
+                <Reveal
+                  className={`space-y-4 transition-opacity duration-500 ${isActive ? "opacity-100" : "md:opacity-20"}`}
+                >
+                  <p className="text-sm font-semibold text-muted">
+                    {String(i + 1).padStart(2, "0")} · {pkg.myth}
+                  </p>
+                  <h3 className="text-3xl font-bold md:text-4xl">{pkg.title}</h3>
+                  <p className="text-muted md:text-lg">{pkg.summary}</p>
+                  <PackageChips pkg={pkg} />
+                  <p className="text-2xl font-bold text-primary">
+                    {formatWon(pkg.price)}
+                    <span className="ml-1 text-sm font-medium text-muted">1인 · 예시 가격</span>
+                  </p>
+                  <Reveal delay={150} className="pt-4 md:hidden">
+                    <ItineraryPhone pkg={pkg} />
+                  </Reveal>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ol>
+
+        <div className="hidden md:block">
+          <div className="sticky top-24 space-y-4 py-6">
+            <ItineraryPhone pkg={active} />
+            <div className="flex justify-center gap-2" aria-label="패키지 위치">
+              {packages.map((pkg, i) => (
+                <button
+                  key={pkg.id}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-label={`${pkg.title}로 이동`}
+                  aria-current={i === activeIndex ? "true" : undefined}
+                  className={`h-2 rounded-pill transition-all ${
+                    i === activeIndex ? "w-6 bg-ink" : "w-2 bg-ink/20 hover:bg-ink/40"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * 패키지 세 개를 한눈에 비교하는 줄: 이름 · 기간 · 장소 수 · 가격.
+ * 누르면 그 패키지 글로 이동하고, 지금 보고 있는 패키지는 검정 테두리로 표시합니다.
+ * 좁은 화면에서는 가로로 밀어 봅니다.
+ */
+function PackageCompare({
+  packages,
+  activeIndex,
+  onSelect,
+}: {
+  packages: MythPackage[];
+  activeIndex: number;
+  onSelect: (i: number) => void;
+}) {
+  return (
+    <Reveal className="no-scrollbar -mx-4 mt-10 overflow-x-auto px-4 md:mx-0 md:px-0">
+      <ul aria-label="패키지 한눈에 비교" className="flex gap-3 md:grid md:grid-cols-3 md:gap-4">
+        {packages.map((pkg, i) => (
+          <li key={pkg.id} className="w-60 shrink-0 md:w-auto">
+            <button
+              type="button"
+              onClick={() => onSelect(i)}
+              aria-current={i === activeIndex ? "true" : undefined}
+              className={`h-full w-full rounded-card border-2 bg-surface p-5 text-left transition-colors ${
+                i === activeIndex ? "border-ink" : "border-transparent hover:border-line"
+              }`}
+            >
+              <span className="block text-xs font-semibold text-muted">
+                {String(i + 1).padStart(2, "0")} · {pkg.myth}
+              </span>
+              <span className="mt-1 block font-bold">{pkg.title}</span>
+              <span className="mt-3 block text-sm text-muted">
+                {periodLabel(pkg.nights)} · 장소 {countStops(pkg)}곳{pkg.season ? ` · ${pkg.season}` : ""}
+              </span>
+              <span className="mt-1 block font-bold text-primary">{formatWon(pkg.price)}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </Reveal>
   );
 }
 

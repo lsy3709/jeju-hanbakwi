@@ -27,7 +27,7 @@ export function MythClosing({ packages, gods }: { packages: MythPackage[]; gods:
 
   return (
     <section id="closing" className="scroll-mt-14 bg-ink text-white">
-      <div ref={ref} className="md:h-[250vh]">
+      <div ref={ref} className="md:h-[180vh]">
         <div className="py-24 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center md:py-0">
           <div className={`${MYTH_CONTAINER} relative text-center`}>
             <p
