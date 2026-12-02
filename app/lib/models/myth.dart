@@ -8,6 +8,9 @@ const List<String> mythKinds = ['본풀이', '전설', '민속신앙'];
 /// 권역(탐색 화면의 지역 칩). 특정 장소가 없는 이야기는 null = 섬 전체.
 const List<String> mythAreas = ['제주시', '동부', '서부', '서귀포', '한라산'];
 
+/// 탐색 화면의 지역 칩: 다섯 권역에 "섬 전체"(특정 장소가 없는 이야기)를 더합니다. (web 의 MYTH_REGIONS)
+const List<String> mythRegions = [...mythAreas, '섬 전체'];
+
 /// 이야기를 정리할 때 본 자료. 책처럼 주소가 없으면 url 이 null.
 class MythSource {
   final String title;

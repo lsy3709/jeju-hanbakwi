@@ -53,6 +53,21 @@ String? placeImage(String place) => _placeImages[place];
 List<MythStory> storiesByKind(List<MythStory> stories, String kind) =>
     kind == '전체' ? stories : stories.where((s) => s.kind == kind).toList();
 
+/// 이야기 하나가 어느 지역 칩에 드는지. 권역(area)이 없으면 "섬 전체". (web 의 regionOf)
+String regionOf(MythStory s) => s.area ?? '섬 전체';
+
+/// 지역으로 거릅니다. region 이 null(아무 칩도 안 고름)이면 모두 돌려줍니다. (web 의 storiesByRegion)
+List<MythStory> storiesByRegion(List<MythStory> stories, String? region) =>
+    region == null ? stories : stories.where((s) => regionOf(s) == region).toList();
+
+/// 제목·주인공·장소·낱말에 검색어가 들어 있는 이야기만 남깁니다(띄어쓰기·대소문자 무시). (web 의 searchStories)
+List<MythStory> searchStories(List<MythStory> stories, String query) {
+  final q = query.replaceAll(RegExp(r'\s+'), '').toLowerCase();
+  if (q.isEmpty) return stories;
+  bool has(String t) => t.replaceAll(RegExp(r'\s+'), '').toLowerCase().contains(q);
+  return stories.where((s) => [s.title, s.hero, s.place ?? '', ...s.keywords].any(has)).toList();
+}
+
 /// 장소 카드 줄에 쓰는 장소 하나(이름 · 이야기 · 어떤 신화인지).
 class MythPlace {
   final String place;

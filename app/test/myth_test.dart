@@ -125,6 +125,43 @@ void main() {
       expect(storiesByKind(list, '민속신앙'), isEmpty);
     });
 
+    MythStory rich(String id, {String? area, String? place, List<String> keywords = const [], String hero = 'h'}) =>
+        MythStory.fromJson({
+          'id': id,
+          'title': id,
+          'kind': '전설',
+          'hero': hero,
+          'place': place,
+          'area': area,
+          'keywords': keywords,
+          'summary': '',
+          'story': '',
+          'image_alt': '',
+        });
+
+    test('regionOf: 권역이 없으면 "섬 전체"', () {
+      expect(regionOf(rich('a', area: '동부')), '동부');
+      expect(regionOf(rich('b')), '섬 전체');
+    });
+
+    test('storiesByRegion: null 이면 모두, 지역이면 그 권역(섬 전체 포함)만', () {
+      final list = [rich('a', area: '제주시'), rich('b', area: '동부'), rich('c')];
+      expect(storiesByRegion(list, null).length, 3);
+      expect(storiesByRegion(list, '제주시').map((s) => s.id), ['a']);
+      expect(storiesByRegion(list, '섬 전체').map((s) => s.id), ['c']);
+    });
+
+    test('searchStories: 제목·주인공·장소·낱말에서 찾고 띄어쓰기를 무시', () {
+      final list = [
+        rich('용두암', place: '용두암', keywords: ['용암']),
+        rich('성산', place: '성산일출봉', hero: '해녀', keywords: ['바다']),
+      ];
+      expect(searchStories(list, '').length, 2); // 빈 검색어면 모두
+      expect(searchStories(list, '바다').map((s) => s.id), ['성산']);
+      expect(searchStories(list, '용 두 암').map((s) => s.id), ['용두암']); // 띄어쓰기 무시
+      expect(searchStories(list, '없는낱말'), isEmpty);
+    });
+
     test('mythPlaces: 처음 나온 순서대로 중복 없이', () {
       final pkgs = [
         MythPackage.fromJson({
@@ -182,10 +219,11 @@ void main() {
       expect(MythText.period(2), '2박 3일');
     });
 
-    test('stops · day · moreStories', () {
+    test('stops · day · moreStories · storyCount', () {
       expect(MythText.stops(3), '장소 3곳');
       expect(MythText.day(1), '1일차');
       expect(MythText.moreStories(9), '이야기 더 보기 (9)');
+      expect(MythText.storyCount(7), '이야기 7개');
     });
   });
 }

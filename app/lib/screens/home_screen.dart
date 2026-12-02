@@ -3,13 +3,15 @@ import 'package:flutter/material.dart';
 import '../app_scope.dart';
 import '../brand.dart';
 import '../controllers/home_controller.dart';
+import '../models/myth.dart';
+import '../myth_text.dart';
 import '../theme.dart';
 import '../widgets/spot_card.dart';
 import '../widgets/state_views.dart';
-import '../widgets/weather_banner.dart';
 import 'spot_detail_screen.dart';
 
-/// 홈 화면: 인사 + 검색 → 날씨 배너 → 테마 칩 → "지금 가기 좋은 곳" → AI 안내 카드.
+/// 홈 화면: 인사 + 검색 → 지역으로 찾기(탐색) → 신화 여행 입구(검정 배너) → "지금 가기 좋은 곳".
+/// 웹 /home 화면을 앱으로 옮긴 것으로, 이 서비스의 주제인 신화 여행으로 들어가는 입구를 가운데에 둡니다.
 /// 불러오기는 [HomeController] 가 하고, 이 화면은 그리기만 합니다.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -53,31 +55,38 @@ class _HomeScreenState extends State<HomeScreen> {
                 onRefresh: _controller.load,
                 child: CenteredBody(
                   child: ListView(
-                    padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
+                    padding: const EdgeInsets.fromLTRB(16, 24, 16, 32),
                     children: [
+                      Text(Brand.tagline, style: const TextStyle(color: AppColors.secondary, fontWeight: FontWeight.w600)),
+                      const SizedBox(height: 6),
                       Text(
                         Brand.greeting,
                         style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
                       ),
+                      const SizedBox(height: 8),
+                      const Text(Brand.description, style: TextStyle(fontSize: 15, height: 1.5, color: AppColors.muted)),
                       const SizedBox(height: 16),
                       SearchPill(
                         controller: _search,
                         hint: Brand.searchHint,
                         onSubmitted: (text) => scope.shell.goExplore(q: text),
                       ),
-                      const SizedBox(height: 20),
-                      WeatherBanner(weather: _controller.weather, onIndoor: () => scope.shell.goExplore(indoor: true)),
-                      const SizedBox(height: 24),
-                      _themeChips(scope),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 28),
                       Text(
-                        '지금 가기 좋은 곳',
+                        Brand.regionsTitle,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                      ),
+                      const SizedBox(height: 12),
+                      _regionChips(scope),
+                      const SizedBox(height: 28),
+                      _mythBanner(scope),
+                      const SizedBox(height: 28),
+                      Text(
+                        Brand.recommendedTitle,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
                       ),
                       const SizedBox(height: 12),
                       _spotList(),
-                      const SizedBox(height: 24),
-                      _aiCard(scope),
                     ],
                   ),
                 ),
@@ -86,17 +95,55 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _themeChips(AppScope scope) {
-    final themes = _controller.meta?.themes ?? const <String>[];
-    return SizedBox(
-      height: 44,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: themes.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
-        itemBuilder: (context, i) => ActionChip(
-          label: Text(themes[i]),
-          onPressed: () => scope.shell.goExplore(theme: themes[i]),
+  /// 지역 칩을 누르면 탐색 탭으로 가서 그 권역의 설화를 보여 줍니다.
+  Widget _regionChips(AppScope scope) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final r in mythRegions)
+          ActionChip(label: Text(r), onPressed: () => scope.shell.goExplore(region: r)),
+      ],
+    );
+  }
+
+  /// 이 서비스의 주제인 신화 여행으로 들어가는 입구. 신화 화면 첫 장면과 같은 문장·검정 바탕입니다.
+  Widget _mythBanner(AppScope scope) {
+    return Material(
+      color: AppColors.ink,
+      borderRadius: BorderRadius.circular(28),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => scope.shell.goTab(2),
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(Brand.mythBannerEyebrow,
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontWeight: FontWeight.w600, fontSize: 13)),
+              const SizedBox(height: 10),
+              Text(
+                MythText.heroLines.join(' '),
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, height: 1.3, color: Colors.white),
+              ),
+              const SizedBox(height: 12),
+              Text(MythText.heroBody, style: TextStyle(fontSize: 14, height: 1.5, color: Colors.white.withValues(alpha: 0.75))),
+              const SizedBox(height: 20),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(AppRadius.pill)),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(MythText.heroCta, style: const TextStyle(color: AppColors.ink, fontWeight: FontWeight.w700)),
+                    const SizedBox(width: 6),
+                    const Icon(Icons.arrow_forward, size: 18, color: AppColors.ink),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -125,38 +172,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           );
         },
-      ),
-    );
-  }
-
-  Widget _aiCard(AppScope scope) {
-    return Card(
-      color: AppColors.primary.withValues(alpha: 0.08),
-      child: InkWell(
-        onTap: () => scope.shell.goPlanner(),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Row(
-            children: [
-              const Icon(Icons.auto_awesome, color: AppColors.primary, size: 36),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      Brand.aiCardTitle,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
-                    ),
-                    const SizedBox(height: 4),
-                    const Text(Brand.aiCardBody, style: TextStyle(color: AppColors.muted)),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right),
-            ],
-          ),
-        ),
       ),
     );
   }

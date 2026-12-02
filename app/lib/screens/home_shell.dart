@@ -10,7 +10,7 @@ import 'myth/myth_screen.dart';
 import 'planner_screen.dart';
 import 'topics/topics_screen.dart';
 
-/// 탭 5개를 담는 틀. 좁은 화면은 하단 탭, 넓은 화면(웹)은 왼쪽 메뉴.
+/// 탭 6개를 담는 틀. 좁은 화면은 하단 탭, 넓은 화면(웹)은 왼쪽 메뉴.
 class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 

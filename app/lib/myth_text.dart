@@ -66,6 +66,14 @@ class MythText {
   static const loading = '신화 여행을 불러오는 중이에요...';
   static const empty = '아직 준비된 신화 여행이 없어요.';
 
+  // ---- 탐색(지역별 설화) 화면 ----
+  static const exploreTitle = '탐색';
+  static const exploreBody = '권역을 고르면 그곳에 깃든 제주의 설화와 장소를 보여 드려요.';
+  static const exploreSearchHint = '관광지 이름이나 설화 관련 키워드로 찾아보세요';
+  static const exploreEmptyTitle = '찾는 이야기가 없어요';
+  static const exploreEmptyHint = '지역을 바꾸거나 다른 낱말로 검색해 보세요.';
+  static const exploreLoading = '설화를 불러오는 중이에요...';
+
   /// 종류 칩(맨 앞 "전체" 포함).
   static const kindChips = ['전체', '본풀이', '전설', '민속신앙'];
 
@@ -85,6 +93,9 @@ class MythText {
 
   /// 남은 이야기 수. 9 → "이야기 더 보기 (9)"
   static String moreStories(int n) => '이야기 더 보기 ($n)';
+
+  /// 탐색 결과 개수. 7 → "이야기 7개"
+  static String storyCount(int n) => '이야기 $n개';
 
   /// 1234567 → "1,234,567" (한국어 천 단위 구분).
   static String _thousands(int n) {

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/models/itinerary.dart';
+import 'package:jeju_hanbakwi/models/myth.dart';
 import 'package:jeju_hanbakwi/models/spot.dart';
 import 'package:jeju_hanbakwi/models/topic.dart';
 import 'package:jeju_hanbakwi/models/trip.dart';
@@ -27,6 +28,36 @@ Map<String, dynamic> spotJson({int id = 1, String title = '성산일출봉', boo
   'indoor': indoor,
 };
 
+/// 테스트에서 쓰는 신화 이야기 JSON (docs/api.md 의 MythStory 모양).
+Map<String, dynamic> mythStoryJson({
+  required String id,
+  String? title,
+  String kind = '전설',
+  String hero = '주인공',
+  String? place,
+  String? area,
+  List<String> keywords = const [],
+}) => {
+  'id': id,
+  'title': title ?? '$id 이야기',
+  'kind': kind,
+  'hero': hero,
+  'place': place,
+  'area': area,
+  'summary': '$id 요약',
+  'story': '$id 본문',
+  'keywords': keywords,
+  'image_url': null,
+  'image_alt': '그림',
+};
+
+/// 지역·종류가 고루 섞인 샘플 설화 3건(탐색 화면 테스트용).
+List<MythStory> sampleMythStories() => [
+  MythStory.fromJson(mythStoryJson(id: 'yongduam', title: '용두암 전설', kind: '전설', hero: '용', place: '용두암', area: '제주시', keywords: ['용암'])),
+  MythStory.fromJson(mythStoryJson(id: 'seongsan', title: '성산 본풀이', kind: '본풀이', hero: '해녀', place: '성산일출봉', area: '동부', keywords: ['바다'])),
+  MythStory.fromJson(mythStoryJson(id: 'yeongdeung', title: '영등할망', kind: '민속신앙', hero: '영등할망', area: null, keywords: ['바람'])),
+];
+
 Map<String, dynamic> weatherJson({bool rainy = true}) => {
   'rainy_today': rainy,
   'message': '오늘 제주는 비 소식이 있어요. 실내 코스를 추천해요.',
@@ -42,15 +73,32 @@ Map<String, dynamic> weatherJson({bool rainy = true}) => {
 
 /// 서버 없이 화면을 시험하기 위한 가짜 ApiClient. 어떤 조건으로 불렸는지 기록합니다.
 class FakeApi extends ApiClient {
-  FakeApi({this.spots = const [], this.total, this.rainy = true, this.failSpots = false})
-    : super(baseUrl: 'http://fake');
+  FakeApi({this.spots = const [], this.total, this.rainy = true, this.failSpots = false, List<MythStory>? mythStories})
+    : mythStories = mythStories ?? sampleMythStories(),
+      super(baseUrl: 'http://fake');
 
   final List<Spot> spots;
   final int? total;
   final bool rainy;
   bool failSpots;
 
+  /// 탐색 화면(지역별 설화)이 받는 이야기 목록. 기본은 지역·종류가 섞인 샘플 3건.
+  final List<MythStory> mythStories;
+
   final List<Map<String, Object?>> spotCalls = [];
+
+  @override
+  Future<List<MythStory>> getMythStories() async {
+    if (failSpots) throw const ApiException('서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.');
+    return mythStories;
+  }
+
+  // 신화 탭(getMythData)이 서버 없이도 뜨도록 패키지·신은 빈 목록을 줍니다(이야기만 샘플).
+  @override
+  Future<List<MythPackage>> getMythPackages() async => const [];
+
+  @override
+  Future<List<MythGod>> getMythGods() async => const [];
 
   @override
   Future<Meta> getMeta() async => const Meta(themes: ['바다', '오름'], areas: ['제주시', '동부'], categories: ['관광지']);

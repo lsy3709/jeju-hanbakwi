@@ -13,6 +13,7 @@ import '../../myth_text.dart';
 import '../../theme.dart';
 import '../../widgets/myth_image.dart';
 import '../../widgets/state_views.dart';
+import '../../widgets/story_card.dart';
 
 class MythScreen extends StatefulWidget {
   const MythScreen({super.key});
@@ -467,7 +468,7 @@ class _StoriesSection extends StatelessWidget {
             )
           else
             for (final s in c.visibleStories) ...[
-              _StoryCard(story: s),
+              StoryCard(story: s),
               const SizedBox(height: 16),
             ],
           if (c.hasMore)
@@ -479,114 +480,6 @@ class _StoriesSection extends StatelessWidget {
             ),
           const SizedBox(height: 20),
           Text(MythText.storiesNotice, style: const TextStyle(color: AppColors.muted, fontSize: 12, height: 1.5)),
-        ],
-      ),
-    );
-  }
-}
-
-class _StoryCard extends StatelessWidget {
-  const _StoryCard({required this.story});
-  final MythStory story;
-
-  @override
-  Widget build(BuildContext context) {
-    final isAi = story.image.credit == aiImageCredit;
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: AppColors.line),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: 180,
-            width: double.infinity,
-            child: MythPhoto.network(story.image.hasImage ? story.image.src : null, label: story.title),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('${story.kind} · ${story.hero}', style: const TextStyle(color: AppColors.secondary, fontSize: 13)),
-                const SizedBox(height: 4),
-                Text(story.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.ink)),
-                const SizedBox(height: 8),
-                Text(story.summary, style: const TextStyle(fontSize: 14, height: 1.5, color: AppColors.ink)),
-                if (story.caution != null) ...[
-                  const SizedBox(height: 10),
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(color: AppColors.sand, borderRadius: BorderRadius.circular(10)),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Icon(Icons.info_outline, size: 16, color: AppColors.muted),
-                        const SizedBox(width: 6),
-                        Expanded(child: Text(story.caution!, style: const TextStyle(color: AppColors.muted, fontSize: 12))),
-                      ],
-                    ),
-                  ),
-                ],
-                if (story.place != null) ...[
-                  const SizedBox(height: 10),
-                  Text('${MythText.place} · ${story.place}', style: const TextStyle(color: AppColors.muted, fontSize: 13)),
-                ],
-                const SizedBox(height: 4),
-                Theme(
-                  // ExpansionTile 의 기본 테두리 선을 없앱니다.
-                  data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                  child: ExpansionTile(
-                    tilePadding: EdgeInsets.zero,
-                    childrenPadding: const EdgeInsets.only(bottom: 8),
-                    title: const Text(MythText.storyOpen, style: TextStyle(color: AppColors.primary, fontSize: 14)),
-                    children: [
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(story.story, style: const TextStyle(fontSize: 14, height: 1.6, color: AppColors.ink)),
-                      ),
-                    ],
-                  ),
-                ),
-                _StorySources(story: story, isAi: isAi),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StorySources extends StatelessWidget {
-  const _StorySources({required this.story, required this.isAi});
-  final MythStory story;
-  final bool isAi;
-
-  @override
-  Widget build(BuildContext context) {
-    final photoLine = isAi
-        ? MythText.aiImage
-        : (story.image.credit.isNotEmpty
-            ? '${MythText.photo}: ${story.image.credit}${story.image.license.isNotEmpty ? ' · ${story.image.license}' : ''}'
-            : null);
-    if (story.sources.isEmpty && photoLine == null) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (story.sources.isNotEmpty)
-            Text(
-              '${MythText.sourcesLabel}: ${story.sources.map((s) => s.title).join(' · ')}',
-              style: const TextStyle(color: AppColors.muted, fontSize: 11),
-            ),
-          if (photoLine != null)
-            Text(photoLine, style: const TextStyle(color: AppColors.muted, fontSize: 11)),
         ],
       ),
     );
