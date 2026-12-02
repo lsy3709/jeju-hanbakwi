@@ -8,6 +8,7 @@ import '../myth_text.dart';
 import '../theme.dart';
 import '../widgets/state_views.dart';
 import '../widgets/story_card.dart';
+import 'story_detail_screen.dart';
 
 /// 탐색 화면: 제주의 권역을 고르거나 검색하면, 그곳에 깃든 설화를 사진 카드로 보여 줍니다.
 /// 설화는 서버(GET /myth/stories)에서 [ExploreController] 가 한 번 받아 두고, 지역·검색은 화면에서 거릅니다.
@@ -124,7 +125,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
           );
         }
         final story = stories[i - 1];
-        return StoryCard(story: story, placeFirst: true, regionLabel: regionOf(story));
+        return StoryCard(
+          story: story,
+          placeFirst: true,
+          regionLabel: regionOf(story),
+          onOpen: () => StoryDetailScreen.open(context, story),
+        );
       },
     );
   }

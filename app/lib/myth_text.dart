@@ -37,6 +37,7 @@ class MythText {
       '이야기는 지역N문화 · 지방문화원 자료(『제주신화집 2』·『제주전설집 2』) · 나무위키 등을 읽고 수업용으로 짧게 요약했습니다. 판본마다 내용이 조금씩 다르고, 카드마다 출처를 적었습니다. 사진은 위키미디어 공용의 CC0 · 퍼블릭 도메인 사진이며, 아직 사진이 없는 곳은 사진 자리로 둡니다.';
   static const storiesEmpty = '이 종류의 이야기가 아직 없어요.';
   static const storyOpen = '이야기 펼치기';
+  static const storyReadMore = '이야기 보기'; // 탐색 카드: 누르면 설화 상세로
   static const sourcesLabel = '출처';
   static const photo = '사진';
   static const aiImage = 'AI 생성 그림';

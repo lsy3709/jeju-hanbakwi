@@ -100,6 +100,22 @@ void main() {
     expect(find.text('용두암 전설'), findsOneWidget);
   });
 
+  testWidgets('탐색: 설화 카드를 누르면 상세 화면에서 본문 전체가 보인다', (tester) async {
+    final api = FakeApi(spots: sampleSpots(1));
+    await pumpApp(tester, api);
+    await tester.tap(find.text('탐색'));
+    await tester.pumpAndSettle();
+
+    // 목록 카드에는 요약만 있고 본문은 없습니다(본문은 상세에서 봅니다).
+    expect(find.text('yongduam 본문'), findsNothing);
+    await tester.tap(find.text('이야기 보기').first);
+    await tester.pumpAndSettle();
+
+    // 상세로 가면 본문 전체와 제목이 보입니다.
+    expect(find.text('yongduam 본문'), findsOneWidget);
+    expect(find.text('용두암 전설'), findsOneWidget);
+  });
+
   // ---- 그 밖의 탭 ----
 
   testWidgets('내 여행: Supabase 설정이 없으면 안내 문구(앱이 죽지 않음)', (tester) async {
