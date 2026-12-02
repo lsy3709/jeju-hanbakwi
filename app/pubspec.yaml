@@ -67,6 +67,13 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # 신화 여행 화면의 그림. 웹의 web/public/myth 를 앱에 함께 넣어
+  # 서버 없이도 보이게 합니다(이야기 카드 사진만 서버 image_url 로 받음).
+  assets:
+    - assets/myth/
+    - assets/myth/places/
+    - assets/myth/stories/
+
   # 한글 글꼴을 앱에 함께 넣습니다. (이유는 assets/fonts/README.md)
   fonts:
     - family: Pretendard
