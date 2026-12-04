@@ -48,7 +48,7 @@ function Explore() {
   const visible = useMemo(() => (stories ? searchStories(storiesByRegion(stories, region), q) : []), [stories, region, q]);
 
   return (
-    <div className="space-y-6 rounded-card bg-linear-to-b from-day-sky via-sea/35 to-transparent p-4 md:p-8">
+    <div className="space-y-6 p-4 md:p-8">
       <SectionHeading level={1} title={t.exploreTitle} body={t.exploreBody} className="pb-2" />
 
       {/* key={q}: 주소의 q 가 바뀌면 입력창도 새로 만들어 글자를 맞춥니다 */}
