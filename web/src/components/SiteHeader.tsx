@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { LanguageSelect } from "@/components/LanguageSelect";
 import { useLang } from "@/hooks/useLang";
 import { useScrolled } from "@/hooks/useScrolled";
-import { BRAND_HREF, NAV_ITEMS } from "@/lib/brand";
+import { BRAND_HREF, CHAT, NAV_ITEMS } from "@/lib/brand";
 import { HEADER_HEIGHT } from "@/lib/scroll";
 
 const DARK_MYTH_SECTIONS = "#statement.bg-twilight, #gods, #stories, #places, #steps, #season, #closing";
@@ -97,6 +97,10 @@ export function SiteHeader() {
               {t.nav[item.key]}
             </Link>
           ))}
+          <Link href="/guide" aria-current={isCurrent("/guide") ? "page" : undefined}
+            className="whitespace-nowrap font-medium hover:underline">
+            {CHAT.nav}
+          </Link>
         </nav>
 
         <div className="shrink-0 justify-self-end">

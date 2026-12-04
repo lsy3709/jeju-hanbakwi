@@ -1,6 +1,7 @@
 // 서버(api/) 부르기. 화면·훅은 fetch 를 직접 쓰지 않고 이 파일의 함수만 부릅니다.
 // 서버는 snake_case(public_title), 화면은 camelCase(publicTitle)를 쓰므로 여기서 한 번 바꿔 줍니다(어댑터).
 // 그래서 서버 응답 모양이 바뀌어도 이 파일만 고치면 됩니다. 응답 모양은 docs/api.md 를 따릅니다.
+import type { ChatMessage, ChatPackage, ChatReply } from "./chat";
 import type { MythGod, MythPackage } from "./myth-packages";
 import { MYTH_AREAS, MYTH_KINDS, type MythArea, type MythKind, type MythSource, type MythStory } from "./myth-stories";
 
@@ -34,17 +35,17 @@ export class ApiError extends Error {
   }
 }
 
-async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+async function getJson<T>(path: string, signal?: AbortSignal, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`${apiBase()}${path}`, { signal });
+    res = await fetch(`${apiBase()}${path}`, { ...init, signal });
   } catch (err) {
     if (signal?.aborted) throw err; // 화면을 떠나 취소한 것은 오류로 보이지 않게 그대로 넘깁니다
     throw new ApiError("서버에 연결하지 못했어요. 서버가 켜져 있는지 확인해 주세요.", 0);
   }
   if (!res.ok) {
     const body = await res.json().catch(() => null);
-    throw new ApiError(body?.detail ?? `서버가 오류로 답했어요 (${res.status})`, res.status);
+    throw new ApiError((typeof body?.detail === "string" ? body.detail : null) ?? `서버가 오류로 답했어요 (${res.status})`, res.status);
   }
   return res.json() as Promise<T>;
 }
@@ -139,4 +140,24 @@ export async function fetchMythData(signal?: AbortSignal): Promise<MythData> {
 export async function fetchMythStories(signal?: AbortSignal): Promise<MythStory[]> {
   const body = await getJson<{ items: ApiMythStory[] }>("/myth/stories", signal);
   return body.items.map(toMythStory);
+}
+
+export function errorMessage(error: unknown): string {
+  return error instanceof ApiError ? error.message : "서버 응답을 불러오지 못했어요.";
+}
+
+export function sendChat(messages: ChatMessage[], token: string, key = ""): Promise<ChatReply> {
+  return getJson("/agent/chat", undefined, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      ...(key ? { "X-Gemini-Key": key } : {}),
+    },
+    body: JSON.stringify({ messages }),
+  });
+}
+
+export function getChatPackage(id: string, signal?: AbortSignal): Promise<ChatPackage> {
+  return getJson(`/agent/chat/packages/${encodeURIComponent(id)}`, signal);
 }

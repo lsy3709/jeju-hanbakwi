@@ -95,3 +95,8 @@ class MythGod(BaseModel):
     role: str = ""
     story: str = ""
     places: list[str] = []
+
+
+class User(BaseModel):
+    id: str
+    email: str | None = None

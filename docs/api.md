@@ -258,3 +258,10 @@
 - `GET /me/trips` → `[ { "id": 3, "title": "부모님과 제주", "itinerary": [ ... ], "created_at": "2026-12-01T03:00:00+00:00" } ]`
 - `POST /me/trips` 요청 `{ "title": "부모님과 제주", "itinerary": [ ... ] }` → `201` 저장된 일정
 - `DELETE /me/trips/3` → `204` (내 일정이 아니면 404)
+
+## 제주신화 가이드 챗봇
+
+- `POST /agent/chat`은 구글 로그인에서 받은 `Authorization: Bearer` 토큰을 확인합니다. `messages`에 사용자·AI 발화(`role`, `text`)를 교대로 최대 9개, 발화당 2,000자까지 보내며 마지막은 사용자 질문입니다.
+- 서버 키로 계정당 3회까지 질문할 수 있으며, 15초에 한 번 요청할 수 있습니다. 한도 소진 시 402이며 이후 요청에 본인 Gemini 키를 `X-Gemini-Key` 헤더로 보낼 수 있습니다. 키는 요청에만 사용합니다.
+- 응답은 `{answer, cards, itinerary}`입니다. 카드는 `{kind, id, title, summary, url}`이고 일정은 `{day, spots}` 목록입니다.
+- `GET /agent/chat/packages/{package_id}`는 공개 학습용 패키지 카드와 `theme`, `itinerary`를 돌려줍니다. 판매 가격은 제공하지 않으며, 등록되지 않은 ID는 404입니다.

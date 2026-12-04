@@ -43,6 +43,20 @@ class SupabaseRepo:
         result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
         return result.data[0] if result.data else None
 
+    def list_by_titles(self, titles: list[str]) -> list[dict]:
+        if not titles:
+            return []
+        return self.db.table("spots").select("*").in_("title", titles).order("id").execute().data
+
+    def search_chat_spots(self, keyword: str, size: int = 8) -> list[dict]:
+        word = keyword.replace("\\", "\\\\").replace("%", r"\%").replace("_", r"\_")
+        return self.db.table("spots").select("*").ilike("title", f"%{word}%").order("id").limit(size).execute().data
+
+    def reserve_chat_request(self, user_id: str, personal_key: bool) -> str:
+        return self.db.rpc(
+            "reserve_chat_request", {"p_user_id": user_id, "p_personal_key": personal_key}
+        ).execute().data
+
     # ---------- 내 주제: 제주 신화 여행 ----------
     # sort_order 는 화면에 보여 줄 순서라 응답에서는 빼고, 정렬에만 씁니다.
     def list_myth_stories(self, kind: str | None = None, area: str | None = None):
