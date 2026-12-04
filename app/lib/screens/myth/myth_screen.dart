@@ -1,7 +1,7 @@
 // 제주 신화 여행 화면(웹 /myth 를 앱으로 옮김).
 // 웹은 넓은 화면에서 스크롤 고정 효과를 쓰지만, 앱(모바일)은 구역을 위에서 아래로 차례로 쌓습니다.
 // 구역 순서: 첫 화면 → 패키지 → 큰 문장 → 신들 → 이야기 → 장소 → 여행 흐름 → 음력 2월 → 마무리.
-// 바탕색은 흰색 · 모래색 · 검정을 번갈아 쓰고, 강조색 주황은 가격·CTA·선택 칩에만 씁니다.
+// 밝은 구역은 하늘색으로 연결하고, 신들의 이야기에는 밤바다 색을 씁니다.
 
 import 'package:flutter/material.dart';
 
@@ -199,7 +199,7 @@ class _PackagesSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppColors.sea,
+      color: AppColors.daySky,
       padding: _pad,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -439,7 +439,7 @@ class _StoriesSection extends StatelessWidget {
     final c = controller;
     return Container(
       width: double.infinity,
-      color: AppColors.sea,
+      color: AppColors.daySky,
       padding: _pad,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -498,7 +498,7 @@ class _PlacesSection extends StatelessWidget {
     if (places.isEmpty) return const SizedBox.shrink();
     return Container(
       width: double.infinity,
-      color: AppColors.seaDeep,
+      color: AppColors.daySky,
       padding: const EdgeInsets.symmetric(vertical: 40),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -634,7 +634,7 @@ class _SeasonSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppColors.cotton,
+      color: AppColors.daySky,
       padding: _pad,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

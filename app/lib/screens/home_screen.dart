@@ -57,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: ListView(
                     children: [
                       DecoratedBox(
-                        decoration: const BoxDecoration(gradient: AppGradients.island),
+                        decoration: const BoxDecoration(color: AppColors.daySky),
                         child: Padding(
                           padding: const EdgeInsets.fromLTRB(16, 24, 16, 32),
                           child: Column(
@@ -93,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 Brand.recommendedTitle,
                                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.w800,
-                                  color: AppColors.star,
+                                  color: AppColors.ink,
                                 ),
                               ),
                               const SizedBox(height: 12),

@@ -76,7 +76,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   Widget _header() {
     final c = _controller;
     return Container(
-      decoration: const BoxDecoration(gradient: AppGradients.discovery),
+      color: AppColors.daySky,
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

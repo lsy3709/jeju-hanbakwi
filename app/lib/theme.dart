@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 /// 디자인 토큰(docs/design.md). 이 값 몇 개만 바꾸면 브랜드 색이 통째로 바뀝니다.
 class AppColors {
-  static const primary = Color(0xFFF26B1D); // 감귤 오렌지: 주요 버튼, 선택된 칩
-  static const primaryDark = Color(0xFFD4560F); // 눌림
+  static const primary = twilight; // 주요 버튼과 강조 표시
+  static const primaryDark = night; // 눌림
   static const secondary = Color(0xFF0F766E); // 바다 틸: 태그, 링크
   static const ink = Color(0xFF16233D); // 본문 글자
   static const muted = Color(0xFF6B7280); // 보조 글자
@@ -11,8 +11,6 @@ class AppColors {
   static const sand = Color(0xFFFAF7F2); // 페이지 바탕
   static const daySky = Color(0xFFC7E5F4);
   static const daySkyDeep = Color(0xFF92D5F7);
-  static const sea = Color(0xFF95DBD7);
-  static const seaDeep = Color(0xFF6AA4A0);
   static const twilight = Color(0xFF416D86);
   static const night = Color(0xFF31487C);
   static const midnight = Color(0xFF050C22);
@@ -24,27 +22,6 @@ class AppColors {
 }
 
 class AppGradients {
-  static const island = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [
-      AppColors.daySky,
-      AppColors.daySkyDeep,
-      AppColors.sea,
-      AppColors.seaDeep,
-      AppColors.twilight,
-      AppColors.night,
-      AppColors.midnight,
-    ],
-    stops: [0, 0.17, 0.32, 0.45, 0.56, 0.74, 1],
-  );
-
-  static const discovery = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [AppColors.daySky, AppColors.sea, AppColors.sand],
-  );
-
   static const night = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
@@ -72,13 +49,13 @@ ThemeData buildTheme() {
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: AppColors.sand,
+    scaffoldBackgroundColor: AppColors.daySky,
     // 글꼴은 앱에 함께 넣은 Pretendard 를 씁니다. (pubspec.yaml 의 fonts)
     fontFamily: 'Pretendard',
     // textTheme 은 따로 주지 않습니다. (기본 글자색은 위 colorScheme 의 onSurface 에서 옵니다)
     // Typography.xxx 를 넣으면 그 안의 Roboto 글꼴이 fontFamily 를 덮어써 한글 너비가 틀어집니다.
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.sand,
+      backgroundColor: AppColors.daySky,
       foregroundColor: AppColors.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
@@ -139,9 +116,9 @@ ThemeData buildTheme() {
         borderSide: const BorderSide(color: AppColors.primary, width: 2),
       ),
     ),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: AppColors.surface,
-      indicatorColor: AppColors.primary.withValues(alpha: 0.15),
+    navigationBarTheme: const NavigationBarThemeData(
+      backgroundColor: AppColors.daySky,
+      indicatorColor: AppColors.daySkyDeep,
     ),
   );
 }
