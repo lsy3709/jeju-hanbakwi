@@ -80,7 +80,7 @@ export function LanguageSelect() {
         aria-controls={listId}
         aria-label={`${t.language}: ${current.label}`}
         className={`flex items-center gap-1.5 rounded-pill px-2 py-1.5 text-sm font-medium transition-colors md:px-3 ${
-          open ? "bg-ink/5 text-ink" : "text-muted hover:bg-ink/5 hover:text-ink"
+          open ? "bg-current/10" : "hover:bg-current/10"
         }`}
       >
         <Globe size={16} aria-hidden />
