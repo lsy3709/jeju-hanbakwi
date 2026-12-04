@@ -5,15 +5,55 @@ class AppColors {
   static const primary = Color(0xFFF26B1D); // 감귤 오렌지: 주요 버튼, 선택된 칩
   static const primaryDark = Color(0xFFD4560F); // 눌림
   static const secondary = Color(0xFF0F766E); // 바다 틸: 태그, 링크
-  static const ink = Color(0xFF1F2430); // 본문 글자
+  static const ink = Color(0xFF16233D); // 본문 글자
   static const muted = Color(0xFF6B7280); // 보조 글자
   static const line = Color(0xFFE7E2DA); // 테두리
   static const sand = Color(0xFFFAF7F2); // 페이지 바탕
+  static const daySky = Color(0xFFC7E5F4);
+  static const daySkyDeep = Color(0xFF92D5F7);
+  static const sea = Color(0xFF95DBD7);
+  static const seaDeep = Color(0xFF6AA4A0);
+  static const twilight = Color(0xFF416D86);
+  static const night = Color(0xFF31487C);
+  static const midnight = Color(0xFF050C22);
+  static const star = Color(0xFFE7EEFF);
+  static const starWarm = Color(0xFFC5B59B);
+  static const isle = Color(0xFF58A786);
+  static const cotton = Color(0xFFECE3D2);
   static const surface = Color(0xFFFFFFFF); // 카드 바탕
 }
 
+class AppGradients {
+  static const island = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      AppColors.daySky,
+      AppColors.daySkyDeep,
+      AppColors.sea,
+      AppColors.seaDeep,
+      AppColors.twilight,
+      AppColors.night,
+      AppColors.midnight,
+    ],
+    stops: [0, 0.17, 0.32, 0.45, 0.56, 0.74, 1],
+  );
+
+  static const discovery = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [AppColors.daySky, AppColors.sea, AppColors.sand],
+  );
+
+  static const night = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [AppColors.twilight, AppColors.night, AppColors.midnight],
+  );
+}
+
 class AppRadius {
-  static const double card = 16;
+  static const double card = 20;
   static const double pill = 999;
 }
 
@@ -74,12 +114,12 @@ ThemeData buildTheme() {
     chipTheme: ChipThemeData(
       shape: const StadiumBorder(side: BorderSide(color: AppColors.line)),
       backgroundColor: AppColors.surface,
-      selectedColor: AppColors.primary,
+      selectedColor: AppColors.isle,
       // 칩 글자 스타일에는 글꼴과 크기를 꼭 함께 적습니다.
       // 색만 적으면 칩이 기본 글꼴로 너비를 재서, 웹 실행에서 한글이 잘려 보입니다.
       labelStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: AppColors.ink),
-      secondaryLabelStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: Colors.white),
-      checkmarkColor: Colors.white,
+      secondaryLabelStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 14, color: AppColors.midnight),
+      checkmarkColor: AppColors.midnight,
       showCheckmark: false,
     ),
     inputDecorationTheme: InputDecorationTheme(

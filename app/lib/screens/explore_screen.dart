@@ -75,7 +75,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   Widget _header() {
     final c = _controller;
-    return Padding(
+    return Container(
+      decoration: const BoxDecoration(gradient: AppGradients.discovery),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +84,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           const Text(MythText.exploreTitle,
               style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppColors.ink)),
           const SizedBox(height: 8),
-          const Text(MythText.exploreBody, style: TextStyle(fontSize: 15, height: 1.5, color: AppColors.muted)),
+          const Text(MythText.exploreBody, style: TextStyle(fontSize: 15, height: 1.5, color: AppColors.ink)),
           const SizedBox(height: 16),
           SearchPill(controller: _search, hint: MythText.exploreSearchHint, onSubmitted: c.search),
           const SizedBox(height: 12),

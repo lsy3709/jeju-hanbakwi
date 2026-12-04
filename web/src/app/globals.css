@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap");
 @import "tailwindcss";
 
 /*
@@ -8,7 +9,7 @@
   --color-primary: #f26b1d; /* 감귤 오렌지: 주요 버튼, 선택된 칩 */
   --color-primary-dark: #d4560f; /* 버튼 눌림·호버 */
   --color-secondary: #0f766e; /* 바다 틸: 태그, 링크 */
-  --color-ink: #1f2430; /* 본문 글자 */
+  --color-ink: #16233d; /* 본문 글자 */
   --color-muted: #6b7280; /* 보조 글자 */
   --color-line: #e7e2da; /* 테두리 */
   --color-sand: #faf7f2; /* 페이지 바탕 */
@@ -19,7 +20,21 @@
   /* 펼침 목록(언어 선택)이 살짝 커지며 나타남. 클래스 이름은 animate-pop */
   --animate-pop: pop-in 0.16s ease-out both;
 
-  --radius-card: 16px;
+  --color-day-sky: #c7e5f4;
+  --color-day-sky-deep: #92d5f7;
+  --color-sea: #95dbd7;
+  --color-sea-deep: #6aa4a0;
+  --color-twilight: #416d86;
+  --color-night: #31487c;
+  --color-midnight: #050c22;
+  --color-star: #e7eeff;
+  --color-star-warm: #c5b59b;
+  --color-isle: #58a786;
+  --color-cotton: #ece3d2;
+  --color-ocean-ink: #0c3a54;
+  --font-display: "Gowun Batang", "Nanum Myeongjo", serif;
+
+  --radius-card: 20px;
   --radius-pill: 999px;
 
   --font-sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI",
@@ -30,6 +45,64 @@ body {
   background: var(--color-sand);
   color: var(--color-ink);
   font-family: var(--font-sans);
+}
+
+.island-home {
+  background: linear-gradient(180deg, var(--color-day-sky), var(--color-day-sky-deep) 22%,
+    var(--color-sea) 38%, var(--color-sea-deep) 51%, var(--color-twilight) 66%,
+    var(--color-night) 78%, var(--color-midnight));
+}
+
+main :is(h1, h2) {
+  font-family: var(--font-display);
+}
+
+.island-stars {
+  background-image:
+    radial-gradient(circle at 19px 24px, var(--color-star) 0.7px, transparent 1.5px),
+    radial-gradient(circle at 59px 47px, var(--color-star-warm) 0.6px, transparent 1.4px),
+    radial-gradient(circle at 97px 88px, var(--color-star) 0.5px, transparent 1.3px);
+  background-size: 113px 109px, 157px 131px, 191px 173px;
+}
+
+.island-myth #intro {
+  background: linear-gradient(var(--color-day-sky), var(--color-day-sky-deep), var(--color-sea));
+}
+
+.island-myth #packages {
+  background: linear-gradient(var(--color-sea), var(--color-sea-deep));
+}
+
+.island-myth #gods {
+  background: linear-gradient(var(--color-twilight), var(--color-night));
+}
+
+.island-myth #stories,
+.island-myth #places,
+.island-myth #steps,
+.island-myth #season {
+  background-color: var(--color-night);
+  color: var(--color-star);
+}
+
+.island-home section:first-child .text-muted {
+  margin-inline: auto;
+  color: var(--color-ocean-ink);
+}
+
+.island-myth #places > div:first-child .text-muted,
+.island-myth :is(#steps, #season) .text-muted {
+  color: var(--color-star);
+}
+
+/* 홈과 신화의 밤바다 배경이 바닥글까지 이어지도록 합니다. */
+main:has(.island-home, .island-myth) + footer {
+  margin-top: 0;
+  background-color: var(--color-midnight);
+}
+
+.island-myth #closing {
+  background-color: var(--color-midnight);
 }
 
 /* 키보드로 이동할 때 포커스가 항상 보이게 합니다(접근성). */

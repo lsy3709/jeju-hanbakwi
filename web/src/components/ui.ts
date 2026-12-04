@@ -6,12 +6,12 @@ const base =
 export const btnPrimary = `${base} bg-primary text-white hover:bg-primary-dark`;
 export const btnOutline = `${base} border border-line bg-surface text-ink hover:bg-sand`;
 
-/** 칩(테마·필터 선택). selected 면 주황색으로 채워집니다. */
+/** 칩(테마·필터 선택). selected 면 섬 초록으로 채워집니다. */
 export function chip(selected: boolean) {
   return `inline-flex shrink-0 items-center rounded-pill border px-4 py-2 text-sm font-medium transition-colors ${
     selected
-      ? "border-primary bg-primary text-white"
-      : "border-line bg-surface text-ink hover:border-primary"
+      ? "border-isle bg-isle text-midnight"
+      : "border-line bg-surface text-ink hover:border-sea-deep"
   }`;
 }
 

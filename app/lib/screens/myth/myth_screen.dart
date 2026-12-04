@@ -54,7 +54,7 @@ class _MythScreenState extends State<MythScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.sand,
+      color: AppColors.daySky,
       child: ListenableBuilder(
         listenable: _c,
         builder: (context, _) {
@@ -174,7 +174,7 @@ class _HeroSection extends StatelessWidget {
                     const SizedBox(height: 20),
                     FilledButton(
                       onPressed: onCta,
-                      style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: AppColors.ink),
+                      style: FilledButton.styleFrom(backgroundColor: AppColors.isle, foregroundColor: AppColors.midnight),
                       child: const Text(MythText.heroCta),
                     ),
                   ],
@@ -199,7 +199,7 @@ class _PackagesSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppColors.sand,
+      color: AppColors.sea,
       padding: _pad,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -353,7 +353,7 @@ class _StatementSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppColors.ink,
+      color: AppColors.twilight,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 72),
       child: Text(
         MythText.statement,
@@ -374,7 +374,7 @@ class _GodsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppColors.ink,
+      decoration: const BoxDecoration(gradient: AppGradients.night),
       padding: _pad,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -439,7 +439,7 @@ class _StoriesSection extends StatelessWidget {
     final c = controller;
     return Container(
       width: double.infinity,
-      color: AppColors.surface,
+      color: AppColors.sea,
       padding: _pad,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -498,7 +498,7 @@ class _PlacesSection extends StatelessWidget {
     if (places.isEmpty) return const SizedBox.shrink();
     return Container(
       width: double.infinity,
-      color: AppColors.sand,
+      color: AppColors.seaDeep,
       padding: const EdgeInsets.symmetric(vertical: 40),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -584,7 +584,7 @@ class _StepsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppColors.surface,
+      color: AppColors.daySky,
       padding: _pad,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -598,8 +598,8 @@ class _StepsSection extends StatelessWidget {
                 Container(
                   width: 44,
                   height: 44,
-                  decoration: const BoxDecoration(color: AppColors.ink, shape: BoxShape.circle),
-                  child: Icon(_icons[i], color: Colors.white, size: 22),
+                  decoration: const BoxDecoration(color: AppColors.isle, shape: BoxShape.circle),
+                  child: Icon(_icons[i], color: AppColors.midnight, size: 22),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -634,7 +634,7 @@ class _SeasonSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: AppColors.sand,
+      color: AppColors.cotton,
       padding: _pad,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -676,7 +676,7 @@ class _ClosingSection extends StatelessWidget {
     );
     return Container(
       width: double.infinity,
-      color: AppColors.ink,
+      color: AppColors.midnight,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 56),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -695,7 +695,7 @@ class _ClosingSection extends StatelessWidget {
           const SizedBox(height: 20),
           FilledButton(
             onPressed: onCta,
-            style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: AppColors.ink),
+            style: FilledButton.styleFrom(backgroundColor: AppColors.isle, foregroundColor: AppColors.midnight),
             child: const Text(MythText.closingCta),
           ),
           const SizedBox(height: 36),

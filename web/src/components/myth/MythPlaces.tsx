@@ -41,7 +41,7 @@ export function MythPlaces({ packages }: { packages: MythPackage[] }) {
               as="li"
               key={p.place}
               delay={Math.min(i, 3) * 100}
-              className="w-64 shrink-0 snap-start overflow-hidden rounded-card bg-surface md:w-72"
+              className="w-64 shrink-0 snap-start overflow-hidden rounded-card bg-surface text-ink md:w-72"
             >
               <MythImage src={placeImage(p.place)} alt={p.place} label={p.place} className="h-44 w-full" />
               <div className="space-y-1 p-5">

@@ -35,7 +35,7 @@ export function MythContent() {
 
   return (
     // break-keep: 한국어 낱말이 중간에서 끊기지 않게 합니다(좁은 화면).
-    <div className="break-keep">
+    <div className="island-myth break-keep">
       <SectionProgress items={sections} />
 
       <MythHero />
@@ -71,7 +71,7 @@ export function MythContent() {
                     className="absolute -bottom-8 left-7 top-16 w-px bg-line md:bottom-auto md:left-16 md:top-7 md:h-px md:w-[calc(100%-2rem)]"
                   />
                 )}
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ink text-white">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-isle text-midnight">
                   <Icon size={24} aria-hidden />
                 </span>
                 <div className="space-y-2 md:mt-6">
@@ -93,7 +93,7 @@ export function MythContent() {
             <p className="whitespace-pre-line text-muted md:text-lg">{m.darkBody}</p>
             <a
               href="#packages"
-              className="inline-flex rounded-pill border border-ink/20 px-5 py-2.5 text-sm font-bold hover:bg-ink/5"
+              className="inline-flex rounded-pill bg-cotton px-5 py-2.5 text-sm font-bold text-ink hover:bg-star"
             >
               {m.seasonCta}
             </a>

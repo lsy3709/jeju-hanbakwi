@@ -55,38 +55,53 @@ class _HomeScreenState extends State<HomeScreen> {
                 onRefresh: _controller.load,
                 child: CenteredBody(
                   child: ListView(
-                    padding: const EdgeInsets.fromLTRB(16, 24, 16, 32),
                     children: [
-                      Text(Brand.tagline, style: const TextStyle(color: AppColors.secondary, fontWeight: FontWeight.w600)),
-                      const SizedBox(height: 6),
-                      Text(
-                        Brand.greeting,
-                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
+                      DecoratedBox(
+                        decoration: const BoxDecoration(gradient: AppGradients.island),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 24, 16, 32),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Center(child: Image.asset('assets/myth/badangi.png', width: 168, height: 86)),
+                              const SizedBox(height: 8),
+                              Text(Brand.tagline, style: const TextStyle(color: AppColors.ink, fontWeight: FontWeight.w600)),
+                              const SizedBox(height: 6),
+                              Text(
+                                Brand.greeting,
+                                style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
+                              ),
+                              const SizedBox(height: 8),
+                              const Text(Brand.description, style: TextStyle(fontSize: 15, height: 1.5, color: AppColors.ink)),
+                              const SizedBox(height: 16),
+                              SearchPill(
+                                controller: _search,
+                                hint: Brand.searchHint,
+                                onSubmitted: (text) => scope.shell.goExplore(q: text),
+                              ),
+                              const SizedBox(height: 28),
+                              Text(
+                                Brand.regionsTitle,
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                              ),
+                              const SizedBox(height: 12),
+                              _regionChips(scope),
+                              const SizedBox(height: 28),
+                              _mythBanner(scope),
+                              const SizedBox(height: 28),
+                              Text(
+                                Brand.recommendedTitle,
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.star,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              _spotList(),
+                            ],
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: 8),
-                      const Text(Brand.description, style: TextStyle(fontSize: 15, height: 1.5, color: AppColors.muted)),
-                      const SizedBox(height: 16),
-                      SearchPill(
-                        controller: _search,
-                        hint: Brand.searchHint,
-                        onSubmitted: (text) => scope.shell.goExplore(q: text),
-                      ),
-                      const SizedBox(height: 28),
-                      Text(
-                        Brand.regionsTitle,
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-                      ),
-                      const SizedBox(height: 12),
-                      _regionChips(scope),
-                      const SizedBox(height: 28),
-                      _mythBanner(scope),
-                      const SizedBox(height: 28),
-                      Text(
-                        Brand.recommendedTitle,
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-                      ),
-                      const SizedBox(height: 12),
-                      _spotList(),
                     ],
                   ),
                 ),
@@ -110,7 +125,7 @@ class _HomeScreenState extends State<HomeScreen> {
   /// 이 서비스의 주제인 신화 여행으로 들어가는 입구. 신화 화면 첫 장면과 같은 문장·검정 바탕입니다.
   Widget _mythBanner(AppScope scope) {
     return Material(
-      color: AppColors.ink,
+      color: AppColors.midnight,
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -121,7 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(Brand.mythBannerEyebrow,
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontWeight: FontWeight.w600, fontSize: 13)),
+                  style: TextStyle(color: AppColors.starWarm, fontWeight: FontWeight.w600, fontSize: 13)),
               const SizedBox(height: 10),
               Text(
                 MythText.heroLines.join(' '),
@@ -132,7 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(AppRadius.pill)),
+                decoration: BoxDecoration(color: AppColors.isle, borderRadius: BorderRadius.circular(AppRadius.pill)),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

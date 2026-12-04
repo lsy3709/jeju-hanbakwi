@@ -28,7 +28,7 @@ export function MythClosing({ packages, gods }: { packages: MythPackage[]; gods:
   const showTitle = !desktop || progress > 0.65;
 
   return (
-    <section id="closing" className="scroll-mt-14 bg-ink text-white">
+    <section id="closing" className="island-stars scroll-mt-14 text-star">
       <div ref={ref} className="md:h-[180vh]">
         <div className="py-24 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center md:py-0">
           <div className={`${MYTH_CONTAINER} relative text-center`}>
@@ -62,7 +62,7 @@ export function MythClosing({ packages, gods }: { packages: MythPackage[]; gods:
               <Reveal delay={200}>
                 <a
                   href="#packages"
-                  className="inline-flex rounded-pill bg-white px-6 py-3 font-bold text-ink hover:bg-white/90"
+                  className="inline-flex rounded-pill bg-isle px-6 py-3 font-bold text-midnight hover:bg-sea"
                 >
                   {m.closingCta}
                 </a>

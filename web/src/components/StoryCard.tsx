@@ -25,7 +25,7 @@ export function StoryCard({ story, placeFirst = false, regionLabel }: Props) {
   const [failed, setFailed] = useState(!image.src);
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-card bg-surface shadow-sm">
+    <article className="flex h-full flex-col overflow-hidden rounded-card bg-surface text-ink shadow-sm">
       {failed ? (
         <PhotoSlot label={story.place ?? story.title} className="aspect-4/3" />
       ) : (

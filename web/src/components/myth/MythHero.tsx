@@ -39,7 +39,7 @@ export function MythHero() {
       <div className="py-4 md:sticky md:top-14 md:flex md:h-[calc(100vh-3.5rem)] md:items-center">
         <div className={MYTH_CONTAINER}>
           {/* 바탕색 없이 사진 카드만 그림자로 살짝 떠 보이게 하고, 열 때 카드 전체가 먼저 올라옵니다. */}
-          <div className="relative flex min-h-[70vh] items-end overflow-hidden rounded-[32px] shadow-xl shadow-ink/10 motion-safe:animate-intro md:h-[calc(100vh-6rem)]">
+          <div className="relative flex min-h-[70vh] items-end overflow-hidden rounded-card shadow-xl shadow-ink/10 motion-safe:animate-intro md:h-[calc(100vh-6rem)]">
             <MythImage
               src={MYTH_HERO_IMAGE}
               alt={m.heroPhoto}
@@ -55,7 +55,7 @@ export function MythHero() {
             <div className="relative max-w-3xl space-y-6 p-6 pb-14 text-white md:p-14">
               <span
                 style={badge.style}
-                className={`inline-block rounded-pill bg-white/15 px-3 py-1 text-xs font-semibold ${badge.className}`}
+                className={`inline-block rounded-pill bg-cotton px-3 py-1 text-xs font-semibold text-ink ${badge.className}`}
               >
                 {m.badge}
               </span>
@@ -73,7 +73,7 @@ export function MythHero() {
                 <p className="whitespace-pre-line text-white/80 md:text-lg">{m.heroBody}</p>
                 <a
                   href="#packages"
-                  className="inline-flex rounded-pill bg-white px-6 py-3 font-bold text-ink hover:bg-white/90"
+                  className="inline-flex rounded-pill bg-isle px-6 py-3 font-bold text-midnight hover:bg-sea"
                 >
                   {m.heroCta}
                 </a>

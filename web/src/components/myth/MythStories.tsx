@@ -20,7 +20,7 @@ export function MythStories({ stories }: { stories: MythStory[] }) {
   return (
     <MythSection id="stories">
       <WordReveal text={m.storiesTitle} className="text-3xl font-bold leading-snug md:text-5xl" />
-      <p className="mt-4 max-w-xl text-muted md:text-lg">{m.storiesBody}</p>
+      <p className="mt-4 max-w-xl text-star md:text-lg">{m.storiesBody}</p>
 
       <div className="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 py-1" role="group" aria-label="이야기 종류">
         {STORY_FILTERS.map((f) => (
@@ -44,13 +44,13 @@ export function MythStories({ stories }: { stories: MythStory[] }) {
       )}
       {left > 0 && (
         <div className="mt-10 flex justify-center">
-          <button type="button" onClick={showMore} className={btnOutline}>
+          <button type="button" onClick={showMore} className={`${btnOutline} bg-cotton text-ink`}>
             {m.moreStories(left)}
           </button>
         </div>
       )}
 
-      <p className="mt-10 text-xs text-muted">{m.storiesNotice}</p>
+      <p className="mt-10 text-xs text-star">{m.storiesNotice}</p>
     </MythSection>
   );
 }
