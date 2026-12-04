@@ -6,8 +6,8 @@
   @theme 안에 --color-이름 으로 적으면 bg-이름, text-이름, border-이름 처럼 바로 쓸 수 있습니다.
 */
 @theme {
-  --color-primary: #f26b1d; /* 감귤 오렌지: 주요 버튼, 선택된 칩 */
-  --color-primary-dark: #d4560f; /* 버튼 눌림·호버 */
+  --color-primary: var(--color-twilight); /* 주요 버튼과 강조 표시 */
+  --color-primary-dark: var(--color-ocean-ink); /* 버튼 눌림·호버 */
   --color-secondary: #0f766e; /* 바다 틸: 태그, 링크 */
   --color-ink: #16233d; /* 본문 글자 */
   --color-muted: #6b7280; /* 보조 글자 */
@@ -20,6 +20,7 @@
   /* 펼침 목록(언어 선택)이 살짝 커지며 나타남. 클래스 이름은 animate-pop */
   --animate-pop: pop-in 0.16s ease-out both;
 
+  --color-hero-mist: #c1ddd9;
   --color-day-sky: #c7e5f4;
   --color-day-sky-deep: #92d5f7;
   --color-sea: #95dbd7;
@@ -66,7 +67,7 @@ main :is(h1, h2) {
 }
 
 .island-myth #intro {
-  background: linear-gradient(var(--color-day-sky), var(--color-day-sky-deep), var(--color-sea));
+  background: linear-gradient(var(--color-hero-mist), var(--color-sea-deep) 58%, var(--color-sea));
 }
 
 .island-myth #packages {
@@ -74,7 +75,7 @@ main :is(h1, h2) {
 }
 
 .island-myth #gods {
-  background: linear-gradient(var(--color-twilight), var(--color-night));
+  background: linear-gradient(var(--color-midnight), var(--color-ink) 85%, var(--color-night));
 }
 
 .island-myth #stories,

@@ -5,6 +5,8 @@
 // 첫 화면의 문장("일만팔천 신이 사는 섬, …")이 다시 나타납니다. 좁은 화면: 고정 없이 다 보여 줍니다.
 // 그 아래 바닥글에 첫 문장을 한 번 더 두고, 오른쪽에 바로 가기 링크를 둡니다.
 import { useMemo, useRef } from "react";
+import Link from "next/link";
+import { BRAND_HREF } from "@/lib/brand";
 import { MYTH_CONTAINER } from "@/components/MythSection";
 import { Reveal } from "@/components/Reveal";
 import { useLang } from "@/hooks/useLang";
@@ -113,6 +115,15 @@ export function MythClosing({ packages, gods }: { packages: MythPackage[]; gods:
           <p className="text-xs text-white/40 md:col-span-3">{m.notice}</p>
         </div>
       </footer>
+      <div className="border-t border-star/15 bg-midnight px-4 py-12 text-center">
+        <h2 className="text-2xl font-bold">{m.homePrompt}</h2>
+        <Link
+          href={BRAND_HREF}
+          className="mt-5 inline-flex rounded-pill bg-day-sky px-6 py-3 font-bold text-ocean-ink hover:bg-sea"
+        >
+          {m.homeCta}
+        </Link>
+      </div>
     </section>
   );
 }

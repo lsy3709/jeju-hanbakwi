@@ -27,6 +27,8 @@ export type MythPageCopy = {
   seasonCta: string;
   seasonPhoto: string;
   closingCta: string;
+  homePrompt: string;
+  homeCta: string;
   notice: string;
   loading: string;
   empty: string;
@@ -78,6 +80,8 @@ const ko: MythPageCopy = {
   place: "장소",
   footerTrips: "신화 여행",
   footerBrowse: "둘러보기",
+  homePrompt: "홈 화면으로 넘어갈까요?",
+  homeCta: "홈으로 이동",
   sections: {
     intro: "처음",
     packages: "패키지",
@@ -142,6 +146,8 @@ const en: MythPageCopy = {
   place: "Place",
   footerTrips: "Myth trips",
   footerBrowse: "Browse",
+  homePrompt: "Would you like to go to the home page?",
+  homeCta: "Go to home",
   sections: {
     intro: "Start",
     packages: "Packages",
@@ -203,6 +209,8 @@ const ja: MythPageCopy = {
   place: "場所",
   footerTrips: "神話の旅",
   footerBrowse: "見て回る",
+  homePrompt: "ホーム画面に移動しますか？",
+  homeCta: "ホームへ",
   sections: {
     intro: "はじめ",
     packages: "パッケージ",
@@ -264,6 +272,8 @@ const zh: MythPageCopy = {
   place: "地点",
   footerTrips: "神话之旅",
   footerBrowse: "浏览",
+  homePrompt: "要前往首页吗？",
+  homeCta: "前往首页",
   sections: {
     intro: "开始",
     packages: "行程",
@@ -328,6 +338,8 @@ const es: MythPageCopy = {
   place: "Lugar",
   footerTrips: "Viajes míticos",
   footerBrowse: "Explorar",
+  homePrompt: "¿Quieres ir a la página de inicio?",
+  homeCta: "Ir al inicio",
   sections: {
     intro: "Inicio",
     packages: "Paquetes",
