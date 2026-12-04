@@ -2,7 +2,7 @@
 
 // 화면 맨 위에 붙어 있는 머리말. 왼쪽 서비스 이름(→ 홈) · 가운데 메뉴(탐색 · 신화 여행) · 오른쪽 언어 선택.
 // 메뉴가 두 개뿐이라 좁은 화면에서도 접지 않고 늘 펼쳐 보여 줍니다(한 번에 누를 수 있게).
-// 머리말은 첫 화면의 색에 맞추고, 내리면 하늘색 배경을 씁니다.
+// 탐색에서는 머리말을 화면과 같은 색으로 시작하고, 내리면 배경만 투명하게 바꿉니다.
 // 높이(h-14 = 56px)를 바꾸면 lib/scroll.ts 의 HEADER_HEIGHT 도 함께 바꿉니다.
 import { useEffect } from "react";
 import Link from "next/link";
@@ -16,7 +16,9 @@ export function SiteHeader() {
   const pathname = usePathname();
   const scrolled = useScrolled();
   const { lang, t } = useLang();
-  const background = pathname === "/myth" ? "bg-hero-mist" : "bg-day-sky";
+  const isExplore = pathname === "/explore";
+  const background = isExplore ? "bg-explore-sky" : pathname === "/myth" ? "bg-hero-mist" : "bg-day-sky";
+  const scrolledBackground = isExplore ? "bg-transparent backdrop-blur-md" : "bg-day-sky";
 
   // 화면 읽기 프로그램과 번역기가 지금 언어를 알도록 <html lang> 을 맞춥니다.
   useEffect(() => {
@@ -29,7 +31,7 @@ export function SiteHeader() {
   return (
     <header
       className={`sticky top-0 z-30 border-b transition-colors duration-300 ${
-        scrolled ? "border-ocean-ink/15 bg-day-sky" : `border-transparent ${background}`
+        scrolled ? `border-ocean-ink/15 ${scrolledBackground}` : `border-transparent ${background}`
       }`}
     >
       {/* 넓은 화면: 왼쪽·오른쪽 칸을 같은 너비로 두어야 가운데 메뉴가 화면 한가운데에 옵니다.
