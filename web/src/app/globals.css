@@ -20,9 +20,8 @@
   /* 펼침 목록(언어 선택)이 살짝 커지며 나타남. 클래스 이름은 animate-pop */
   --animate-pop: pop-in 0.16s ease-out both;
 
-  --color-hero-mist: #c1ddd9;
   --color-day-sky: #c7e5f4;
-  --color-explore-sky: #cfdfea;
+  --color-island-sky: #cfdfea;
   --color-day-sky-deep: #92d5f7;
   --color-sea: #95dbd7;
   --color-sea-deep: #6aa4a0;
@@ -50,7 +49,7 @@ body {
 }
 
 .island-home {
-  background: linear-gradient(180deg, var(--color-day-sky), var(--color-day-sky-deep) 22%,
+  background: linear-gradient(180deg, var(--color-island-sky), var(--color-day-sky-deep) 22%,
     var(--color-sea) 38%, var(--color-sea-deep) 51%, var(--color-twilight) 66%,
     var(--color-night) 78%, var(--color-midnight));
 }
@@ -68,7 +67,7 @@ main :is(h1, h2) {
 }
 
 .island-myth #intro {
-  background: linear-gradient(var(--color-hero-mist), var(--color-sea-deep) 58%, var(--color-sea));
+  background: linear-gradient(var(--color-island-sky), var(--color-sea-deep) 58%, var(--color-sea));
 }
 
 .island-myth #packages {
