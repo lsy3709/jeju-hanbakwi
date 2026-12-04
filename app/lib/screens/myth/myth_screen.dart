@@ -16,7 +16,9 @@ import '../../widgets/state_views.dart';
 import '../../widgets/story_card.dart';
 
 class MythScreen extends StatefulWidget {
-  const MythScreen({super.key});
+  const MythScreen({super.key, this.onNavigationContrastChanged});
+
+  final ValueChanged<bool>? onNavigationContrastChanged;
 
   @override
   State<MythScreen> createState() => _MythScreenState();
@@ -29,6 +31,34 @@ class _MythScreenState extends State<MythScreen> {
   // CTA 로 특정 구역으로 부드럽게 이동하기 위한 자리표.
   final _packagesKey = GlobalKey();
   final _closingKey = GlobalKey();
+  final _viewportKey = GlobalKey();
+  final _statementKey = GlobalKey();
+  final _godsKey = GlobalKey();
+  final _closingSectionKey = GlobalKey();
+  bool _contrastScheduled = false;
+  bool _darkNavigation = false;
+
+  void _scheduleNavigationContrast() {
+    if (_contrastScheduled || widget.onNavigationContrastChanged == null) return;
+    _contrastScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _contrastScheduled = false;
+      if (!mounted) return;
+      final viewport = _viewportKey.currentContext?.findRenderObject() as RenderBox?;
+      if (viewport == null || !viewport.hasSize) return;
+      // 하단 메뉴 바로 위에 보이는 구역의 밝기를 따릅니다.
+      final edge = viewport.localToGlobal(Offset(0, viewport.size.height - 1)).dy;
+      final dark = [_statementKey, _godsKey, _closingSectionKey].any((key) {
+        final section = key.currentContext?.findRenderObject() as RenderBox?;
+        if (section == null || !section.hasSize) return false;
+        final top = section.localToGlobal(Offset.zero).dy;
+        return top <= edge && edge < top + section.size.height;
+      });
+      if (dark == _darkNavigation) return;
+      _darkNavigation = dark;
+      widget.onNavigationContrastChanged?.call(dark);
+    });
+  }
 
   @override
   void didChangeDependencies() {
@@ -54,6 +84,7 @@ class _MythScreenState extends State<MythScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      key: _viewportKey,
       color: AppColors.daySky,
       child: ListenableBuilder(
         listenable: _c,
@@ -61,25 +92,42 @@ class _MythScreenState extends State<MythScreen> {
           if (_c.loading && _c.data == null) return const LoadingView(message: MythText.loading);
           if (_c.error != null && _c.data == null) return ErrorView(message: _c.error!, onRetry: _c.load);
           final data = _c.data!;
-          return ListView(
-            padding: EdgeInsets.zero,
-            children: [
-              _HeroSection(onCta: () => _scrollTo(_packagesKey)),
-              Container(key: _packagesKey),
-              _PackagesSection(packages: data.packages, onTripCta: () => _scrollTo(_closingKey)),
-              const _StatementSection(),
-              if (data.gods.isNotEmpty) _GodsSection(gods: data.gods),
-              _StoriesSection(controller: _c),
-              _PlacesSection(packages: data.packages),
-              const _StepsSection(),
-              const _SeasonSection(),
-              Container(key: _closingKey),
-              _ClosingSection(
-                packages: data.packages,
-                gods: data.gods,
-                onCta: () => _scrollTo(_packagesKey),
+          _scheduleNavigationContrast();
+          return NotificationListener<ScrollMetricsNotification>(
+            onNotification: (event) {
+              if (event.depth == 0) _scheduleNavigationContrast();
+              return false;
+            },
+            child: NotificationListener<ScrollNotification>(
+              onNotification: (event) {
+                if (event.depth == 0) _scheduleNavigationContrast();
+                return false;
+              },
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  _HeroSection(onCta: () => _scrollTo(_packagesKey)),
+                  Container(key: _packagesKey),
+                  _PackagesSection(packages: data.packages, onTripCta: () => _scrollTo(_closingKey)),
+                  KeyedSubtree(key: _statementKey, child: const _StatementSection()),
+                  if (data.gods.isNotEmpty)
+                    KeyedSubtree(key: _godsKey, child: _GodsSection(gods: data.gods)),
+                  _StoriesSection(controller: _c),
+                  _PlacesSection(packages: data.packages),
+                  const _StepsSection(),
+                  const _SeasonSection(),
+                  Container(key: _closingKey),
+                  KeyedSubtree(
+                    key: _closingSectionKey,
+                    child: _ClosingSection(
+                      packages: data.packages,
+                      gods: data.gods,
+                      onCta: () => _scrollTo(_packagesKey),
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           );
         },
       ),

@@ -11,8 +11,17 @@ import 'planner_screen.dart';
 import 'topics/topics_screen.dart';
 
 /// 탭 6개를 담는 틀. 좁은 화면은 하단 탭, 넓은 화면(웹)은 왼쪽 메뉴.
-class HomeShell extends StatelessWidget {
+class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
+
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  bool _darkMyth = false;
+
+  void _updateMythContrast(bool dark) => setState(() => _darkMyth = dark);
 
   static const _tabs = [
     (icon: Icons.home_outlined, selected: Icons.home, label: '홈'),
@@ -32,7 +41,14 @@ class HomeShell extends StatelessWidget {
         // IndexedStack: 탭을 바꿔도 각 화면이 상태(검색 결과, 입력 중인 글)를 유지합니다.
         final body = IndexedStack(
           index: shell.tab,
-          children: const [HomeScreen(), ExploreScreen(), MythScreen(), PlannerScreen(), TopicsScreen(), MyTripsScreen()],
+          children: [
+            const HomeScreen(),
+            const ExploreScreen(),
+            MythScreen(onNavigationContrastChanged: _updateMythContrast),
+            const PlannerScreen(),
+            const TopicsScreen(),
+            const MyTripsScreen(),
+          ],
         );
         final wide = MediaQuery.sizeOf(context).width >= 768;
         if (wide) {
@@ -59,15 +75,19 @@ class HomeShell extends StatelessWidget {
             ),
           );
         }
+        final dark = shell.tab == 2 && _darkMyth;
         return Scaffold(
           body: body,
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: shell.tab,
-            onDestinationSelected: shell.goTab,
-            destinations: [
-              for (final t in _tabs)
-                NavigationDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selected), label: t.label),
-            ],
+          bottomNavigationBar: NavigationBarTheme(
+            data: dark ? darkNavigationBarTheme : NavigationBarTheme.of(context),
+            child: NavigationBar(
+              selectedIndex: shell.tab,
+              onDestinationSelected: shell.goTab,
+              destinations: [
+                for (final t in _tabs)
+                  NavigationDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selected), label: t.label),
+              ],
+            ),
           ),
         );
       },

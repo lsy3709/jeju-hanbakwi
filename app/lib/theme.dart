@@ -29,6 +29,13 @@ class AppGradients {
   );
 }
 
+const darkNavigationBarTheme = NavigationBarThemeData(
+  backgroundColor: AppColors.midnight,
+  indicatorColor: AppColors.night,
+  iconTheme: WidgetStatePropertyAll(IconThemeData(color: AppColors.star)),
+  labelTextStyle: WidgetStatePropertyAll(TextStyle(color: AppColors.star, fontSize: 12)),
+);
+
 class AppRadius {
   static const double card = 20;
   static const double pill = 999;

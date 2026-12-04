@@ -4,6 +4,7 @@ import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/auth/auth_service.dart';
 import 'package:jeju_hanbakwi/models/myth.dart';
+import 'package:jeju_hanbakwi/theme.dart';
 
 import 'support.dart';
 
@@ -80,6 +81,23 @@ Future<void> scrollTo(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
+  testWidgets('신화 탭: 어두운 구역에서 메뉴 글자가 밝아지고 홈에서 돌아온다', (tester) async {
+    await openMythTab(tester);
+    final gods = find.text('제주를 지키는 신들');
+    await scrollTo(tester, gods);
+    final position = tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+    final menuTop = tester.getTopLeft(find.byType(NavigationBar)).dy;
+    position.jumpTo(position.pixels + tester.getCenter(gods).dy - menuTop + 12);
+    await tester.pumpAndSettle();
+
+    NavigationBarThemeData menuTheme() =>
+        NavigationBarTheme.of(tester.element(find.byType(NavigationBar)));
+    expect(menuTheme().labelTextStyle?.resolve({})?.color, AppColors.star);
+    await tester.tap(find.text('홈'));
+    await tester.pumpAndSettle();
+    expect(menuTheme().backgroundColor, AppColors.daySky);
+  });
+
   testWidgets('신화 탭: 구역 제목·패키지·신·종류 칩이 보인다', (tester) async {
     await openMythTab(tester);
 
