@@ -79,7 +79,7 @@ export function LanguageSelect() {
         aria-expanded={open}
         aria-controls={listId}
         aria-label={`${t.language}: ${current.label}`}
-        className={`flex items-center gap-1.5 rounded-pill px-2 py-1.5 text-sm font-medium transition-colors md:px-3 ${
+        className={`flex items-center gap-1.5 rounded-pill px-2 py-1.5 text-sm font-medium transition-[background-color] md:px-3 ${
           open ? "bg-current/10" : "hover:bg-current/10"
         }`}
       >
